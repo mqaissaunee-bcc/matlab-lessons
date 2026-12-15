@@ -1,0 +1,1245 @@
+{
+ "pack": "matlab-intro",
+ "title": "Introduction to MATLAB",
+ "lessonBase": "https://mqaissaunee-bcc.github.io/matlab-lessons/",
+ "labs": [
+  {
+   "id": "1",
+   "title": "The Command Window and variables",
+   "lesson": "matlab-lab01-lesson.html",
+   "summary": "Use MATLAB as a calculator, store results in variables, call built-in functions, and read error messages.",
+   "exercises": [
+    {
+     "id": "1A",
+     "title": "A calculator with a memory",
+     "brief": "A rectangular steel plate is **12.5 cm** wide and **4 cm** high. Store each result in a variable with exactly the name shown.\n- `width` and `height`: the two dimensions\n- `area`: width times height\n- `perimeter`: the distance around the plate\n- `diagonal`: corner to corner, using `sqrt`\nEnd the lines for `width` and `height` with a semicolon. Leave the semicolon off the other three so their values print.",
+     "starter": "% Lab 1A: A calculator with a memory\n% Replace each [] with your own code, then press Run.\n\nwidth = [];\nheight = [];\n\narea = [];\nperimeter = [];\ndiagonal = [];\n",
+     "solution": "width = 12.5;\nheight = 4;\narea = width*height\nperimeter = 2*(width+height)\ndiagonal = sqrt(width^2 + height^2)\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "width"
+      },
+      {
+       "t": "var",
+       "name": "height"
+      },
+      {
+       "t": "var",
+       "name": "area"
+      },
+      {
+       "t": "var",
+       "name": "perimeter"
+      },
+      {
+       "t": "var",
+       "name": "diagonal"
+      },
+      {
+       "t": "out",
+       "re": "area\\s*=",
+       "label": "The value of `area` is printed",
+       "hint": "Leave the semicolon off the end of the `area` line so MATLAB shows the result."
+      },
+      {
+       "t": "code",
+       "re": "sqrt\\s*\\(",
+       "label": "Uses the `sqrt` function",
+       "hint": "Find the diagonal with sqrt( ... )."
+      }
+     ]
+    },
+    {
+     "id": "1B",
+     "title": "Built-in functions and order of operations",
+     "brief": "A ball is thrown at **20 m/s**, **35 degrees** above level ground. Use `g = 9.81`.\n- `angle_rad`: the launch angle converted to radians (multiply degrees by `pi/180`)\n- `t_flight`: time in the air, 2 v0 sin(angle) / g\n- `range`: distance travelled, v0² sin(2 × angle) / g\n- `h_max`: peak height, (v0 sin(angle))² / (2 g)\n`sin` expects radians. Watch the parentheses in the last formula.",
+     "starter": "% Lab 1B: Built-in functions and order of operations\nv0 = 20;          % launch speed (m/s)\nangle_deg = 35;   % launch angle (degrees)\ng = 9.81;         % gravity (m/s^2)\n\nangle_rad = [];\nt_flight = [];\nrange = [];\nh_max = [];\n",
+     "solution": "v0 = 20; angle_deg = 35; g = 9.81;\nangle_rad = angle_deg*pi/180;\nt_flight = 2*v0*sin(angle_rad)/g\nrange = v0^2*sin(2*angle_rad)/g\nh_max = (v0*sin(angle_rad))^2/(2*g)\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "angle_rad"
+      },
+      {
+       "t": "var",
+       "name": "t_flight"
+      },
+      {
+       "t": "var",
+       "name": "range"
+      },
+      {
+       "t": "var",
+       "name": "h_max"
+      },
+      {
+       "t": "code",
+       "re": "\\bpi\\b",
+       "label": "Uses the built-in constant `pi`",
+       "hint": "Use pi instead of typing 3.14."
+      }
+     ]
+    },
+    {
+     "id": "1C",
+     "title": "Read the error, fix the line",
+     "brief": "This script should analyze two resistors, but it has **four mistakes**. Press Run, read the red error message, fix that one line, and run again. Repeat until it runs clean.\nWhen it works, it creates `Rseries`, `Rparallel`, `I`, `P` and `Irms`. Do not change the formulas, only repair the typing mistakes.",
+     "starter": "% Lab 1C: Read the error, fix the line\nR1 = 220;     % ohms\nR2 = 470;     % ohms\nV = 9;        % volts\n\nRseries = R1 + r2;\nRparallel = (R1*R2)/(R1+R2;\nI = V / Rseries;\nP = I^2 Rseries;\nIrms = sqroot(P/Rseries);\n",
+     "solution": "R1 = 220; R2 = 470; V = 9;\nRseries = R1 + R2;\nRparallel = (R1*R2)/(R1+R2);\nI = V / Rseries;\nP = I^2 * Rseries;\nIrms = sqrt(P/Rseries);\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "Rseries"
+      },
+      {
+       "t": "var",
+       "name": "Rparallel"
+      },
+      {
+       "t": "var",
+       "name": "I"
+      },
+      {
+       "t": "var",
+       "name": "P"
+      },
+      {
+       "t": "var",
+       "name": "Irms"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "title": "Vectors and matrices",
+   "lesson": "matlab-lab02-lesson.html",
+   "summary": "Build row and column vectors, use the colon operator and linspace, and pick out elements, rows and columns by index.",
+   "exercises": [
+    {
+     "id": "2A",
+     "title": "Building vectors",
+     "brief": "Create these variables:\n- `v`: the row vector 3, 8, 1, 6, 2\n- `t`: from 0 to 5 in steps of 0.5, using the colon operator\n- `x`: 11 evenly spaced values from 0 to 1, using `linspace`\n- `n`: how many elements `t` has, using `numel`\n- `last`: the last element of `v`, using `end`\n- `middle`: elements 2 through 4 of `v`\n- `c`: `v` turned into a column vector",
+     "starter": "% Lab 2A: Building vectors\nv = [];\nt = [];\nx = [];\n\nn = [];\nlast = [];\nmiddle = [];\nc = [];\n",
+     "solution": "v = [3 8 1 6 2];\nt = 0:0.5:5;\nx = linspace(0,1,11);\nn = numel(t);\nlast = v(end);\nmiddle = v(2:4);\nc = v';\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "v"
+      },
+      {
+       "t": "var",
+       "name": "t"
+      },
+      {
+       "t": "var",
+       "name": "x"
+      },
+      {
+       "t": "var",
+       "name": "n"
+      },
+      {
+       "t": "var",
+       "name": "last"
+      },
+      {
+       "t": "var",
+       "name": "middle"
+      },
+      {
+       "t": "var",
+       "name": "c"
+      },
+      {
+       "t": "code",
+       "re": "linspace\\s*\\(",
+       "label": "Uses `linspace`",
+       "hint": "Build x with linspace(first, last, count)."
+      },
+      {
+       "t": "code",
+       "re": "\\(\\s*end\\s*\\)",
+       "label": "Uses `end` as an index",
+       "hint": "Get the last element with v(end), not v(5)."
+      }
+     ]
+    },
+    {
+     "id": "2B",
+     "title": "Rows, columns and submatrices",
+     "brief": "The matrix `A` is already typed in. Without retyping any numbers, create:\n- `r2`: the whole second row\n- `c3`: the whole third column\n- `e`: the single element in row 3, column 1\n- `S`: the 2-by-2 block from rows 1 to 2 and columns 2 to 3\nThen change the middle element of `A` (row 2, column 2) to **0**, and build `B` by adding the row 10, 11, 12 underneath `A`. Finally use `size` to store the number of rows and columns of `B` in `nr` and `nc`.",
+     "starter": "% Lab 2B: Rows, columns and submatrices\nA = [4 7 1\n     2 9 5\n     8 3 6];\n\nr2 = [];\nc3 = [];\ne = [];\nS = [];\n\n% change the middle element, then build B\n\n",
+     "solution": "A = [4 7 1; 2 9 5; 8 3 6];\nr2 = A(2,:);\nc3 = A(:,3);\ne = A(3,1);\nS = A(1:2,2:3);\nA(2,2) = 0;\nB = [A; 10 11 12];\n[nr, nc] = size(B);\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "r2"
+      },
+      {
+       "t": "var",
+       "name": "c3"
+      },
+      {
+       "t": "var",
+       "name": "e"
+      },
+      {
+       "t": "var",
+       "name": "S"
+      },
+      {
+       "t": "var",
+       "name": "A"
+      },
+      {
+       "t": "var",
+       "name": "B"
+      },
+      {
+       "t": "var",
+       "name": "nr"
+      },
+      {
+       "t": "var",
+       "name": "nc"
+      }
+     ]
+    },
+    {
+     "id": "2C",
+     "title": "Editing a list of readings",
+     "brief": "`temps` holds a week of noon temperatures. Make these changes **in this order**:\n1. The third reading was mistyped. Change it to **76**.\n2. A new reading of **70** arrived. Add it to the end.\n3. The first reading is from the wrong week. Delete it.\nThen create `warm`, containing only the readings above 72, and `nwarm`, the number of warm readings.",
+     "starter": "% Lab 2C: Editing a list of readings\ntemps = [68 71 75 80 77 72 65];\n\n",
+     "solution": "temps = [68 71 75 80 77 72 65];\ntemps(3) = 76;\ntemps(end+1) = 70;\ntemps(1) = [];\nwarm = temps(temps > 72);\nnwarm = numel(warm);\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "temps",
+       "hint": "After the three edits, `temps` should have seven readings. Do the steps in the order given."
+      },
+      {
+       "t": "var",
+       "name": "warm"
+      },
+      {
+       "t": "var",
+       "name": "nwarm"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "title": "Element-by-element math and built-in functions",
+   "lesson": "matlab-lab03-lesson.html",
+   "summary": "Calculate with whole arrays at once using the dot operators, summarize data with sum, mean, max and sort, and tell element-wise math from matrix math.",
+   "exercises": [
+    {
+     "id": "3A",
+     "title": "One formula, many values",
+     "brief": "`x` is already defined. With no loops, create:\n- `y`: x² − 3x + 2 for every element of `x`\n- `z`: x times e to the power −x\n- `r`: `y` divided by (1 + x)\nEach result must be the same size as `x`.",
+     "starter": "% Lab 3A: One formula, many values\nx = 0:0.25:2;\n\ny = [];\nz = [];\nr = [];\n",
+     "solution": "x = 0:0.25:2;\ny = x.^2 - 3*x + 2;\nz = x .* exp(-x);\nr = y ./ (1 + x);\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "y"
+      },
+      {
+       "t": "var",
+       "name": "z"
+      },
+      {
+       "t": "var",
+       "name": "r"
+      },
+      {
+       "t": "code",
+       "re": "\\.\\^",
+       "label": "Uses the element-wise power `.^`",
+       "hint": "Square every element with x.^2."
+      },
+      {
+       "t": "code",
+       "re": "\\b(for|while)\\b",
+       "not": true,
+       "label": "Uses no loops",
+       "hint": "Remove the loop: the dot operators work on the whole vector at once."
+      }
+     ]
+    },
+    {
+     "id": "3B",
+     "title": "Summarizing measurements",
+     "brief": "Seven students measured the same 10 mm rod. From `d`, create:\n- `avg`: the mean\n- `spread`: the standard deviation\n- `biggest` and `where`: the largest reading and its position, from one call to `max`\n- `dev`: each reading minus the mean\n- `total`: the sum of all readings\n- `sorted`: the readings from largest to smallest",
+     "starter": "% Lab 3B: Summarizing measurements\nd = [9.8 10.1 9.9 10.4 10.0 9.7 10.2];   % mm\n\n",
+     "solution": "d = [9.8 10.1 9.9 10.4 10.0 9.7 10.2];\navg = mean(d);\nspread = std(d);\n[biggest, where] = max(d);\ndev = d - avg;\ntotal = sum(d);\nsorted = sort(d, 'descend');\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "avg"
+      },
+      {
+       "t": "var",
+       "name": "spread"
+      },
+      {
+       "t": "var",
+       "name": "biggest"
+      },
+      {
+       "t": "var",
+       "name": "where"
+      },
+      {
+       "t": "var",
+       "name": "dev"
+      },
+      {
+       "t": "var",
+       "name": "total"
+      },
+      {
+       "t": "var",
+       "name": "sorted"
+      }
+     ]
+    },
+    {
+     "id": "3C",
+     "title": "Matrix math or element math?",
+     "brief": "`A` and `B` are defined for you. Create:\n- `P`: the matrix product of `A` and `B`\n- `E`: `A` and `B` multiplied element by element\n- `Q`: every element of `A` squared\n- `T`: the transpose of `A`\n- `D`: the determinant of `A`\n- `x`: the solution of A x = b, using the backslash operator",
+     "starter": "% Lab 3C: Matrix math or element math?\nA = [2 1; 1 3];\nB = [4 0; 1 5];\nb = [7; 11];\n\n",
+     "solution": "A = [2 1; 1 3]; B = [4 0; 1 5]; b = [7; 11];\nP = A*B;\nE = A.*B;\nQ = A.^2;\nT = A';\nD = det(A);\nx = A\\b;\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "P",
+       "hint": "`P` should be the matrix product, A*B."
+      },
+      {
+       "t": "var",
+       "name": "E",
+       "hint": "`E` should multiply matching elements, A.*B."
+      },
+      {
+       "t": "var",
+       "name": "Q",
+       "hint": "`Q` should square each element, A.^2. A^2 means A*A."
+      },
+      {
+       "t": "var",
+       "name": "T"
+      },
+      {
+       "t": "var",
+       "name": "D"
+      },
+      {
+       "t": "var",
+       "name": "x"
+      },
+      {
+       "t": "code",
+       "re": "\\\\",
+       "label": "Uses the backslash operator",
+       "hint": "Solve with x = A\\b."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "title": "Plotting",
+   "lesson": "matlab-lab04-lesson.html",
+   "summary": "Draw line plots, label them properly, put several curves on one set of axes, and arrange subplots.",
+   "exercises": [
+    {
+     "id": "4A",
+     "title": "A labeled plot",
+     "brief": "A struck tuning fork gives a decaying vibration, y = 5 e^(−2t) cos(10t).\n- Create `t`: 200 points from 0 to 2 seconds\n- Create `y` from the formula\n- Plot `y` against `t`\n- Add an x-axis label, a y-axis label and a title\n- Turn the grid on",
+     "starter": "% Lab 4A: A labeled plot\nt = [];\ny = [];\n\n",
+     "solution": "t = linspace(0,2,200);\ny = 5*exp(-2*t).*cos(10*t);\nplot(t, y)\nxlabel('Time (s)')\nylabel('Displacement (mm)')\ntitle('Decaying vibration')\ngrid on\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "t"
+      },
+      {
+       "t": "var",
+       "name": "y"
+      },
+      {
+       "t": "fig",
+       "label": "The plot shows `y` against `t`",
+       "minSeries": 1,
+       "matchData": true
+      },
+      {
+       "t": "fig",
+       "label": "Both axes are labeled",
+       "xlabel": true,
+       "ylabel": true
+      },
+      {
+       "t": "fig",
+       "label": "The plot has a title",
+       "title": true
+      },
+      {
+       "t": "fig",
+       "label": "The grid is on",
+       "grid": true
+      }
+     ]
+    },
+    {
+     "id": "4B",
+     "title": "Two curves, one set of axes",
+     "brief": "Compare charging and discharging of a capacitor on one plot.\n- `t`: 100 points from 0 to 5\n- `vc`: 1 − e^(−t), drawn as a **solid blue** line\n- `vd`: e^(−t), drawn as a **dashed red** line\n- Use `hold on` so the second curve does not erase the first\n- Add axis labels and a legend naming the two curves",
+     "starter": "% Lab 4B: Two curves, one set of axes\nt = linspace(0, 5, 100);\nvc = [];\nvd = [];\n\n",
+     "solution": "t = linspace(0,5,100);\nvc = 1 - exp(-t);\nvd = exp(-t);\nplot(t, vc, 'b-')\nhold on\nplot(t, vd, 'r--')\nhold off\nxlabel('Time (s)')\nylabel('Voltage (V)')\nlegend('charging', 'discharging')\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "vc"
+      },
+      {
+       "t": "var",
+       "name": "vd"
+      },
+      {
+       "t": "fig",
+       "label": "Both curves appear on the same axes",
+       "minSeries": 2,
+       "matchData": true
+      },
+      {
+       "t": "fig",
+       "label": "Both axes are labeled",
+       "xlabel": true,
+       "ylabel": true
+      },
+      {
+       "t": "fig",
+       "label": "The plot has a legend",
+       "legend": true
+      },
+      {
+       "t": "code",
+       "re": "['\"][^'\"]*--[^'\"]*['\"]",
+       "str": true,
+       "label": "One curve uses a dashed line style",
+       "hint": "Add a line style such as 'r--' as the third input to plot."
+      }
+     ]
+    },
+    {
+     "id": "4C",
+     "title": "Stacked subplots",
+     "brief": "A cart moves so that its position is x = 2t² and its velocity is v = 4t.\n- `t`: from 0 to 3 in steps of 0.1\n- Top subplot: position against time\n- Bottom subplot: velocity against time\n- Give **each** subplot a title and a y-axis label, and label the x-axis of the bottom one\nUse `subplot(2,1,1)` and `subplot(2,1,2)`.",
+     "starter": "% Lab 4C: Stacked subplots\nt = 0:0.1:3;\nx = [];\nv = [];\n\n",
+     "solution": "t = 0:0.1:3;\nx = 2*t.^2;\nv = 4*t;\nsubplot(2,1,1)\nplot(t, x)\ntitle('Position')\nylabel('x (m)')\nsubplot(2,1,2)\nplot(t, v)\ntitle('Velocity')\nylabel('v (m/s)')\nxlabel('Time (s)')\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "x"
+      },
+      {
+       "t": "var",
+       "name": "v"
+      },
+      {
+       "t": "fig",
+       "label": "The figure has two subplots",
+       "minAxes": 2
+      },
+      {
+       "t": "fig",
+       "label": "Position and velocity are both plotted",
+       "minAxes": 2,
+       "matchData": true
+      },
+      {
+       "t": "fig",
+       "label": "Each subplot has a title",
+       "minAxes": 2,
+       "all": true,
+       "title": true
+      },
+      {
+       "t": "fig",
+       "label": "Each subplot has a y-axis label",
+       "minAxes": 2,
+       "all": true,
+       "ylabel": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "title": "Scripts, output and input",
+   "lesson": "matlab-lab05-lesson.html",
+   "summary": "Print readable results with disp and fprintf, control decimal places, print tables, and ask the user for values with input.",
+   "exercises": [
+    {
+     "id": "5A",
+     "title": "A readable report",
+     "brief": "The three variables at the top are given. Use `fprintf` to print exactly these three lines, with the values taken from the variables (do not type the numbers into the text):\n- `Unit: Pump 3`\n- `Flow rate: 12.35 L/s` (two decimal places)\n- `Checked 4 times`\nEach line must end with `\\n` so the next one starts on a new line.",
+     "starter": "% Lab 5A: A readable report\nunit = 'Pump 3';\nflow = 12.3456;     % L/s\nchecks = 4;\n\n",
+     "solution": "unit = 'Pump 3'; flow = 12.3456; checks = 4;\nfprintf('Unit: %s\\n', unit);\nfprintf('Flow rate: %.2f L/s\\n', flow);\nfprintf('Checked %d times\\n', checks);\n",
+     "checks": [
+      {
+       "t": "out",
+       "has": "Unit: Pump 3",
+       "label": "Prints the unit name"
+      },
+      {
+       "t": "out",
+       "has": "Flow rate: 12.35 L/s",
+       "label": "Prints the flow rate with two decimals",
+       "hint": "Use %.2f for a number with two decimal places."
+      },
+      {
+       "t": "out",
+       "has": "Checked 4 times",
+       "label": "Prints the number of checks",
+       "hint": "Use %d for a whole number."
+      },
+      {
+       "t": "code",
+       "re": "fprintf\\s*\\(",
+       "label": "Uses `fprintf`",
+       "hint": "Print with fprintf."
+      },
+      {
+       "t": "code",
+       "re": "%\\.2f",
+       "str": true,
+       "label": "Uses the `%.2f` format",
+       "hint": "Let fprintf round the value: put %.2f in the text and pass flow after it."
+      },
+      {
+       "t": "code",
+       "re": "12\\.35",
+       "str": true,
+       "not": true,
+       "label": "Takes the value from the variable",
+       "hint": "Do not type 12.35 into the text. Use a placeholder and the variable flow."
+      }
+     ]
+    },
+    {
+     "id": "5B",
+     "title": "Printing a table",
+     "brief": "Convert the temperatures in `C` to Fahrenheit (F = 9/5 C + 32) and store them in `F`. Then print a heading line and one line per temperature, like this:\n`  Celsius  Fahrenheit`\n`      0.0        32.0`\n`     25.0        77.0`\nUse one `fprintf` for all the rows by passing it `[C; F]`. Every number shows one decimal place.",
+     "starter": "% Lab 5B: Printing a table\nC = [0 25 50 75 100];\nF = [];\n\n",
+     "solution": "C = [0 25 50 75 100];\nF = 9/5*C + 32;\nfprintf('  Celsius  Fahrenheit\\n');\nfprintf('%9.1f  %10.1f\\n', [C; F]);\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "F"
+      },
+      {
+       "t": "out",
+       "re": "celsius\\s+fahrenheit",
+       "label": "Prints the heading line"
+      },
+      {
+       "t": "out",
+       "has": "25.0 77.0",
+       "label": "Prints the 25 degree row",
+       "hint": "Each row should show the Celsius value then the Fahrenheit value, each with one decimal place. If the numbers come out in the wrong order, pass [C; F] to fprintf."
+      },
+      {
+       "t": "out",
+       "has": "100.0 212.0",
+       "label": "Prints the 100 degree row"
+      },
+      {
+       "t": "out",
+       "re": "0\\.0\\s+32\\.0\\s*\\n\\s*25\\.0",
+       "label": "Each row is on its own line",
+       "hint": "End the format text with \\n."
+      }
+     ]
+    },
+    {
+     "id": "5C",
+     "title": "Asking for values",
+     "brief": "Write a script that asks the user for a cylinder's radius and height, then reports its volume.\n- `r = input('Radius (m): ');`\n- `h`: ask for the height in the same way\n- `volume`: pi r² h\n- Print `Volume: 282.74 m^3` style output: the word Volume, a colon, the value to two decimals, then the units\nWhen you press Check my work, the checker answers **3** and **10** for you.",
+     "starter": "% Lab 5C: Asking for values\n\n",
+     "inputs": [
+      "3",
+      "10"
+     ],
+     "solution": "r = input('Radius (m): ');\nh = input('Height (m): ');\nvolume = pi*r^2*h;\nfprintf('Volume: %.2f m^3\\n', volume);\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "r"
+      },
+      {
+       "t": "var",
+       "name": "h"
+      },
+      {
+       "t": "var",
+       "name": "volume"
+      },
+      {
+       "t": "out",
+       "has": "Volume: 282.74 m^3",
+       "label": "Prints the volume to two decimals with units"
+      },
+      {
+       "t": "code",
+       "re": "input\\s*\\(",
+       "label": "Uses `input`",
+       "hint": "Ask for each value with input."
+      },
+      {
+       "t": "case",
+       "inputs": [
+        "1",
+        "2"
+       ],
+       "vars": [
+        "volume"
+       ],
+       "out": "Volume: 6.28 m^3",
+       "label": "Works for a different radius and height"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "title": "Decisions",
+   "lesson": "matlab-lab06-lesson.html",
+   "summary": "Compare values, combine conditions with and, or and not, choose between actions with if and switch, and select data with logical tests.",
+   "exercises": [
+    {
+     "id": "6A",
+     "title": "Letter grades",
+     "brief": "Ask for a score with `score = input('Score: ');` and set the text variable `grade`:\n- 90 or above: `'A'`\n- 80 up to 90: `'B'`\n- 70 up to 80: `'C'`\n- below 70: `'F'`\nThen print it, for example `Grade: B`. Use one `if` with `elseif` and `else`. The checker tries several scores.",
+     "starter": "% Lab 6A: Letter grades\nscore = input('Score: ');\n\n",
+     "inputs": [
+      "85"
+     ],
+     "solution": "score = input('Score: ');\nif score >= 90\n grade = 'A';\nelseif score >= 80\n grade = 'B';\nelseif score >= 70\n grade = 'C';\nelse\n grade = 'F';\nend\nfprintf('Grade: %s\\n', grade);\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "grade",
+       "label": "A score of 85 gives a B"
+      },
+      {
+       "t": "out",
+       "has": "Grade: B",
+       "label": "Prints the grade"
+      },
+      {
+       "t": "case",
+       "inputs": [
+        "95"
+       ],
+       "vars": [
+        "grade"
+       ],
+       "label": "A score of 95 gives an A"
+      },
+      {
+       "t": "case",
+       "inputs": [
+        "90"
+       ],
+       "vars": [
+        "grade"
+       ],
+       "label": "A score of exactly 90 gives an A",
+       "hint": "Check whether you used >= or >."
+      },
+      {
+       "t": "case",
+       "inputs": [
+        "72.5"
+       ],
+       "vars": [
+        "grade"
+       ],
+       "label": "A score of 72.5 gives a C"
+      },
+      {
+       "t": "case",
+       "inputs": [
+        "40"
+       ],
+       "vars": [
+        "grade"
+       ],
+       "label": "A score of 40 gives an F"
+      },
+      {
+       "t": "code",
+       "re": "\\belseif\\b",
+       "label": "Uses `elseif`",
+       "hint": "Chain the tests with elseif so only one branch runs."
+      }
+     ]
+    },
+    {
+     "id": "6B",
+     "title": "Two conditions at once",
+     "brief": "A tank is safe only when its pressure is **below 150** and its temperature is **from 20 to 80 inclusive**.\n- Ask for `P` and then `T` with `input`\n- Set `safe` to true or false using one logical expression\n- Set `status` to `'OK'` if it is safe and `'ALARM'` otherwise, and print it\nThe checker tries several combinations.",
+     "starter": "% Lab 6B: Two conditions at once\nP = input('Pressure (kPa): ');\nT = input('Temperature (C): ');\n\n",
+     "inputs": [
+      "120",
+      "50"
+     ],
+     "solution": "P = input('Pressure (kPa): ');\nT = input('Temperature (C): ');\nsafe = P < 150 && T >= 20 && T <= 80;\nif safe\n status = 'OK';\nelse\n status = 'ALARM';\nend\ndisp(status)\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "safe",
+       "label": "P = 120, T = 50 is safe"
+      },
+      {
+       "t": "var",
+       "name": "status",
+       "label": "`status` is OK for a safe tank"
+      },
+      {
+       "t": "out",
+       "has": "OK",
+       "label": "Prints the status"
+      },
+      {
+       "t": "case",
+       "inputs": [
+        "160",
+        "50"
+       ],
+       "vars": [
+        "safe",
+        "status"
+       ],
+       "label": "P = 160, T = 50 raises the alarm"
+      },
+      {
+       "t": "case",
+       "inputs": [
+        "120",
+        "95"
+       ],
+       "vars": [
+        "safe",
+        "status"
+       ],
+       "label": "P = 120, T = 95 raises the alarm"
+      },
+      {
+       "t": "case",
+       "inputs": [
+        "120",
+        "10"
+       ],
+       "vars": [
+        "safe",
+        "status"
+       ],
+       "label": "P = 120, T = 10 raises the alarm"
+      },
+      {
+       "t": "case",
+       "inputs": [
+        "149",
+        "80"
+       ],
+       "vars": [
+        "safe",
+        "status"
+       ],
+       "label": "P = 149, T = 80 is safe",
+       "hint": "The temperature range includes 80. Check <= against <."
+      },
+      {
+       "t": "case",
+       "inputs": [
+        "150",
+        "50"
+       ],
+       "vars": [
+        "safe",
+        "status"
+       ],
+       "label": "P = 150, T = 50 raises the alarm",
+       "hint": "The pressure must be below 150, not equal to it."
+      }
+     ]
+    },
+    {
+     "id": "6C",
+     "title": "Tests on a whole vector",
+     "brief": "`v` holds sensor readings. Without loops, create:\n- `nHigh`: how many readings are above 10\n- `inRange`: the readings from 2 to 10 inclusive\n- `firstHigh`: the position of the first reading above 10, using `find`\n- `anyNeg`: true if any reading is negative\nFinally, replace every negative reading in `v` with 0.",
+     "starter": "% Lab 6C: Tests on a whole vector\nv = [4.2 -1 11.5 7.3 0.5 12.8 -0.3 9.9 2 10];\n\n",
+     "solution": "v = [4.2 -1 11.5 7.3 0.5 12.8 -0.3 9.9 2 10];\nnHigh = sum(v > 10);\ninRange = v(v >= 2 & v <= 10);\nfirstHigh = find(v > 10, 1);\nanyNeg = any(v < 0);\nv(v < 0) = 0;\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "nHigh"
+      },
+      {
+       "t": "var",
+       "name": "inRange"
+      },
+      {
+       "t": "var",
+       "name": "firstHigh"
+      },
+      {
+       "t": "var",
+       "name": "anyNeg"
+      },
+      {
+       "t": "var",
+       "name": "v",
+       "label": "Negative readings in `v` are replaced with 0",
+       "hint": "Use v(v < 0) = 0. The other readings must stay as they were."
+      },
+      {
+       "t": "code",
+       "re": "\\b(for|while)\\b",
+       "not": true,
+       "label": "Uses no loops",
+       "hint": "Every part can be done with a logical test on the whole vector."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "title": "Loops",
+   "lesson": "matlab-lab07-lesson.html",
+   "summary": "Repeat work with for and while loops, keep running totals, fill arrays one element at a time, and know when a loop is not needed.",
+   "exercises": [
+    {
+     "id": "7A",
+     "title": "Counting loops",
+     "brief": "Use `for` loops to create:\n- `total`: the sum of the squares of the whole numbers from 1 to 50. Start with `total = 0` and add one term each pass.\n- `f`: the first 12 Fibonacci numbers as a 1-by-12 row vector. The first two are 1 and 1, and each later one is the sum of the two before it. Create `f` with `ones(1,12)` first.",
+     "starter": "% Lab 7A: Counting loops\ntotal = 0;\n\nf = ones(1, 12);\n\n",
+     "solution": "total = 0;\nfor k = 1:50\n total = total + k^2;\nend\nf = ones(1,12);\nfor k = 3:12\n f(k) = f(k-1) + f(k-2);\nend\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "total"
+      },
+      {
+       "t": "var",
+       "name": "f"
+      },
+      {
+       "t": "code",
+       "re": "\\bfor\\b",
+       "label": "Uses a `for` loop",
+       "hint": "This exercise is practice in writing for loops."
+      }
+     ]
+    },
+    {
+     "id": "7B",
+     "title": "Repeat until done",
+     "brief": "A ball is dropped from **10 m**. After each bounce it reaches **70%** of its previous height. Use a `while` loop to find:\n- `n`: the number of bounces until the height is first **below 0.5 m**\n- `h`: that final height\nStart with `h = 10` and `n = 0`.",
+     "starter": "% Lab 7B: Repeat until done\nh = 10;     % starting height (m)\nn = 0;      % number of bounces so far\n\n",
+     "solution": "h = 10; n = 0;\nwhile h >= 0.5\n h = 0.7*h;\n n = n + 1;\nend\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "n"
+      },
+      {
+       "t": "var",
+       "name": "h"
+      },
+      {
+       "t": "code",
+       "re": "\\bwhile\\b",
+       "label": "Uses a `while` loop",
+       "hint": "You do not know the number of bounces in advance, so use while."
+      }
+     ]
+    },
+    {
+     "id": "7C",
+     "title": "A loop with a decision inside",
+     "brief": "`speed` holds a car's speed in m/s, measured every `dt = 2` seconds. Use one `for` loop over the readings to build:\n- `dist`: distance travelled so far at each reading. `dist(1)` is 0, and each later value adds the average of the two speeds times `dt`: dist(k) = dist(k−1) + (speed(k) + speed(k−1))/2 × dt\n- `nFast`: how many readings are above 25 m/s, counted with an `if` inside the loop\nPreallocate `dist` with `zeros`.",
+     "starter": "% Lab 7C: A loop with a decision inside\nspeed = [0 8 15 22 27 30 28 24 26 31 18 5];   % m/s\ndt = 2;                                        % s\n\n",
+     "solution": "speed = [0 8 15 22 27 30 28 24 26 31 18 5]; dt = 2;\ndist = zeros(size(speed)); nFast = 0;\nfor k = 1:numel(speed)\n if k > 1\n  dist(k) = dist(k-1) + (speed(k)+speed(k-1))/2*dt;\n end\n if speed(k) > 25\n  nFast = nFast + 1;\n end\nend\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "dist"
+      },
+      {
+       "t": "var",
+       "name": "nFast"
+      },
+      {
+       "t": "code",
+       "re": "\\bfor\\b",
+       "label": "Uses a `for` loop"
+      },
+      {
+       "t": "code",
+       "re": "\\bif\\b",
+       "label": "Uses an `if` inside the loop"
+      },
+      {
+       "t": "code",
+       "re": "zeros\\s*\\(",
+       "label": "Preallocates with `zeros`",
+       "hint": "Create dist with zeros before the loop."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "title": "Writing functions",
+   "lesson": "matlab-lab08-lesson.html",
+   "summary": "Package a calculation as a function with inputs and outputs, return more than one result, and write short anonymous functions.",
+   "exercises": [
+    {
+     "id": "8A",
+     "title": "Your first function",
+     "brief": "At the bottom of the script, write a function `circle_area` that takes a radius and returns the area, pi r². It must also work when the radius is a vector.\nIn the script part above it, use your function to create:\n- `a1`: the area for a radius of 2\n- `areas`: the areas for the radii 1, 2 and 3 in one call",
+     "starter": "% Lab 8A: Your first function\na1 = [];\nareas = [];\n\n% ---- functions go below this line ----\nfunction a = circle_area(r)\n    a = [];\nend\n",
+     "solution": "a1 = circle_area(2);\nareas = circle_area([1 2 3]);\nfunction a = circle_area(r)\n a = pi*r.^2;\nend\n",
+     "checks": [
+      {
+       "t": "expr",
+       "e": "circle_area(5)",
+       "label": "`circle_area(5)` returns the right area"
+      },
+      {
+       "t": "expr",
+       "e": "circle_area([0.5 4])",
+       "label": "`circle_area` works on a vector",
+       "hint": "Use .^ inside the function so every radius is squared."
+      },
+      {
+       "t": "var",
+       "name": "a1"
+      },
+      {
+       "t": "var",
+       "name": "areas"
+      },
+      {
+       "t": "code",
+       "re": "circle_area\\s*\\(\\s*\\[",
+       "label": "Calls the function with a vector"
+      }
+     ]
+    },
+    {
+     "id": "8B",
+     "title": "Two outputs",
+     "brief": "Write a function `to_polar` that takes `x` and `y` and returns two outputs:\n- `r`: the distance from the origin\n- `theta`: the angle in **degrees**, using `atan2d(y, x)`\nIn the script part, call it once for the point (3, 4) and store the results in `r1` and `th1`, then once for (−2, 2) and store them in `r2` and `th2`.",
+     "starter": "% Lab 8B: Two outputs\n\n% ---- functions go below this line ----\n\n",
+     "solution": "[r1, th1] = to_polar(3, 4);\n[r2, th2] = to_polar(-2, 2);\nfunction [r, theta] = to_polar(x, y)\n r = sqrt(x.^2 + y.^2);\n theta = atan2d(y, x);\nend\n",
+     "checks": [
+      {
+       "t": "expr",
+       "e": "to_polar(5, 12)",
+       "label": "`to_polar(5, 12)` returns the right distance"
+      },
+      {
+       "t": "var",
+       "name": "r1"
+      },
+      {
+       "t": "var",
+       "name": "th1"
+      },
+      {
+       "t": "var",
+       "name": "r2"
+      },
+      {
+       "t": "var",
+       "name": "th2"
+      },
+      {
+       "t": "code",
+       "re": "function\\s*\\[",
+       "label": "The function declares two outputs",
+       "hint": "Start it with: function [r, theta] = to_polar(x, y)"
+      }
+     ]
+    },
+    {
+     "id": "8C",
+     "title": "Anonymous functions",
+     "brief": "Create an anonymous function `f` for f(x) = x² − 4x + 1 that works on vectors. Then create:\n- `y3`: f at x = 3\n- `xs`: 50 points from 0 to 4, and `ys`: f at every one of them\n- `ymin` and `xmin`: the smallest value in `ys` and the x where it happens",
+     "starter": "% Lab 8C: Anonymous functions\nf = [];\n\n",
+     "solution": "f = @(x) x.^2 - 4*x + 1;\ny3 = f(3);\nxs = linspace(0,4,50);\nys = f(xs);\n[ymin, k] = min(ys);\nxmin = xs(k);\n",
+     "checks": [
+      {
+       "t": "expr",
+       "e": "f(10)",
+       "label": "`f(10)` gives the right value"
+      },
+      {
+       "t": "expr",
+       "e": "f([0 1 2])",
+       "label": "`f` works on a vector",
+       "hint": "Use .^ in the function."
+      },
+      {
+       "t": "var",
+       "name": "y3"
+      },
+      {
+       "t": "var",
+       "name": "xs"
+      },
+      {
+       "t": "var",
+       "name": "ys"
+      },
+      {
+       "t": "var",
+       "name": "ymin"
+      },
+      {
+       "t": "var",
+       "name": "xmin"
+      },
+      {
+       "t": "code",
+       "re": "@\\s*\\(",
+       "label": "Uses an anonymous function",
+       "hint": "Write f = @(x) ..."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "title": "Data and curve fitting",
+   "lesson": "matlab-lab09-lesson.html",
+   "summary": "Solve systems of linear equations, fit lines and curves to measured data with polyfit, and read between data points with interp1.",
+   "exercises": [
+    {
+     "id": "9A",
+     "title": "Three equations, three unknowns",
+     "brief": "Loop analysis of a circuit gives these equations for the currents in amps:\n- 15 I1 − 5 I2 = 10\n- −5 I1 + 20 I2 − 10 I3 = 0\n- −10 I2 + 25 I3 = −5\nCreate the coefficient matrix `A` (3-by-3), the column vector `b`, and solve for `I` with the backslash operator. Then create `check`, equal to `A*I - b`, which should be all zeros or very nearly.",
+     "starter": "% Lab 9A: Three equations, three unknowns\nA = [];\nb = [];\n\n",
+     "solution": "A = [15 -5 0; -5 20 -10; 0 -10 25];\nb = [10; 0; -5];\nI = A\\b;\ncheck = A*I - b;\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "A"
+      },
+      {
+       "t": "var",
+       "name": "b"
+      },
+      {
+       "t": "var",
+       "name": "I"
+      },
+      {
+       "t": "var",
+       "name": "check",
+       "tol": 1e-9
+      },
+      {
+       "t": "code",
+       "re": "\\\\",
+       "label": "Uses the backslash operator"
+      }
+     ]
+    },
+    {
+     "id": "9B",
+     "title": "Fitting a line to data",
+     "brief": "A spring was loaded with the forces in `F` and stretched by the amounts in `x`.\n- `p`: the best-fit straight line of `x` against `F`, from `polyfit`\n- `k`: the spring stiffness in N/mm, which is 1 divided by the slope `p(1)`\n- `x12`: the stretch the line predicts for a force of 12 N, using `polyval`\nPlot the data as **markers only** and the fitted line as a line on the same axes, with axis labels and a legend.",
+     "starter": "% Lab 9B: Fitting a line to data\nF = [0 2 4 6 8 10];              % force (N)\nx = [0.1 4.2 7.8 12.3 15.9 20.2];   % stretch (mm)\n\n",
+     "solution": "F = [0 2 4 6 8 10]; x = [0.1 4.2 7.8 12.3 15.9 20.2];\np = polyfit(F, x, 1);\nk = 1/p(1);\nx12 = polyval(p, 12);\nplot(F, x, 'ko')\nhold on\nFf = linspace(0, 12, 50);\nplot(Ff, polyval(p, Ff), 'b-')\nhold off\nxlabel('Force (N)'); ylabel('Stretch (mm)'); legend('data', 'fit')\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "p"
+      },
+      {
+       "t": "var",
+       "name": "k"
+      },
+      {
+       "t": "var",
+       "name": "x12"
+      },
+      {
+       "t": "fig",
+       "label": "The data and the fitted line are on the same axes",
+       "minSeries": 2
+      },
+      {
+       "t": "fig",
+       "label": "The data is drawn with markers",
+       "marker": true
+      },
+      {
+       "t": "fig",
+       "label": "The plot has axis labels and a legend",
+       "xlabel": true,
+       "ylabel": true,
+       "legend": true
+      }
+     ]
+    },
+    {
+     "id": "9C",
+     "title": "Reading between the points",
+     "brief": "A calibration table gives a sensor's temperature at six voltages. Use `interp1` to create:\n- `T1`: the temperature at 2.5 V, by straight-line interpolation\n- `Tq`: the temperatures at the three voltages in `vq`\n- `Ts`: the temperature at 2.5 V using the `'spline'` method",
+     "starter": "% Lab 9C: Reading between the points\nV = [0 1 2 3 4 5];              % volts\nT = [20 41 66 95 128 165];      % deg C\nvq = [0.5 1.75 4.2];\n\n",
+     "solution": "V = [0 1 2 3 4 5]; T = [20 41 66 95 128 165]; vq = [0.5 1.75 4.2];\nT1 = interp1(V, T, 2.5);\nTq = interp1(V, T, vq);\nTs = interp1(V, T, 2.5, 'spline');\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "T1"
+      },
+      {
+       "t": "var",
+       "name": "Tq"
+      },
+      {
+       "t": "var",
+       "name": "Ts"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "title": "Numerical methods",
+   "lesson": "matlab-lab10-lesson.html",
+   "summary": "Find where a function is zero with fzero, compute areas with trapz and integral, and solve a differential equation with ode45.",
+   "exercises": [
+    {
+     "id": "10A",
+     "title": "Finding roots",
+     "brief": "Use `fzero` to create:\n- `r1`: the solution of cos(x) = x. Rewrite it as cos(x) − x = 0 and start the search at 1.\n- `r2`: the root of x³ − 2x − 5 between 2 and 3. Give `fzero` the interval `[2 3]`.\n- `c1`: the value of cos(r1) − r1, which should be zero or very nearly",
+     "starter": "% Lab 10A: Finding roots\n\n",
+     "solution": "r1 = fzero(@(x) cos(x) - x, 1);\nr2 = fzero(@(x) x^3 - 2*x - 5, [2 3]);\nc1 = cos(r1) - r1;\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "r1",
+       "tol": 0.000001
+      },
+      {
+       "t": "var",
+       "name": "r2",
+       "tol": 0.000001
+      },
+      {
+       "t": "var",
+       "name": "c1",
+       "tol": 0.000001,
+       "label": "`c1` confirms the root"
+      },
+      {
+       "t": "code",
+       "re": "fzero\\s*\\(",
+       "label": "Uses `fzero`"
+      }
+     ]
+    },
+    {
+     "id": "10B",
+     "title": "Area under a curve",
+     "brief": "The force on a piston is F(x) = 200 x e^(−x) newtons, and the work done is the area under F from x = 0 to x = 3 metres.\n- `F`: an anonymous function for the force that works on vectors\n- `W`: the work from `integral`\n- `x`: 31 points from 0 to 3, and `Wt`: the work estimated by `trapz` on those points\n- `err`: the difference `Wt - W`",
+     "starter": "% Lab 10B: Area under a curve\n\n",
+     "solution": "F = @(x) 200*x.*exp(-x);\nW = integral(F, 0, 3);\nx = linspace(0, 3, 31);\nWt = trapz(x, F(x));\nerr = Wt - W;\n",
+     "checks": [
+      {
+       "t": "expr",
+       "e": "F([1 2])",
+       "label": "`F` works on a vector",
+       "hint": "Use .* between x and exp(-x)."
+      },
+      {
+       "t": "var",
+       "name": "W",
+       "tol": 0.000001
+      },
+      {
+       "t": "var",
+       "name": "x"
+      },
+      {
+       "t": "var",
+       "name": "Wt"
+      },
+      {
+       "t": "var",
+       "name": "err",
+       "tol": 0.0001
+      }
+     ]
+    },
+    {
+     "id": "10C",
+     "title": "Solving a differential equation",
+     "brief": "A part at **90 °C** cools in **20 °C** air. Its temperature obeys dT/dt = −0.1 (T − 20), with t in minutes.\n- Solve it from t = 0 to 30 with `[t, T] = ode45(...)`\n- `Tend`: the temperature at the end, `T(end)`\n- `Texact`: the exact answer at t = 30, 20 + 70 e^(−3)\n- Plot `T` against `t` with axis labels and a title",
+     "starter": "% Lab 10C: Solving a differential equation\n\n",
+     "solution": "[t, T] = ode45(@(t, T) -0.1*(T - 20), [0 30], 90);\nTend = T(end);\nTexact = 20 + 70*exp(-3);\nplot(t, T)\nxlabel('Time (min)'); ylabel('Temperature (deg C)'); title('Cooling')\n",
+     "checks": [
+      {
+       "t": "var",
+       "name": "Tend",
+       "tol": 0.002,
+       "hint": "`Tend` should be close to 23.5. Check the equation, the time span [0 30] and the starting value 90."
+      },
+      {
+       "t": "var",
+       "name": "Texact"
+      },
+      {
+       "t": "code",
+       "re": "ode45\\s*\\(",
+       "label": "Uses `ode45`"
+      },
+      {
+       "t": "fig",
+       "label": "The solution is plotted",
+       "minSeries": 1
+      },
+      {
+       "t": "fig",
+       "label": "The plot has axis labels and a title",
+       "xlabel": true,
+       "ylabel": true,
+       "title": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

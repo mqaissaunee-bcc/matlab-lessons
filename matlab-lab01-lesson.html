@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Lab Companion Lab 1: The Command Window and variables</title>
+<meta name="description" content="Companion lesson for Lab 1 of the MATLAB labs in Q Matrix: Using MATLAB as a calculator, storing values in variables, calling built-in functions, and reading error messages in Q Matrix.">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#1c2126;--mute:#5d666e;--line:#d8dbd4;--acc:#0b6f6a;--accink:#fff;--sel:#e2efee;--code:#f4f6f3;--err:#b3261e;--tip:#e8f3ec;--warn:#fbefd9;--key:#e6edf9;--lab:#e2efee;--kw:#1f4fbf;--str:#8a2c8f;--com:#3c7a34;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}}
+:root[data-theme=dark]{--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:6px 10px;z-index:9}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.3rem .65rem;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hd{max-width:1100px;margin:0 auto;padding:1.4rem 1.1rem .4rem}
+.hd h1{margin:.1rem 0;font-size:1.75rem;line-height:1.2}
+.crumb{margin:0;color:var(--mute);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.sub{margin:.2rem 0;color:var(--mute);font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.8rem 0 0}.meta dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.meta dd{margin:0;font-weight:600}
+.top{max-width:1100px;margin:0 auto;padding:.5rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem;border-bottom:1px solid var(--line)}
+.top .sp{flex:1}.ts{display:inline-flex;gap:.2rem}.th select{margin-left:.2rem}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.4rem;padding:1rem 1.1rem}
+.toc{align-self:start;position:sticky;top:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem;font-size:.9rem}
+.toc ol{list-style:none;margin:.3rem 0;padding:0}
+.toc li button{width:100%;text-align:left;border:0;background:transparent;padding:.35rem .4rem;border-radius:5px;display:flex;gap:.4rem;line-height:1.3}
+.toc li button[aria-current=true]{background:var(--sel);font-weight:600}
+.tk{flex:none;width:1.05rem;height:1.05rem;border:1.5px solid var(--mute);border-radius:50%;margin-top:.1rem;font-size:.7rem;line-height:.95rem;text-align:center}
+.toc li.done .tk{background:var(--acc);border-color:var(--acc);color:var(--accink)}.toc li.done .tk::before{content:"\2713"}
+.prog{margin:0 0 .2rem;font-weight:600}
+main{min-width:0}main:focus{outline:none}
+.ixm{max-width:820px;margin:0 auto;padding:1rem 1.1rem}
+.sec h2{margin:.2rem 0 .6rem;font-size:1.4rem;line-height:1.25}
+.sec p,.sec li{max-width:46rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:0 .25em}
+.code,.out{border:1px solid var(--line);border-radius:7px;margin:.8rem 0;overflow:hidden;max-width:46rem;background:var(--code)}
+.code+.out{margin-top:-.5rem}
+.cb{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:.2rem .6rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.cb button{font-size:.75rem;padding:.05rem .5rem;text-transform:none;letter-spacing:0}
+pre{margin:0;padding:.6rem .75rem;overflow-x:auto;font:.86rem/1.5 var(--mono)}
+pre code{border:0;padding:0;background:none;font-size:1em}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.c{color:var(--com);font-style:italic}.err{color:var(--err)}.pr{color:var(--acc)}
+.box{border-radius:8px;padding:.6rem .9rem;margin:1rem 0;max-width:46rem;border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--tip)}
+.box h3{margin:.1rem 0 .3rem;font-size:1rem}.box p{margin:.3rem 0}.box ol,.box ul{margin:.3rem 0;padding-left:1.3rem}
+.box.warn{background:var(--warn);border-left-color:#c98500}.box.key{background:var(--key);border-left-color:#3b68c4}.box.lab{background:var(--lab)}.box.try{background:var(--panel)}.box.diff{background:var(--panel);border-left-color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;border-radius:6px;padding:.4rem .8rem}
+.tw{overflow-x:auto;max-width:46rem}table{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:var(--panel)}
+.fig{margin:.8rem 0;max-width:46rem}.fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.fig figcaption{font-size:.85rem;color:var(--mute)}
+.quiz{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.6rem .9rem;margin:1rem 0;max-width:46rem}
+.qo{display:flex;flex-direction:column;gap:.35rem}.qo button{text-align:left}
+.qo button.right{border-color:var(--acc);background:var(--sel);font-weight:600}.qo button.wrong{border-color:var(--err)}
+.qf{margin:.4rem 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin:1.6rem 0 1rem;max-width:46rem}
+.nav .next{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.card{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.card h3{margin:0 0 .2rem;font-size:1.1rem}.card p{margin:.25rem 0}
+.num{font-size:2rem;font-weight:700;color:var(--acc);min-width:2.4rem;line-height:1.1}
+.card.soon{opacity:.72}.card.soon .num{color:var(--mute)}
+.ex{color:var(--mute);font-size:.9rem}.st{font-weight:600;font-size:.9rem}
+.gl>div{padding:.5rem 0;border-bottom:1px solid var(--line)}.gl dt{font-weight:700}.gl dd{margin:0}.gl>div:target{background:var(--sel)}
+footer{max-width:1100px;margin:1.5rem auto 0;padding:1rem 1.1rem 2rem;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line)}footer p{margin:.2rem 0}
+#confirm{color:var(--err)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.toc{position:static}.hd h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.top,.toc,.nav,.copy{display:none}.sec[hidden]{display:block!important}.wrap{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hd"><p class="crumb">MATLAB Lab Companion · Brookdale Community College</p><h1>Lab 1: The Command Window and variables</h1><p class="sub">Using MATLAB as a calculator, storing values in variables, calling built-in functions, and reading error messages in Q Matrix.</p></header>
+<nav class="top" aria-label="Page controls"><a href="index.html">All labs</a><a href="glossary.html" target="_blank" rel="noopener">Glossary (new tab)</a><a href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=1" target="_blank" rel="noopener">Open Q Matrix (new tab)</a><span class="sp"></span><span class="ts" role="group" aria-label="Text size"><button type="button" id="tsDown" aria-label="Decrease text size">A−</button><button type="button" id="tsReset" aria-label="Reset text size">100%</button><button type="button" id="tsUp" aria-label="Increase text size">A+</button></span><label class="th">Theme <select id="theme"><option value="auto">auto</option><option value="light">light</option><option value="dark">dark</option></select></label></nav>
+<div class="wrap"><aside class="toc" aria-label="Sections"><p class="prog"><span id="done">0</span> of 7 complete</p><ol id="toc"><li><button type="button" data-k="0"><span class="tk" aria-hidden="true"></span>1.1 What MATLAB is, and where Q Matrix fits</button></li><li><button type="button" data-k="1"><span class="tk" aria-hidden="true"></span>1.2 The Command Window as a calculator</button></li><li><button type="button" data-k="2"><span class="tk" aria-hidden="true"></span>1.3 Variables and the Workspace</button></li><li><button type="button" data-k="3"><span class="tk" aria-hidden="true"></span>1.4 Built-in functions and constants</button></li><li><button type="button" data-k="4"><span class="tk" aria-hidden="true"></span>1.5 Scripts and the Editor</button></li><li><button type="button" data-k="5"><span class="tk" aria-hidden="true"></span>1.6 Reading error messages</button></li><li><button type="button" data-k="6"><span class="tk" aria-hidden="true"></span>1.7 Wrap-up</button></li></ol><p><button type="button" id="clear">Clear my progress</button></p></aside>
+<main id="main" tabindex="-1"><section class="sec" id="s1" data-k="0" hidden><h2>1.1 What MATLAB is, and where Q Matrix fits</h2>
+<p>MATLAB is a programming language built for engineering and science. The name is short for "matrix laboratory": it was designed to make calculations on lists and tables of numbers as easy as calculations on single numbers. Engineers use it to analyze test data, model circuits and machines, and draw graphs.</p>
+<p>In these labs you will write MATLAB code in <b>Q Matrix</b>, a tool that runs in your web browser. There is nothing to install. The code you write here is ordinary MATLAB code, and the same scripts run in MATLAB itself.</p>
+<p>Q Matrix has five panels. You will use all of them in this lab.</p>
+<svg viewBox="0 0 640 300" role="img" aria-label="Layout of the Q Matrix window: a Files or Lab panel and a Workspace panel on the left, the Editor above the Command Window in the middle, and the Figures panel on the right." style="max-width:46rem;width:100%;height:auto;font:13px system-ui,sans-serif">
+<rect x="1" y="1" width="638" height="34" rx="6" fill="#16323f"/><text x="14" y="23" fill="#fff" font-weight="700">Q Matrix</text><rect x="96" y="8" width="52" height="20" rx="4" fill="#0b7a75"/><text x="106" y="22" fill="#fff" font-size="11">▶ Run</text>
+<g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="44" width="150" height="120" rx="6"/><rect x="6" y="172" width="150" height="122" rx="6"/><rect x="164" y="44" width="250" height="140" rx="6"/><rect x="164" y="192" width="250" height="102" rx="6"/><rect x="422" y="44" width="212" height="250" rx="6"/></g>
+<g fill="currentColor"><text x="16" y="66" font-weight="700">Files / Lab</text><text x="16" y="86" font-size="11">your scripts, or the</text><text x="16" y="101" font-size="11">lab instructions</text><text x="16" y="194" font-weight="700">Workspace</text><text x="16" y="214" font-size="11">every variable you</text><text x="16" y="229" font-size="11">have made</text><text x="174" y="66" font-weight="700">Editor</text><text x="174" y="86" font-size="11">write and save a script,</text><text x="174" y="101" font-size="11">then press Run</text><text x="174" y="214" font-weight="700">Command Window</text><text x="174" y="234" font-size="11">results appear here; type one</text><text x="174" y="249" font-size="11">command after the &gt;&gt; prompt</text><text x="432" y="66" font-weight="700">Figures</text><text x="432" y="86" font-size="11">plots appear here</text></g>
+</svg>
+<ul><li>The <b><a class="g" href="glossary.html#command-window" target="_blank" rel="noopener">Command Window</a></b> is where you type one command at a time and see the answer straight away.</li><li>The <b><a class="g" href="glossary.html#workspace" target="_blank" rel="noopener">Workspace</a></b> lists every <a class="g" href="glossary.html#variable" target="_blank" rel="noopener">variable</a> you have created, with its value and size.</li><li>The <b><a class="g" href="glossary.html#editor" target="_blank" rel="noopener">Editor</a></b> is where you write a <a class="g" href="glossary.html#script" target="_blank" rel="noopener">script</a>: several commands saved together.</li><li>The <b>Files / Lab</b> panel holds your scripts. Press <b>Labs</b> to switch it to the instructions for a guided lab.</li><li>The <b>Figures</b> panel shows plots. You will use it in Lab 4.</li></ul>
+<aside class="box diff"><h3>Q Matrix and MATLAB</h3><p>Q Matrix covers the core of MATLAB: the language, plotting and common numerical functions. It does not include MATLAB's add-on toolboxes or 3-D plots. Anything you learn in these labs carries over to MATLAB unchanged.</p>
+</aside>
+<aside class="box try"><h3>Try it in Q Matrix</h3><ol><li>Open Q Matrix in another tab. Use the <b>Open Q Matrix</b> link at the top of this page.</li><li>Find the <code>&gt;&gt;</code> prompt at the bottom of the Command Window.</li><li>Type <code>2 + 3</code> and press Enter.</li><li>Look at the Workspace. A variable called <code>ans</code> has appeared.</li></ol>
+</aside>
+<div class="nav"><button type="button" class="prev" disabled>← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s2" data-k="1" hidden><h2>1.2 The Command Window as a calculator</h2>
+<p>The <code>&gt;&gt;</code> symbol is the <a class="g" href="glossary.html#prompt" target="_blank" rel="noopener">prompt</a>. It means MATLAB is waiting for a command. Type a calculation, press Enter, and the result is printed underneath.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; 2 + 3</span>
+ans =
+     5
+
+<span class="pr">&gt;&gt; 7 * 6</span>
+ans =
+    42
+
+<span class="pr">&gt;&gt; 10 / 4</span>
+ans =
+    2.5000
+
+<span class="pr">&gt;&gt; 2^10</span>
+ans =
+   1024
+</pre></div>
+<p>MATLAB uses <code>+</code> and <code>-</code> as you expect, <code>*</code> for multiply, <code>/</code> for divide and <code>^</code> for "to the power of". When you do not say where to store a result, MATLAB stores it in a variable named <code>ans</code>, short for answer.</p>
+<p>Calculations follow the usual <a class="g" href="glossary.html#order-of-operations" target="_blank" rel="noopener">order of operations</a> from algebra: powers first, then multiplication and division, then addition and subtraction. Parentheses override the order, and they are free, so use them whenever a formula could be misread.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; 3 + 4 * 2</span>
+ans =
+    11
+
+<span class="pr">&gt;&gt; (3 + 4) * 2</span>
+ans =
+    14
+
+<span class="pr">&gt;&gt; 100 / 5 / 2</span>
+ans =
+    10
+
+<span class="pr">&gt;&gt; 2^3 + 1</span>
+ans =
+     9
+
+<span class="pr">&gt;&gt; 2^(3 + 1)</span>
+ans =
+    16
+</pre></div>
+<aside class="box warn"><h3>Multiplication is never implied</h3><p>In algebra you can write 2x or 3(x + 1). In MATLAB you must type the star: <code>2*x</code> and <code>3*(x + 1)</code>. Leaving it out is one of the most common mistakes beginners make.</p>
+</aside>
+<div class="quiz" data-q="1"><p class="qq"><b>Quick check.</b> What does MATLAB print for <code>8 - 2 * 3</code>?</p><div class="qo"><button type="button" data-ok="0" data-fb="That would be (8 - 2) * 3. Multiplication happens before subtraction.">18</button><button type="button" data-ok="1" data-fb="2 * 3 is worked out first, giving 6, and 8 - 6 is 2.">2</button><button type="button" data-ok="0" data-fb="That is only the multiplication. The subtraction still has to happen.">6</button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s3" data-k="2" hidden><h2>1.3 Variables and the Workspace</h2>
+<p>A <a class="g" href="glossary.html#variable" target="_blank" rel="noopener">variable</a> is a named place to keep a value. You create one with the equals sign, which in MATLAB means "store the value on the right in the name on the left". This is called <a class="g" href="glossary.html#assignment" target="_blank" rel="noopener">assignment</a>.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; radius = 2.5</span>
+radius =
+    2.5000
+
+<span class="pr">&gt;&gt; area = pi * radius^2</span>
+area =
+   19.6350
+</pre></div>
+<p>After these two lines the Workspace shows <code>radius</code> and <code>area</code>. You can use them in later calculations, and you can change them: assigning to a name that already exists replaces its old value.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; radius = 4</span>
+radius =
+     4
+
+<span class="pr">&gt;&gt; area</span>
+area =
+   19.6350
+</pre></div>
+<p>Notice that <code>area</code> did <b>not</b> change when <code>radius</code> changed. A variable holds the number that was calculated at the time, not the formula. To update <code>area</code> you have to run its line again.</p>
+<p><b>Names</b> must start with a letter and can contain letters, digits and underscores, with no spaces. <code>rod_length</code>, <code>T2</code> and <code>maxSpeed</code> are fine. <code>2nd_try</code> and <code>max speed</code> are not. Names are case-sensitive, so <code>Area</code> and <code>area</code> are two different variables.</p>
+<p><b>The semicolon.</b> Ending a line with a <a class="g" href="glossary.html#semicolon" target="_blank" rel="noopener">semicolon</a> tells MATLAB to do the work quietly, without printing the result. The variable is still created.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; voltage = 9;</span>
+<span class="pr">&gt;&gt; current = 0.25;</span>
+<span class="pr">&gt;&gt; voltage * current</span>
+ans =
+    2.2500
+</pre></div>
+<aside class="box tip"><h3>Tip</h3><p>Use semicolons on lines that just set things up, and leave them off the few results you want to see. A script that prints every step is hard to read.</p>
+</aside>
+<p>Two commands help you manage variables: <code>clear</code> removes all of them, and <code>clc</code> wipes the Command Window without removing anything.</p>
+<div class="quiz" data-q="2"><p class="qq"><b>Quick check.</b> After <code>a = 5;</code> then <code>b = a + 1;</code> then <code>a = 10;</code> what is <code>b</code>?</p><div class="qo"><button type="button" data-ok="1" data-fb="`b` was calculated when `a` was 5. Changing `a` later does not go back and change `b`.">6</button><button type="button" data-ok="0" data-fb="`b` does not follow `a`. It holds the number worked out at the time, which was 5 + 1.">11</button><button type="button" data-ok="0" data-fb="The semicolon only hides the printout. The variable still exists with the value 6.">Nothing is printed, so it has no value</button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s4" data-k="3" hidden><h2>1.4 Built-in functions and constants</h2>
+<p>MATLAB comes with hundreds of <a class="g" href="glossary.html#function" target="_blank" rel="noopener">functions</a>. You call one by writing its name followed by its input in parentheses. The input is called the <a class="g" href="glossary.html#argument" target="_blank" rel="noopener">argument</a>.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; sqrt(49)</span>
+ans =
+     7
+
+<span class="pr">&gt;&gt; abs(-3.2)</span>
+ans =
+    3.2000
+
+<span class="pr">&gt;&gt; round(7.68)</span>
+ans =
+     8
+
+<span class="pr">&gt;&gt; exp(1)</span>
+ans =
+    2.7183
+
+<span class="pr">&gt;&gt; log(100)</span>
+ans =
+    4.6052
+
+<span class="pr">&gt;&gt; log10(100)</span>
+ans =
+     2
+</pre></div>
+<p>Two of these surprise people. <code>log</code> is the natural logarithm (base e); for base 10 use <code>log10</code>. And <code>exp(x)</code> means e to the power x, so <code>exp(1)</code> is the number e itself.</p>
+<p>The constant <code>pi</code> is built in. Use it instead of typing 3.14.</p>
+<p><b>Angles are in radians.</b> <code>sin</code>, <code>cos</code> and <code>tan</code> expect <a class="g" href="glossary.html#radians" target="_blank" rel="noopener">radians</a>, not degrees. To convert degrees to radians, multiply by <code>pi/180</code>. MATLAB also has <code>sind</code>, <code>cosd</code> and <code>tand</code>, which take degrees directly.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; sin(30)</span>
+ans =
+   -0.9880
+
+<span class="pr">&gt;&gt; sin(30 * pi/180)</span>
+ans =
+    0.5000
+
+<span class="pr">&gt;&gt; sind(30)</span>
+ans =
+    0.5000
+</pre></div>
+<p>The first answer is the sine of 30 radians, which is rarely what you want.</p>
+<p>Functions can be combined with arithmetic and with each other. MATLAB works from the inside out.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; hyp = sqrt(3^2 + 4^2)</span>
+hyp =
+     5
+
+<span class="pr">&gt;&gt; angle_deg = atan(3/4) * 180/pi</span>
+angle_deg =
+   36.8699
+</pre></div>
+<div class="tw"><table><thead><tr><th scope="col">Function</th><th scope="col">What it gives</th></tr></thead><tbody><tr><td><code>sqrt(x)</code></td><td>square root</td></tr><tr><td><code>abs(x)</code></td><td>absolute value</td></tr><tr><td><code>exp(x)</code></td><td>e to the power x</td></tr><tr><td><code>log(x)</code>, <code>log10(x)</code></td><td>natural log, base-10 log</td></tr><tr><td><code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code></td><td>trig functions, x in radians</td></tr><tr><td><code>sind(x)</code>, <code>cosd(x)</code>, <code>tand(x)</code></td><td>trig functions, x in degrees</td></tr><tr><td><code>round(x)</code>, <code>floor(x)</code>, <code>ceil(x)</code></td><td>nearest, next lower, next higher whole number</td></tr></tbody></table></div>
+<div class="quiz" data-q="3"><p class="qq"><b>Quick check.</b> Which line gives the cosine of 60 degrees?</p><div class="qo"><button type="button" data-ok="0" data-fb="That is the cosine of 60 radians."><code>cos(60)</code></button><button type="button" data-ok="1" data-fb="Multiplying by pi/180 converts degrees to radians first. `cosd(60)` would also work."><code>cos(60*pi/180)</code></button><button type="button" data-ok="0" data-fb="A function's input goes inside parentheses."><code>cos 60</code></button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s5" data-k="4" hidden><h2>1.5 Scripts and the Editor</h2>
+<p>The Command Window is good for trying things, but everything you type there is gone once it scrolls away. For any calculation with more than a couple of steps, write a <a class="g" href="glossary.html#script" target="_blank" rel="noopener">script</a>: a file of commands that MATLAB runs from top to bottom, exactly as if you had typed them one after another.</p>
+<p>In Q Matrix you write scripts in the Editor and press <b>Run</b> (or Ctrl+Enter). Your scripts are saved in the browser automatically.</p>
+<p>A line that starts with a percent sign is a <a class="g" href="glossary.html#comment" target="_blank" rel="noopener">comment</a>. MATLAB ignores it. Comments are notes for the people reading the script, including you next week. You can also put a comment at the end of a line of code.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code><span class="c">% Cylinder volume and surface area</span>
+r = 0.15;        <span class="c">% radius (m)</span>
+h = 0.40;        <span class="c">% height (m)</span>
+
+volume = pi * r^2 * h
+surface = 2*pi*r*h + 2*pi*r^2</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>volume =
+    0.0283
+
+surface =
+    0.5184
+</pre></div>
+<p>Three habits make scripts easier to get right:</p>
+<ul><li>Put the given numbers at the top, each in its own variable with a comment giving the units.</li><li>Write formulas using the variable names, not the numbers. Then changing one value at the top updates everything.</li><li>Start a script with <code>clear</code> so that variables left over from an earlier run cannot hide a mistake.</li></ul>
+<aside class="box key"><h3>A script runs top to bottom</h3><p>A variable must be created on an earlier line before it is used on a later one. If line 3 uses <code>h</code> and <code>h</code> is not defined until line 5, MATLAB stops at line 3.</p>
+</aside>
+<p>The first two exercises practice this. In each one, the starter script has lines such as <code>area = [];</code>. Replace each <code>[]</code> with your own code.</p>
+<aside class="box lab"><h3>Now do Lab 1A: A calculator with a memory</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=1A" target="_blank" rel="noopener">Open Lab 1A in Q Matrix (new tab)</a></p></aside>
+<aside class="box lab"><h3>Now do Lab 1B: Built-in functions and order of operations</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=1B" target="_blank" rel="noopener">Open Lab 1B in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s6" data-k="5" hidden><h2>1.6 Reading error messages</h2>
+<p>Everyone who programs sees error messages many times a day. An error is not a failure. It is MATLAB telling you which line it could not carry out, and usually why. Q Matrix prints errors in red and marks the line number in the Editor.</p>
+<p>There are two kinds.</p>
+<p><b>Syntax errors</b> are typing mistakes that break the grammar of the language, such as a missing parenthesis. MATLAB finds these before it runs anything, so none of the script runs.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; x = (3 + 4 * 2</span>
+<span class="err">Error: missing closing ")".</span>
+</pre></div>
+<p><b>Run-time errors</b> happen while the script is running, when a line is grammatically fine but cannot be done. Lines above it have already run.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; y = sqroot(16)</span>
+<span class="err">Error: Unrecognized function or variable 'sqroot'. Did you mean "sqrt"?</span>
+<span class="pr">&gt;&gt; total = X + 1</span>
+<span class="err">Error: Unrecognized function or variable 'X'.</span>
+</pre></div>
+<p>The first message says there is nothing named <code>sqroot</code>, and suggests the name you probably meant. The second is the same message for a different reason: no variable <code>X</code> exists yet. Remember that names are case-sensitive.</p>
+<div class="tw"><table><thead><tr><th scope="col">What the message says</th><th scope="col">Usual cause</th></tr></thead><tbody><tr><td>Unrecognized function or variable</td><td>a misspelled name, the wrong capital letters, or a variable used before it was created</td></tr><tr><td>missing closing ")"</td><td>parentheses that do not pair up; count the opening and closing ones</td></tr><tr><td>unexpected ...</td><td>a missing operator, often a forgotten <code>*</code></td></tr><tr><td>unexpected "="</td><td>the left side of <code>=</code> is not a variable name</td></tr></tbody></table></div>
+<p>A reliable method:</p>
+<ol><li>Read the <b>line number</b> and go to that line.</li><li>Read the <b>whole message</b>. It names the thing MATLAB did not understand.</li><li>Fix <b>one</b> error, then run again. One mistake can cause several messages, and fixing the first often clears the rest.</li></ol>
+<aside class="box warn"><h3>Watch out</h3><p>MATLAB only reports the first error it meets. After you fix it, the next run may stop at a different line. That is progress, not a new problem.</p>
+</aside>
+<aside class="box lab"><h3>Now do Lab 1C: Read the error, fix the line</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=1C" target="_blank" rel="noopener">Open Lab 1C in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s7" data-k="6" hidden><h2>1.7 Wrap-up</h2>
+<p>You can now use MATLAB as a calculator, keep results in variables, call built-in functions and write a short script.</p>
+<div class="tw"><table><thead><tr><th scope="col">You want to</th><th scope="col">Type</th></tr></thead><tbody><tr><td>store a value</td><td><code>name = value</code></td></tr><tr><td>hide the printout</td><td>end the line with <code>;</code></td></tr><tr><td>see a variable</td><td>type its name</td></tr><tr><td>remove all variables</td><td><code>clear</code></td></tr><tr><td>wipe the Command Window</td><td><code>clc</code></td></tr><tr><td>add a note</td><td><code>% text</code></td></tr><tr><td>run the script</td><td>press <b>Run</b> or Ctrl+Enter</td></tr></tbody></table></div>
+<p>Before you move on, check that you can explain each of these in a sentence:</p>
+<ul><li>why <code>area</code> does not change when you change <code>radius</code> afterwards</li><li>what a semicolon at the end of a line does</li><li>why <code>sin(30)</code> is not 0.5</li><li>the difference between a syntax error and a run-time error</li></ul>
+<p>When all three exercises show a check mark in Q Matrix, enter your name in the Lab panel and copy the <b>lab result code</b>. Submit that code as your instructor directs.</p>
+<p>Next, Lab 2 introduces the idea MATLAB is named for: storing many numbers in one variable.</p>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete</button></div></section>
+</main></div>
+<footer><p>Built for MATLAB Lab Companion at Brookdale Community College, 2026. It accompanies Lab 1 (exercises 1A to 1C) in Q Matrix.</p><p>Q Matrix is an independent teaching tool and is not affiliated with MathWorks. MATLAB is a trademark of The MathWorks, Inc.</p></footer>
+<script>var LESSON_KEY="matlab-lessons.lab1",LESSON_N=7;
+(function () {
+  var S = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  var $ = function (id) { return document.getElementById(id); };
+  // text size and theme (shared by every page of the site)
+  var fs = parseInt(S.get('matlab-lessons.fs') || '100', 10) || 100;
+  function setFs(v) { fs = Math.max(80, Math.min(160, v)); document.documentElement.style.setProperty('--fs', fs + '%'); $('tsReset').textContent = fs + '%'; S.set('matlab-lessons.fs', String(fs)); }
+  $('tsDown').onclick = function () { setFs(fs - 10); }; $('tsUp').onclick = function () { setFs(fs + 10); }; $('tsReset').onclick = function () { setFs(100); }; setFs(fs);
+  var th = $('theme'); th.value = S.get('matlab-lessons.theme') || 'auto';
+  function setTheme() { if (th.value === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th.value); S.set('matlab-lessons.theme', th.value); }
+  th.onchange = setTheme; setTheme();
+  // copy buttons
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.onclick = function () { var t = b.parentNode.parentNode.querySelector('pre').textContent; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); }, function () { b.textContent = 'Select and copy'; }); } catch (e) { b.textContent = 'Select and copy'; } }; });
+  // quick checks
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (q) { var f = q.querySelector('.qf'); Array.prototype.forEach.call(q.querySelectorAll('.qo button'), function (b) { b.onclick = function () { var ok = b.getAttribute('data-ok') === '1'; b.className = ok ? 'right' : 'wrong'; f.textContent = (ok ? 'Correct. ' : 'Not quite. ') + b.getAttribute('data-fb'); }; }); });
+  // index page: show status of each lesson
+  Array.prototype.forEach.call(document.querySelectorAll('.st[data-key]'), function (p) { var d = []; try { d = JSON.parse(S.get(p.getAttribute('data-key')) || '[]'); } catch (e) { } var n = +p.getAttribute('data-n'); p.textContent = !d.length ? 'Not started' : d.length >= n ? 'Complete' : 'In progress: ' + d.length + ' of ' + n + ' sections'; });
+  if (!LESSON_KEY) return;
+  // lesson page: one section at a time, progress saved in this browser
+  var done = []; try { done = JSON.parse(S.get(LESSON_KEY) || '[]'); } catch (e) { done = []; }
+  var secs = document.querySelectorAll('.sec'), items = document.querySelectorAll('#toc li'), cur = 0;
+  function paint() { for (var i = 0; i < items.length; i++) { items[i].className = done.indexOf(i) >= 0 ? 'done' : ''; var b = items[i].querySelector('button'); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); b.setAttribute('aria-label', b.textContent + (done.indexOf(i) >= 0 ? ', complete' : '')); } $('done').textContent = done.length; }
+  function show(k, focus) { cur = Math.max(0, Math.min(secs.length - 1, k)); for (var i = 0; i < secs.length; i++) secs[i].hidden = i !== cur; paint(); S.set(LESSON_KEY + '.at', String(cur)); if (focus) { var m = $('main'); m.focus(); window.scrollTo(0, Math.max(0, m.getBoundingClientRect().top + window.pageYOffset - 10)); } }
+  Array.prototype.forEach.call(document.querySelectorAll('#toc button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-k'), true); }; });
+  Array.prototype.forEach.call(secs, function (s, k) {
+    s.querySelector('.prev').onclick = function () { show(k - 1, true); };
+    s.querySelector('.next').onclick = function () { if (done.indexOf(k) < 0) { done.push(k); S.set(LESSON_KEY, JSON.stringify(done)); } if (k < secs.length - 1) show(k + 1, true); else { paint(); this.textContent = 'Lesson complete'; } };
+  });
+  var clr = $('clear'); clr.onclick = function () { if (clr.getAttribute('data-sure')) { done = []; S.del(LESSON_KEY); S.del(LESSON_KEY + '.at'); clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; show(0, false); } else { clr.setAttribute('data-sure', '1'); clr.textContent = 'Really clear? Press again'; setTimeout(function () { clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; }, 3500); } };
+  var start = 0, m = /^#s(\d+)$/.exec(location.hash || ''); if (m) start = +m[1] - 1; else start = parseInt(S.get(LESSON_KEY + '.at') || '0', 10) || 0;
+  show(start, false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Lab Companion Lab 7: Loops</title>
+<meta name="description" content="Companion lesson for Lab 7 of the MATLAB labs in Q Matrix: Repeating work with for and while loops, keeping running totals, filling arrays, and knowing when a loop is not needed in Q Matrix.">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#1c2126;--mute:#5d666e;--line:#d8dbd4;--acc:#0b6f6a;--accink:#fff;--sel:#e2efee;--code:#f4f6f3;--err:#b3261e;--tip:#e8f3ec;--warn:#fbefd9;--key:#e6edf9;--lab:#e2efee;--kw:#1f4fbf;--str:#8a2c8f;--com:#3c7a34;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}}
+:root[data-theme=dark]{--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:6px 10px;z-index:9}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.3rem .65rem;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hd{max-width:1100px;margin:0 auto;padding:1.4rem 1.1rem .4rem}
+.hd h1{margin:.1rem 0;font-size:1.75rem;line-height:1.2}
+.crumb{margin:0;color:var(--mute);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.sub{margin:.2rem 0;color:var(--mute);font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.8rem 0 0}.meta dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.meta dd{margin:0;font-weight:600}
+.top{max-width:1100px;margin:0 auto;padding:.5rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem;border-bottom:1px solid var(--line)}
+.top .sp{flex:1}.ts{display:inline-flex;gap:.2rem}.th select{margin-left:.2rem}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.4rem;padding:1rem 1.1rem}
+.toc{align-self:start;position:sticky;top:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem;font-size:.9rem}
+.toc ol{list-style:none;margin:.3rem 0;padding:0}
+.toc li button{width:100%;text-align:left;border:0;background:transparent;padding:.35rem .4rem;border-radius:5px;display:flex;gap:.4rem;line-height:1.3}
+.toc li button[aria-current=true]{background:var(--sel);font-weight:600}
+.tk{flex:none;width:1.05rem;height:1.05rem;border:1.5px solid var(--mute);border-radius:50%;margin-top:.1rem;font-size:.7rem;line-height:.95rem;text-align:center}
+.toc li.done .tk{background:var(--acc);border-color:var(--acc);color:var(--accink)}.toc li.done .tk::before{content:"\2713"}
+.prog{margin:0 0 .2rem;font-weight:600}
+main{min-width:0}main:focus{outline:none}
+.ixm{max-width:820px;margin:0 auto;padding:1rem 1.1rem}
+.sec h2{margin:.2rem 0 .6rem;font-size:1.4rem;line-height:1.25}
+.sec p,.sec li{max-width:46rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:0 .25em}
+.code,.out{border:1px solid var(--line);border-radius:7px;margin:.8rem 0;overflow:hidden;max-width:46rem;background:var(--code)}
+.code+.out{margin-top:-.5rem}
+.cb{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:.2rem .6rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.cb button{font-size:.75rem;padding:.05rem .5rem;text-transform:none;letter-spacing:0}
+pre{margin:0;padding:.6rem .75rem;overflow-x:auto;font:.86rem/1.5 var(--mono)}
+pre code{border:0;padding:0;background:none;font-size:1em}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.c{color:var(--com);font-style:italic}.err{color:var(--err)}.pr{color:var(--acc)}
+.box{border-radius:8px;padding:.6rem .9rem;margin:1rem 0;max-width:46rem;border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--tip)}
+.box h3{margin:.1rem 0 .3rem;font-size:1rem}.box p{margin:.3rem 0}.box ol,.box ul{margin:.3rem 0;padding-left:1.3rem}
+.box.warn{background:var(--warn);border-left-color:#c98500}.box.key{background:var(--key);border-left-color:#3b68c4}.box.lab{background:var(--lab)}.box.try{background:var(--panel)}.box.diff{background:var(--panel);border-left-color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;border-radius:6px;padding:.4rem .8rem}
+.tw{overflow-x:auto;max-width:46rem}table{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:var(--panel)}
+.fig{margin:.8rem 0;max-width:46rem}.fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.fig figcaption{font-size:.85rem;color:var(--mute)}
+.quiz{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.6rem .9rem;margin:1rem 0;max-width:46rem}
+.qo{display:flex;flex-direction:column;gap:.35rem}.qo button{text-align:left}
+.qo button.right{border-color:var(--acc);background:var(--sel);font-weight:600}.qo button.wrong{border-color:var(--err)}
+.qf{margin:.4rem 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin:1.6rem 0 1rem;max-width:46rem}
+.nav .next{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.card{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.card h3{margin:0 0 .2rem;font-size:1.1rem}.card p{margin:.25rem 0}
+.num{font-size:2rem;font-weight:700;color:var(--acc);min-width:2.4rem;line-height:1.1}
+.card.soon{opacity:.72}.card.soon .num{color:var(--mute)}
+.ex{color:var(--mute);font-size:.9rem}.st{font-weight:600;font-size:.9rem}
+.gl>div{padding:.5rem 0;border-bottom:1px solid var(--line)}.gl dt{font-weight:700}.gl dd{margin:0}.gl>div:target{background:var(--sel)}
+footer{max-width:1100px;margin:1.5rem auto 0;padding:1rem 1.1rem 2rem;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line)}footer p{margin:.2rem 0}
+#confirm{color:var(--err)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.toc{position:static}.hd h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.top,.toc,.nav,.copy{display:none}.sec[hidden]{display:block!important}.wrap{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hd"><p class="crumb">MATLAB Lab Companion · Brookdale Community College</p><h1>Lab 7: Loops</h1><p class="sub">Repeating work with for and while loops, keeping running totals, filling arrays, and knowing when a loop is not needed in Q Matrix.</p></header>
+<nav class="top" aria-label="Page controls"><a href="index.html">All labs</a><a href="glossary.html" target="_blank" rel="noopener">Glossary (new tab)</a><a href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=7" target="_blank" rel="noopener">Open Q Matrix (new tab)</a><span class="sp"></span><span class="ts" role="group" aria-label="Text size"><button type="button" id="tsDown" aria-label="Decrease text size">A−</button><button type="button" id="tsReset" aria-label="Reset text size">100%</button><button type="button" id="tsUp" aria-label="Increase text size">A+</button></span><label class="th">Theme <select id="theme"><option value="auto">auto</option><option value="light">light</option><option value="dark">dark</option></select></label></nav>
+<div class="wrap"><aside class="toc" aria-label="Sections"><p class="prog"><span id="done">0</span> of 6 complete</p><ol id="toc"><li><button type="button" data-k="0"><span class="tk" aria-hidden="true"></span>7.1 The for loop</button></li><li><button type="button" data-k="1"><span class="tk" aria-hidden="true"></span>7.2 Running totals and filling a vector</button></li><li><button type="button" data-k="2"><span class="tk" aria-hidden="true"></span>7.3 The while loop</button></li><li><button type="button" data-k="3"><span class="tk" aria-hidden="true"></span>7.4 Decisions inside loops</button></li><li><button type="button" data-k="4"><span class="tk" aria-hidden="true"></span>7.5 Loop, or no loop?</button></li><li><button type="button" data-k="5"><span class="tk" aria-hidden="true"></span>7.6 Wrap-up</button></li></ol><p><button type="button" id="clear">Clear my progress</button></p></aside>
+<main id="main" tabindex="-1"><section class="sec" id="s1" data-k="0" hidden><h2>7.1 The for loop</h2>
+<p>A <a class="g" href="glossary.html#loop" target="_blank" rel="noopener">loop</a> repeats a block of code. Use a <code>for</code> loop when you know in advance how many times to repeat.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">for</span> k = 1:4
+    fprintf(<span class="s">'Pass %d\n'</span>, k);
+<span class="k">end</span></code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>Pass 1
+Pass 2
+Pass 3
+Pass 4
+</pre></div>
+<p>The first line names a <a class="g" href="glossary.html#loop-variable" target="_blank" rel="noopener">loop variable</a>, here <code>k</code>, and a list of values for it. MATLAB sets <code>k</code> to the first value and runs the block, then sets it to the second value and runs the block again, and so on to the end of the list. The block ends at <code>end</code>.</p>
+<p>The list is an ordinary vector, usually made with the colon operator, so it can count in any step or even backwards.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">for</span> t = 0:0.5:1.5
+    fprintf(<span class="s">'t = %.1f, height = %.2f\n'</span>, t, 20 - 4.905*t^2);
+<span class="k">end</span></code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>t = 0.0, height = 20.00
+t = 0.5, height = 18.77
+t = 1.0, height = 15.09
+t = 1.5, height = 8.96
+</pre></div>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code><span class="k">for</span> n = 3:-1:1
+    disp(n)
+<span class="k">end</span>
+disp(<span class="s">'Go'</span>)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>     3
+     2
+     1
+Go
+</pre></div>
+<p>The loop variable is a normal variable. You can use it in calculations inside the loop, and it still exists afterwards, holding its last value.</p>
+<div class="quiz" data-q="1"><p class="qq"><b>Quick check.</b> How many times does the block run in <code>for k = 2:2:10</code>?</p><div class="qo"><button type="button" data-ok="0" data-fb="The list is 2, 4, 6, 8, 10, not every number up to 10.">10</button><button type="button" data-ok="1" data-fb="`2:2:10` has five values, and the block runs once for each.">5</button><button type="button" data-ok="0" data-fb="Both ends are included: 2, 4, 6, 8, 10.">4</button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<div class="nav"><button type="button" class="prev" disabled>← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s2" data-k="1" hidden><h2>7.2 Running totals and filling a vector</h2>
+<p>Two patterns account for most loops you will write.</p>
+<p><b>The running total.</b> Start a variable at zero before the loop, and add to it on each pass.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>total = 0;
+<span class="k">for</span> k = 1:5
+    total = total + k;
+<span class="k">end</span>
+disp(total)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>    15
+</pre></div>
+<p>The line <code>total = total + k</code> is not an equation. Remember that <code>=</code> means "work out the right side, then store it in the name on the left". So it reads: take the current total, add <code>k</code>, and store the result back in <code>total</code>.</p>
+<p>The starting line matters. Without <code>total = 0</code> before the loop, the first pass would try to use a variable that does not exist yet.</p>
+<p><b>Filling a vector.</b> Use the loop variable as an index to set one element per pass.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>sq = zeros(1, 5);
+<span class="k">for</span> k = 1:5
+    sq(k) = k^2;
+<span class="k">end</span>
+disp(sq)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>     1     4     9    16    25
+</pre></div>
+<p>Creating <code>sq</code> at its full size before the loop is called <a class="g" href="glossary.html#preallocation" target="_blank" rel="noopener">preallocation</a>. MATLAB can grow a vector one element at a time, but that is slow for long vectors, and preallocating also makes the intended size clear.</p>
+<p>Often each element depends on the one before it. Then the loop must start at 2, because element 1 has nothing before it.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>bal = zeros(1, 5);
+bal(1) = 1000;
+<span class="k">for</span> k = 2:5
+    bal(k) = bal(k-1) * 1.05;
+<span class="k">end</span>
+fprintf(<span class="s">'%.2f\n'</span>, bal);</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>1000.00
+1050.00
+1102.50
+1157.63
+1215.51
+</pre></div>
+<aside class="box lab"><h3>Now do Lab 7A: Counting loops</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=7A" target="_blank" rel="noopener">Open Lab 7A in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s3" data-k="2" hidden><h2>7.3 The while loop</h2>
+<p>Sometimes you cannot say in advance how many passes are needed: keep halving until the value is small enough, keep asking until the answer is valid. A <code>while</code> loop repeats <b>as long as a condition is true</b>.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>x = 100;
+steps = 0;
+<span class="k">while</span> x &gt; 1
+    x = x / 2;
+    steps = steps + 1;
+<span class="k">end</span>
+fprintf(<span class="s">'%d halvings, final value %.4f\n'</span>, steps, x);</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>7 halvings, final value 0.7813
+</pre></div>
+<p>MATLAB checks the condition before every pass. If it is true the block runs; then the condition is checked again. As soon as it is false, the loop ends and the script carries on after <code>end</code>. If the condition is false the very first time, the block never runs.</p>
+<p>Something inside the block must eventually make the condition false. If nothing does, the loop never ends.</p>
+<aside class="box warn"><h3>Infinite loops</h3><p>If the status at the top of Q Matrix stays on "Running…", your loop is probably stuck. Press <b>Stop</b>. Then check that the variable in the condition really changes inside the loop, and in the right direction.</p>
+</aside>
+<div class="tw"><table><thead><tr><th scope="col">Use</th><th scope="col">When</th></tr></thead><tbody><tr><td><code>for</code></td><td>you know the number of passes, or you are stepping through a vector</td></tr><tr><td><code>while</code></td><td>you repeat until something happens, and cannot say how long that takes</td></tr></tbody></table></div>
+<div class="quiz" data-q="2"><p class="qq"><b>Quick check.</b> What does this print? <code>n = 0; while n &lt; 3, n = n + 1; end, disp(n)</code></p><div class="qo"><button type="button" data-ok="0" data-fb="When `n` is 2 the condition `2 &lt; 3` is still true, so the loop runs once more.">2</button><button type="button" data-ok="1" data-fb="The loop stops when `n &lt; 3` becomes false, which first happens at 3.">3</button><button type="button" data-ok="0" data-fb="Once `n` is 3 the condition is false and the block does not run again.">4</button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<aside class="box lab"><h3>Now do Lab 7B: Repeat until done</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=7B" target="_blank" rel="noopener">Open Lab 7B in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s4" data-k="3" hidden><h2>7.4 Decisions inside loops</h2>
+<p>A loop can contain an <code>if</code>, and that combination can express almost any rule for processing data: look at each value in turn and decide what to do with it.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>v = [12 -3 7 0 -8 5];
+nNeg = 0;
+<span class="k">for</span> k = 1:numel(v)
+    <span class="k">if</span> v(k) &lt; 0
+        nNeg = nNeg + 1;
+    <span class="k">end</span>
+<span class="k">end</span>
+fprintf(<span class="s">'%d negative values\n'</span>, nNeg);</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>2 negative values
+</pre></div>
+<p><code>1:numel(v)</code> steps through every position of <code>v</code>, whatever its length. Each <code>if</code> needs its own <code>end</code>, and so does the <code>for</code>. Indentation keeps them straight.</p>
+<p>Two commands change the flow of a loop:</p>
+<ul><li><code>break</code> leaves the loop immediately.</li><li><code>continue</code> skips the rest of this pass and moves to the next one.</li></ul>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>v = [4 9 2 15 7 20];
+<span class="k">for</span> k = 1:numel(v)
+    <span class="k">if</span> v(k) &gt; 10
+        fprintf(<span class="s">'First value above 10 is %d, at position %d\n'</span>, v(k), k);
+        <span class="k">break</span>
+    <span class="k">end</span>
+<span class="k">end</span></code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>First value above 10 is 15, at position 4
+</pre></div>
+<p>Without the <code>break</code>, the loop would go on and report 20 as well.</p>
+<aside class="box lab"><h3>Now do Lab 7C: A loop with a decision inside</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=7C" target="_blank" rel="noopener">Open Lab 7C in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s5" data-k="4" hidden><h2>7.5 Loop, or no loop?</h2>
+<p>In Lab 3 you learned that MATLAB can work on a whole array at once. Many loops can be replaced by a single vectorized line that is shorter and easier to check.</p>
+<div class="tw"><table><thead><tr><th scope="col">With a loop</th><th scope="col">Without</th></tr></thead><tbody><tr><td>add up the elements</td><td><code>sum(v)</code></td></tr><tr><td>square each element</td><td><code>v.^2</code></td></tr><tr><td>count the negatives</td><td><code>sum(v &lt; 0)</code></td></tr><tr><td>find the first above 10</td><td><code>find(v &gt; 10, 1)</code></td></tr><tr><td>running total</td><td><code>cumsum(v)</code></td></tr></tbody></table></div>
+<p>So when is a loop the right tool?</p>
+<ul><li>When each step <b>depends on the result of the step before</b>, as in the bank balance and the bouncing ball.</li><li>When you <b>do not know how many steps</b> there will be, which calls for <code>while</code>.</li><li>When each pass does something that is not plain arithmetic, such as printing a line or drawing a frame of an animation.</li><li>When the vectorized form would be so clever that nobody could read it.</li></ul>
+<p>Both styles are correct. Use whichever makes the calculation easiest to follow, and prefer the vectorized form when it is a simple, direct statement of the formula.</p>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s6" data-k="5" hidden><h2>7.6 Wrap-up</h2>
+<div class="tw"><table><thead><tr><th scope="col">You want to</th><th scope="col">Type</th></tr></thead><tbody><tr><td>repeat a set number of times</td><td><code>for k = 1:n ... end</code></td></tr><tr><td>step through a vector</td><td><code>for k = 1:numel(v) ... end</code></td></tr><tr><td>repeat while a condition holds</td><td><code>while condition ... end</code></td></tr><tr><td>keep a running total</td><td><code>total = 0;</code> before, <code>total = total + x;</code> inside</td></tr><tr><td>fill a vector</td><td><code>y = zeros(1, n);</code> before, <code>y(k) = ...;</code> inside</td></tr><tr><td>leave a loop early</td><td><code>break</code></td></tr><tr><td>skip to the next pass</td><td><code>continue</code></td></tr><tr><td>stop a stuck script</td><td>the <b>Stop</b> button</td></tr></tbody></table></div>
+<p>Check that you can explain:</p>
+<ul><li>what <code>total = total + k</code> does, in words</li><li>why a running total needs a starting line before the loop</li><li>how to choose between <code>for</code> and <code>while</code></li><li>what causes an infinite loop</li></ul>
+<p>When 7A, 7B and 7C all show a check mark, copy your lab result code from the Lab panel.</p>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete</button></div></section>
+</main></div>
+<footer><p>Built for MATLAB Lab Companion at Brookdale Community College, 2026. It accompanies Lab 7 (exercises 7A to 7C) in Q Matrix.</p><p>Q Matrix is an independent teaching tool and is not affiliated with MathWorks. MATLAB is a trademark of The MathWorks, Inc.</p></footer>
+<script>var LESSON_KEY="matlab-lessons.lab7",LESSON_N=6;
+(function () {
+  var S = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  var $ = function (id) { return document.getElementById(id); };
+  // text size and theme (shared by every page of the site)
+  var fs = parseInt(S.get('matlab-lessons.fs') || '100', 10) || 100;
+  function setFs(v) { fs = Math.max(80, Math.min(160, v)); document.documentElement.style.setProperty('--fs', fs + '%'); $('tsReset').textContent = fs + '%'; S.set('matlab-lessons.fs', String(fs)); }
+  $('tsDown').onclick = function () { setFs(fs - 10); }; $('tsUp').onclick = function () { setFs(fs + 10); }; $('tsReset').onclick = function () { setFs(100); }; setFs(fs);
+  var th = $('theme'); th.value = S.get('matlab-lessons.theme') || 'auto';
+  function setTheme() { if (th.value === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th.value); S.set('matlab-lessons.theme', th.value); }
+  th.onchange = setTheme; setTheme();
+  // copy buttons
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.onclick = function () { var t = b.parentNode.parentNode.querySelector('pre').textContent; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); }, function () { b.textContent = 'Select and copy'; }); } catch (e) { b.textContent = 'Select and copy'; } }; });
+  // quick checks
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (q) { var f = q.querySelector('.qf'); Array.prototype.forEach.call(q.querySelectorAll('.qo button'), function (b) { b.onclick = function () { var ok = b.getAttribute('data-ok') === '1'; b.className = ok ? 'right' : 'wrong'; f.textContent = (ok ? 'Correct. ' : 'Not quite. ') + b.getAttribute('data-fb'); }; }); });
+  // index page: show status of each lesson
+  Array.prototype.forEach.call(document.querySelectorAll('.st[data-key]'), function (p) { var d = []; try { d = JSON.parse(S.get(p.getAttribute('data-key')) || '[]'); } catch (e) { } var n = +p.getAttribute('data-n'); p.textContent = !d.length ? 'Not started' : d.length >= n ? 'Complete' : 'In progress: ' + d.length + ' of ' + n + ' sections'; });
+  if (!LESSON_KEY) return;
+  // lesson page: one section at a time, progress saved in this browser
+  var done = []; try { done = JSON.parse(S.get(LESSON_KEY) || '[]'); } catch (e) { done = []; }
+  var secs = document.querySelectorAll('.sec'), items = document.querySelectorAll('#toc li'), cur = 0;
+  function paint() { for (var i = 0; i < items.length; i++) { items[i].className = done.indexOf(i) >= 0 ? 'done' : ''; var b = items[i].querySelector('button'); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); b.setAttribute('aria-label', b.textContent + (done.indexOf(i) >= 0 ? ', complete' : '')); } $('done').textContent = done.length; }
+  function show(k, focus) { cur = Math.max(0, Math.min(secs.length - 1, k)); for (var i = 0; i < secs.length; i++) secs[i].hidden = i !== cur; paint(); S.set(LESSON_KEY + '.at', String(cur)); if (focus) { var m = $('main'); m.focus(); window.scrollTo(0, Math.max(0, m.getBoundingClientRect().top + window.pageYOffset - 10)); } }
+  Array.prototype.forEach.call(document.querySelectorAll('#toc button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-k'), true); }; });
+  Array.prototype.forEach.call(secs, function (s, k) {
+    s.querySelector('.prev').onclick = function () { show(k - 1, true); };
+    s.querySelector('.next').onclick = function () { if (done.indexOf(k) < 0) { done.push(k); S.set(LESSON_KEY, JSON.stringify(done)); } if (k < secs.length - 1) show(k + 1, true); else { paint(); this.textContent = 'Lesson complete'; } };
+  });
+  var clr = $('clear'); clr.onclick = function () { if (clr.getAttribute('data-sure')) { done = []; S.del(LESSON_KEY); S.del(LESSON_KEY + '.at'); clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; show(0, false); } else { clr.setAttribute('data-sure', '1'); clr.textContent = 'Really clear? Press again'; setTimeout(function () { clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; }, 3500); } };
+  var start = 0, m = /^#s(\d+)$/.exec(location.hash || ''); if (m) start = +m[1] - 1; else start = parseInt(S.get(LESSON_KEY + '.at') || '0', 10) || 0;
+  show(start, false);
+})();
+</script>
+</body>
+</html>

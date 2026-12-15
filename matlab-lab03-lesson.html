@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Lab Companion Lab 3: Element-by-element math and built-in functions</title>
+<meta name="description" content="Companion lesson for Lab 3 of the MATLAB labs in Q Matrix: Calculating with whole arrays using the dot operators, summarizing data, and telling element-wise math from matrix math in Q Matrix.">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#1c2126;--mute:#5d666e;--line:#d8dbd4;--acc:#0b6f6a;--accink:#fff;--sel:#e2efee;--code:#f4f6f3;--err:#b3261e;--tip:#e8f3ec;--warn:#fbefd9;--key:#e6edf9;--lab:#e2efee;--kw:#1f4fbf;--str:#8a2c8f;--com:#3c7a34;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}}
+:root[data-theme=dark]{--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:6px 10px;z-index:9}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.3rem .65rem;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hd{max-width:1100px;margin:0 auto;padding:1.4rem 1.1rem .4rem}
+.hd h1{margin:.1rem 0;font-size:1.75rem;line-height:1.2}
+.crumb{margin:0;color:var(--mute);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.sub{margin:.2rem 0;color:var(--mute);font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.8rem 0 0}.meta dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.meta dd{margin:0;font-weight:600}
+.top{max-width:1100px;margin:0 auto;padding:.5rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem;border-bottom:1px solid var(--line)}
+.top .sp{flex:1}.ts{display:inline-flex;gap:.2rem}.th select{margin-left:.2rem}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.4rem;padding:1rem 1.1rem}
+.toc{align-self:start;position:sticky;top:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem;font-size:.9rem}
+.toc ol{list-style:none;margin:.3rem 0;padding:0}
+.toc li button{width:100%;text-align:left;border:0;background:transparent;padding:.35rem .4rem;border-radius:5px;display:flex;gap:.4rem;line-height:1.3}
+.toc li button[aria-current=true]{background:var(--sel);font-weight:600}
+.tk{flex:none;width:1.05rem;height:1.05rem;border:1.5px solid var(--mute);border-radius:50%;margin-top:.1rem;font-size:.7rem;line-height:.95rem;text-align:center}
+.toc li.done .tk{background:var(--acc);border-color:var(--acc);color:var(--accink)}.toc li.done .tk::before{content:"\2713"}
+.prog{margin:0 0 .2rem;font-weight:600}
+main{min-width:0}main:focus{outline:none}
+.ixm{max-width:820px;margin:0 auto;padding:1rem 1.1rem}
+.sec h2{margin:.2rem 0 .6rem;font-size:1.4rem;line-height:1.25}
+.sec p,.sec li{max-width:46rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:0 .25em}
+.code,.out{border:1px solid var(--line);border-radius:7px;margin:.8rem 0;overflow:hidden;max-width:46rem;background:var(--code)}
+.code+.out{margin-top:-.5rem}
+.cb{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:.2rem .6rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.cb button{font-size:.75rem;padding:.05rem .5rem;text-transform:none;letter-spacing:0}
+pre{margin:0;padding:.6rem .75rem;overflow-x:auto;font:.86rem/1.5 var(--mono)}
+pre code{border:0;padding:0;background:none;font-size:1em}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.c{color:var(--com);font-style:italic}.err{color:var(--err)}.pr{color:var(--acc)}
+.box{border-radius:8px;padding:.6rem .9rem;margin:1rem 0;max-width:46rem;border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--tip)}
+.box h3{margin:.1rem 0 .3rem;font-size:1rem}.box p{margin:.3rem 0}.box ol,.box ul{margin:.3rem 0;padding-left:1.3rem}
+.box.warn{background:var(--warn);border-left-color:#c98500}.box.key{background:var(--key);border-left-color:#3b68c4}.box.lab{background:var(--lab)}.box.try{background:var(--panel)}.box.diff{background:var(--panel);border-left-color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;border-radius:6px;padding:.4rem .8rem}
+.tw{overflow-x:auto;max-width:46rem}table{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:var(--panel)}
+.fig{margin:.8rem 0;max-width:46rem}.fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.fig figcaption{font-size:.85rem;color:var(--mute)}
+.quiz{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.6rem .9rem;margin:1rem 0;max-width:46rem}
+.qo{display:flex;flex-direction:column;gap:.35rem}.qo button{text-align:left}
+.qo button.right{border-color:var(--acc);background:var(--sel);font-weight:600}.qo button.wrong{border-color:var(--err)}
+.qf{margin:.4rem 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin:1.6rem 0 1rem;max-width:46rem}
+.nav .next{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.card{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.card h3{margin:0 0 .2rem;font-size:1.1rem}.card p{margin:.25rem 0}
+.num{font-size:2rem;font-weight:700;color:var(--acc);min-width:2.4rem;line-height:1.1}
+.card.soon{opacity:.72}.card.soon .num{color:var(--mute)}
+.ex{color:var(--mute);font-size:.9rem}.st{font-weight:600;font-size:.9rem}
+.gl>div{padding:.5rem 0;border-bottom:1px solid var(--line)}.gl dt{font-weight:700}.gl dd{margin:0}.gl>div:target{background:var(--sel)}
+footer{max-width:1100px;margin:1.5rem auto 0;padding:1rem 1.1rem 2rem;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line)}footer p{margin:.2rem 0}
+#confirm{color:var(--err)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.toc{position:static}.hd h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.top,.toc,.nav,.copy{display:none}.sec[hidden]{display:block!important}.wrap{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hd"><p class="crumb">MATLAB Lab Companion · Brookdale Community College</p><h1>Lab 3: Element-by-element math and built-in functions</h1><p class="sub">Calculating with whole arrays using the dot operators, summarizing data, and telling element-wise math from matrix math in Q Matrix.</p></header>
+<nav class="top" aria-label="Page controls"><a href="index.html">All labs</a><a href="glossary.html" target="_blank" rel="noopener">Glossary (new tab)</a><a href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=3" target="_blank" rel="noopener">Open Q Matrix (new tab)</a><span class="sp"></span><span class="ts" role="group" aria-label="Text size"><button type="button" id="tsDown" aria-label="Decrease text size">A−</button><button type="button" id="tsReset" aria-label="Reset text size">100%</button><button type="button" id="tsUp" aria-label="Increase text size">A+</button></span><label class="th">Theme <select id="theme"><option value="auto">auto</option><option value="light">light</option><option value="dark">dark</option></select></label></nav>
+<div class="wrap"><aside class="toc" aria-label="Sections"><p class="prog"><span id="done">0</span> of 6 complete</p><ol id="toc"><li><button type="button" data-k="0"><span class="tk" aria-hidden="true"></span>3.1 Arithmetic on a whole array</button></li><li><button type="button" data-k="1"><span class="tk" aria-hidden="true"></span>3.2 The dot operators</button></li><li><button type="button" data-k="2"><span class="tk" aria-hidden="true"></span>3.3 Functions that work on every element</button></li><li><button type="button" data-k="3"><span class="tk" aria-hidden="true"></span>3.4 Summarizing data</button></li><li><button type="button" data-k="4"><span class="tk" aria-hidden="true"></span>3.5 When you do want matrix math</button></li><li><button type="button" data-k="5"><span class="tk" aria-hidden="true"></span>3.6 Wrap-up</button></li></ol><p><button type="button" id="clear">Clear my progress</button></p></aside>
+<main id="main" tabindex="-1"><section class="sec" id="s1" data-k="0" hidden><h2>3.1 Arithmetic on a whole array</h2>
+<p>Suppose you have five lengths in inches and want them in millimetres. In most languages you would write a loop that converts one value at a time. In MATLAB you multiply the whole vector.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; inches = [1 2.5 4 6 12];</span>
+<span class="pr">&gt;&gt; mm = inches * 25.4</span>
+mm =
+   25.4000   63.5000  101.6000  152.4000  304.8000
+</pre></div>
+<p>A <a class="g" href="glossary.html#scalar" target="_blank" rel="noopener">scalar</a> combines with an array by being applied to every <a class="g" href="glossary.html#element" target="_blank" rel="noopener">element</a>. All four operations work this way.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; t = [0 1 2 3];</span>
+<span class="pr">&gt;&gt; t + 10</span>
+ans =
+    10    11    12    13
+
+<span class="pr">&gt;&gt; t / 2</span>
+ans =
+         0    0.5000    1.0000    1.5000
+
+<span class="pr">&gt;&gt; 3 * t - 1</span>
+ans =
+    -1     2     5     8
+</pre></div>
+<p>Two arrays of the <b>same size</b> can be added or subtracted. MATLAB matches them up position by position.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; a = [1 2 3];</span>
+<span class="pr">&gt;&gt; b = [10 20 30];</span>
+<span class="pr">&gt;&gt; a + b</span>
+ans =
+    11    22    33
+
+<span class="pr">&gt;&gt; b - a</span>
+ans =
+     9    18    27
+</pre></div>
+<p>If the sizes do not match, MATLAB stops with an error rather than guess what you meant.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; a + [1 2 3 4]</span>
+<span class="err">Error: Arrays have incompatible sizes for this operation (1×3 and 1×4).</span>
+</pre></div>
+<p>Writing one statement that handles the whole array is called <a class="g" href="glossary.html#vectorized-code" target="_blank" rel="noopener">vectorized code</a>. It is shorter than a loop, it reads like the formula in your textbook, and it is how MATLAB is meant to be used.</p>
+<div class="nav"><button type="button" class="prev" disabled>← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s2" data-k="1" hidden><h2>3.2 The dot operators</h2>
+<p>Addition and subtraction always work element by element. Multiplication, division and powers do not, because for matrices those symbols already have a meaning from linear algebra. Try to multiply two row vectors and MATLAB objects.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; a = [1 2 3];</span>
+<span class="pr">&gt;&gt; b = [10 20 30];</span>
+<span class="pr">&gt;&gt; a * b</span>
+<span class="err">Error: Incorrect dimensions for matrix multiplication: the left side has 3 columns but the right side has 1 row. To multiply element by element, use ".*".</span>
+</pre></div>
+<p>To multiply matching elements, put a dot in front of the operator. This is an <a class="g" href="glossary.html#element-wise-operation" target="_blank" rel="noopener">element-wise operation</a>.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; a .* b</span>
+ans =
+    10    40    90
+
+<span class="pr">&gt;&gt; b ./ a</span>
+ans =
+    10    10    10
+
+<span class="pr">&gt;&gt; a .^ 2</span>
+ans =
+     1     4     9
+</pre></div>
+<div class="tw"><table><thead><tr><th scope="col">Operator</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>.*</code></td><td>multiply matching elements</td></tr><tr><td><code>./</code></td><td>divide matching elements</td></tr><tr><td><code>.^</code></td><td>raise each element to a power</td></tr></tbody></table></div>
+<p>The rule of thumb: <b>when both sides are arrays, or you are raising an array to a power, use the dot.</b> With a scalar on one side of <code>*</code> or <code>/</code> the dot is optional, so <code>3*t</code> and <code>3.*t</code> are the same.</p>
+<p>Here is a formula from physics evaluated at five times in a single line. The distance fallen is one half g t squared.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>g = 9.81;
+t = 0:0.5:2;
+d = 0.5 * g * t.^2</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>d =
+         0    1.2263    4.9050   11.0363   19.6200
+</pre></div>
+<p><code>t.^2</code> squares each time. The scalars <code>0.5</code> and <code>g</code> then scale every element.</p>
+<aside class="box warn"><h3>The most common error in MATLAB</h3><p>"Incorrect dimensions for matrix multiplication" almost always means a missing dot. Check every <code>*</code>, <code>/</code> and <code>^</code> that has an array on both sides or an array being raised to a power.</p>
+</aside>
+<div class="quiz" data-q="1"><p class="qq"><b>Quick check.</b> <code>x = [1 2 3 4];</code> Which line gives 1, 4, 9, 16?</p><div class="qo"><button type="button" data-ok="0" data-fb="Without the dot, `^` means matrix power, which needs a square matrix."><code>x^2</code></button><button type="button" data-ok="1" data-fb="The dot makes the power apply to each element."><code>x.^2</code></button><button type="button" data-ok="0" data-fb="Without the dot, `*` is matrix multiplication, and two 1×4 vectors cannot be multiplied that way."><code>x*x</code></button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<aside class="box lab"><h3>Now do Lab 3A: One formula, many values</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=3A" target="_blank" rel="noopener">Open Lab 3A in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s3" data-k="2" hidden><h2>3.3 Functions that work on every element</h2>
+<p>The math functions from Lab 1 accept arrays too. Give them a vector and they return a vector of the same size, with the function applied to each <a class="g" href="glossary.html#element" target="_blank" rel="noopener">element</a>.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; x = [0 1 4 9 16];</span>
+<span class="pr">&gt;&gt; sqrt(x)</span>
+ans =
+     0     1     2     3     4
+</pre></div>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; angles = [0 30 45 60 90];</span>
+<span class="pr">&gt;&gt; sind(angles)</span>
+ans =
+         0    0.5000    0.7071    0.8660    1.0000
+</pre></div>
+<p>Combined with the dot operators, this lets you evaluate almost any formula over a range of values in one line. This one is a decaying oscillation, the shape you see when a struck bell rings down.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>t = 0:0.2:1;
+y = exp(-2*t) .* cos(10*t)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>y =
+    1.0000   -0.2790   -0.2937    0.2892   -0.0294   -0.1136
+</pre></div>
+<p>Look closely at where the dot is needed. <code>-2*t</code> and <code>10*t</code> are a scalar times a vector, so a plain star is fine. But <code>exp(-2*t)</code> and <code>cos(10*t)</code> are both vectors, so multiplying them together needs <code>.*</code>.</p>
+<aside class="box tip"><h3>Check sizes when a formula misbehaves</h3><p>If a result has an unexpected size, look at the Workspace. Every piece of a vectorized formula should be either a scalar or the same size as your input vector.</p>
+</aside>
+<div class="quiz" data-q="2"><p class="qq"><b>Quick check.</b> <code>t</code> is a 1×50 vector. Which expression needs a dot operator?</p><div class="qo"><button type="button" data-ok="0" data-fb="A scalar times a vector works with a plain star."><code>5 * t + 2</code></button><button type="button" data-ok="0" data-fb="Again a scalar times a vector, then a function applied to each element."><code>sin(2 * t)</code></button><button type="button" data-ok="1" data-fb="Both sides of the star are 1×50 vectors, so it must be `t .* sin(t)`."><code>t * sin(t)</code></button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s4" data-k="3" hidden><h2>3.4 Summarizing data</h2>
+<p>Another group of functions takes a whole vector and gives back a single number that describes it.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; m = [4.2 3.9 4.5 4.1 4.4 3.8];</span>
+<span class="pr">&gt;&gt; sum(m)</span>
+ans =
+   24.9000
+
+<span class="pr">&gt;&gt; mean(m)</span>
+ans =
+    4.1500
+
+<span class="pr">&gt;&gt; max(m)</span>
+ans =
+    4.5000
+
+<span class="pr">&gt;&gt; min(m)</span>
+ans =
+    3.8000
+
+<span class="pr">&gt;&gt; std(m)</span>
+ans =
+    0.2739
+</pre></div>
+<p><code>std</code> is the standard deviation, a measure of how spread out the values are.</p>
+<p><b>Functions with two outputs.</b> <code>max</code> and <code>min</code> can also tell you where the extreme value is. Ask for two outputs by putting two names in square brackets on the left.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; [heaviest, k] = max(m)</span>
+heaviest =
+    4.5000
+
+k =
+     3
+</pre></div>
+<p>The largest value is 4.5, and it is element number 3.</p>
+<p><code>sort</code> puts values in order, smallest first unless you ask for <code>'descend'</code>.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; sort(m)</span>
+ans =
+    3.8000    3.9000    4.1000    4.2000    4.4000    4.5000
+
+<span class="pr">&gt;&gt; sort(m, 'descend')</span>
+ans =
+    4.5000    4.4000    4.2000    4.1000    3.9000    3.8000
+</pre></div>
+<p>These functions combine naturally with array arithmetic. Dividing every value by the largest rescales the data so the biggest is 1, and a comparison inside <code>sum</code> counts how many values pass a test.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; scaled = m / max(m)</span>
+scaled =
+    0.9333    0.8667    1.0000    0.9111    0.9778    0.8444
+
+<span class="pr">&gt;&gt; sum(m &gt; 4)</span>
+ans =
+     4
+</pre></div>
+<div class="tw"><table><thead><tr><th scope="col">Function</th><th scope="col">Gives</th></tr></thead><tbody><tr><td><code>sum(v)</code>, <code>prod(v)</code></td><td>total, product</td></tr><tr><td><code>mean(v)</code>, <code>median(v)</code></td><td>average, middle value</td></tr><tr><td><code>max(v)</code>, <code>min(v)</code></td><td>largest, smallest (and where, with two outputs)</td></tr><tr><td><code>std(v)</code></td><td>standard deviation</td></tr><tr><td><code>sort(v)</code></td><td>values in order</td></tr><tr><td><code>cumsum(v)</code></td><td>running total</td></tr><tr><td><code>numel(v)</code></td><td>how many values</td></tr></tbody></table></div>
+<aside class="box lab"><h3>Now do Lab 3B: Summarizing measurements</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=3B" target="_blank" rel="noopener">Open Lab 3B in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s5" data-k="4" hidden><h2>3.5 When you do want matrix math</h2>
+<p>Without the dot, <code>*</code> is <a class="g" href="glossary.html#matrix-multiplication" target="_blank" rel="noopener">matrix multiplication</a>: each element of the result is a row of the first matrix multiplied by a column of the second and added up. It is the operation behind systems of equations, rotations and much of engineering analysis. The two kinds of multiplication give different answers.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; A = [1 2; 3 4];</span>
+<span class="pr">&gt;&gt; B = [5 6; 7 8];</span>
+<span class="pr">&gt;&gt; A * B</span>
+ans =
+    19    22
+    43    50
+
+<span class="pr">&gt;&gt; A .* B</span>
+ans =
+     5    12
+    21    32
+</pre></div>
+<p>Matrix multiplication needs the number of <b>columns</b> of the first to equal the number of <b>rows</b> of the second. A row vector times a column vector of the same length is allowed, and gives a single number.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; [1 2 3] * [4; 5; 6]</span>
+ans =
+    32
+</pre></div>
+<p>The same split applies to powers. <code>A^2</code> means <code>A*A</code>; <code>A.^2</code> squares each element.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; A^2</span>
+ans =
+     7    10
+    15    22
+
+<span class="pr">&gt;&gt; A.^2</span>
+ans =
+     1     4
+     9    16
+</pre></div>
+<p><b>Solving equations.</b> The most important matrix operation in this course is the backslash. A set of linear equations can be written as A x = b, where <code>A</code> holds the coefficients and <code>b</code> the right-hand sides. Then <code>A\b</code> solves for <code>x</code>.</p>
+<p>Take the pair of equations x + 2y = 5 and 3x + 4y = 6.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; b = [5; 6];</span>
+<span class="pr">&gt;&gt; x = A \ b</span>
+x =
+   -4.0000
+    4.5000
+</pre></div>
+<p>So x = −4 and y = 4.5. You can check by multiplying back.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; A * x</span>
+ans =
+     5
+     6
+</pre></div>
+<div class="tw"><table><thead><tr><th scope="col">Operation</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>A*B</code></td><td>matrix product</td></tr><tr><td><code>A.*B</code></td><td>multiply matching elements</td></tr><tr><td><code>A'</code></td><td>transpose</td></tr><tr><td><code>det(A)</code></td><td>determinant</td></tr><tr><td><code>inv(A)</code></td><td>inverse</td></tr><tr><td><code>A\b</code></td><td>solve A x = b</td></tr></tbody></table></div>
+<div class="quiz" data-q="3"><p class="qq"><b>Quick check.</b> For 2×2 matrices <code>A</code> and <code>B</code>, when are <code>A*B</code> and <code>A.*B</code> equal?</p><div class="qo"><button type="button" data-ok="0" data-fb="They are different operations and usually give different results, as the example above shows.">Always</button><button type="button" data-ok="1" data-fb="For instance when both matrices are diagonal. In general they differ, so choose the one the problem calls for.">Only in special cases</button><button type="button" data-ok="0" data-fb="They can agree, for example for diagonal matrices, but you should not count on it.">Never</button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<aside class="box lab"><h3>Now do Lab 3C: Matrix math or element math?</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=3C" target="_blank" rel="noopener">Open Lab 3C in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s6" data-k="5" hidden><h2>3.6 Wrap-up</h2>
+<div class="tw"><table><thead><tr><th scope="col">You want to</th><th scope="col">Type</th></tr></thead><tbody><tr><td>scale or shift every element</td><td><code>3*v</code>, <code>v + 10</code></td></tr><tr><td>multiply or divide matching elements</td><td><code>a .* b</code>, <code>a ./ b</code></td></tr><tr><td>raise every element to a power</td><td><code>v.^2</code></td></tr><tr><td>apply a function to every element</td><td><code>sqrt(v)</code>, <code>exp(-v)</code></td></tr><tr><td>summarize</td><td><code>sum</code>, <code>mean</code>, <code>max</code>, <code>min</code>, <code>std</code></td></tr><tr><td>find where the maximum is</td><td><code>[m, k] = max(v)</code></td></tr><tr><td>matrix product</td><td><code>A*B</code></td></tr><tr><td>solve A x = b</td><td><code>A\b</code></td></tr></tbody></table></div>
+<p>Check that you can explain:</p>
+<ul><li>why <code>a * b</code> fails for two row vectors but <code>a .* b</code> works</li><li>which stars in <code>exp(-2*t) .* cos(10*t)</code> need a dot, and why</li><li>what the second output of <code>max</code> tells you</li><li>the difference between <code>A^2</code> and <code>A.^2</code></li></ul>
+<p>When 3A, 3B and 3C all show a check mark, copy your lab result code from the Lab panel.</p>
+<p>In Lab 4 you will turn vectors like these into graphs.</p>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete</button></div></section>
+</main></div>
+<footer><p>Built for MATLAB Lab Companion at Brookdale Community College, 2026. It accompanies Lab 3 (exercises 3A to 3C) in Q Matrix.</p><p>Q Matrix is an independent teaching tool and is not affiliated with MathWorks. MATLAB is a trademark of The MathWorks, Inc.</p></footer>
+<script>var LESSON_KEY="matlab-lessons.lab3",LESSON_N=6;
+(function () {
+  var S = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  var $ = function (id) { return document.getElementById(id); };
+  // text size and theme (shared by every page of the site)
+  var fs = parseInt(S.get('matlab-lessons.fs') || '100', 10) || 100;
+  function setFs(v) { fs = Math.max(80, Math.min(160, v)); document.documentElement.style.setProperty('--fs', fs + '%'); $('tsReset').textContent = fs + '%'; S.set('matlab-lessons.fs', String(fs)); }
+  $('tsDown').onclick = function () { setFs(fs - 10); }; $('tsUp').onclick = function () { setFs(fs + 10); }; $('tsReset').onclick = function () { setFs(100); }; setFs(fs);
+  var th = $('theme'); th.value = S.get('matlab-lessons.theme') || 'auto';
+  function setTheme() { if (th.value === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th.value); S.set('matlab-lessons.theme', th.value); }
+  th.onchange = setTheme; setTheme();
+  // copy buttons
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.onclick = function () { var t = b.parentNode.parentNode.querySelector('pre').textContent; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); }, function () { b.textContent = 'Select and copy'; }); } catch (e) { b.textContent = 'Select and copy'; } }; });
+  // quick checks
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (q) { var f = q.querySelector('.qf'); Array.prototype.forEach.call(q.querySelectorAll('.qo button'), function (b) { b.onclick = function () { var ok = b.getAttribute('data-ok') === '1'; b.className = ok ? 'right' : 'wrong'; f.textContent = (ok ? 'Correct. ' : 'Not quite. ') + b.getAttribute('data-fb'); }; }); });
+  // index page: show status of each lesson
+  Array.prototype.forEach.call(document.querySelectorAll('.st[data-key]'), function (p) { var d = []; try { d = JSON.parse(S.get(p.getAttribute('data-key')) || '[]'); } catch (e) { } var n = +p.getAttribute('data-n'); p.textContent = !d.length ? 'Not started' : d.length >= n ? 'Complete' : 'In progress: ' + d.length + ' of ' + n + ' sections'; });
+  if (!LESSON_KEY) return;
+  // lesson page: one section at a time, progress saved in this browser
+  var done = []; try { done = JSON.parse(S.get(LESSON_KEY) || '[]'); } catch (e) { done = []; }
+  var secs = document.querySelectorAll('.sec'), items = document.querySelectorAll('#toc li'), cur = 0;
+  function paint() { for (var i = 0; i < items.length; i++) { items[i].className = done.indexOf(i) >= 0 ? 'done' : ''; var b = items[i].querySelector('button'); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); b.setAttribute('aria-label', b.textContent + (done.indexOf(i) >= 0 ? ', complete' : '')); } $('done').textContent = done.length; }
+  function show(k, focus) { cur = Math.max(0, Math.min(secs.length - 1, k)); for (var i = 0; i < secs.length; i++) secs[i].hidden = i !== cur; paint(); S.set(LESSON_KEY + '.at', String(cur)); if (focus) { var m = $('main'); m.focus(); window.scrollTo(0, Math.max(0, m.getBoundingClientRect().top + window.pageYOffset - 10)); } }
+  Array.prototype.forEach.call(document.querySelectorAll('#toc button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-k'), true); }; });
+  Array.prototype.forEach.call(secs, function (s, k) {
+    s.querySelector('.prev').onclick = function () { show(k - 1, true); };
+    s.querySelector('.next').onclick = function () { if (done.indexOf(k) < 0) { done.push(k); S.set(LESSON_KEY, JSON.stringify(done)); } if (k < secs.length - 1) show(k + 1, true); else { paint(); this.textContent = 'Lesson complete'; } };
+  });
+  var clr = $('clear'); clr.onclick = function () { if (clr.getAttribute('data-sure')) { done = []; S.del(LESSON_KEY); S.del(LESSON_KEY + '.at'); clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; show(0, false); } else { clr.setAttribute('data-sure', '1'); clr.textContent = 'Really clear? Press again'; setTimeout(function () { clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; }, 3500); } };
+  var start = 0, m = /^#s(\d+)$/.exec(location.hash || ''); if (m) start = +m[1] - 1; else start = parseInt(S.get(LESSON_KEY + '.at') || '0', 10) || 0;
+  show(start, false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Lab Companion Glossary</title>
+<meta name="description" content="Glossary of MATLAB terms used in the Q Matrix lab lessons.">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#1c2126;--mute:#5d666e;--line:#d8dbd4;--acc:#0b6f6a;--accink:#fff;--sel:#e2efee;--code:#f4f6f3;--err:#b3261e;--tip:#e8f3ec;--warn:#fbefd9;--key:#e6edf9;--lab:#e2efee;--kw:#1f4fbf;--str:#8a2c8f;--com:#3c7a34;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}}
+:root[data-theme=dark]{--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:6px 10px;z-index:9}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.3rem .65rem;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hd{max-width:1100px;margin:0 auto;padding:1.4rem 1.1rem .4rem}
+.hd h1{margin:.1rem 0;font-size:1.75rem;line-height:1.2}
+.crumb{margin:0;color:var(--mute);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.sub{margin:.2rem 0;color:var(--mute);font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.8rem 0 0}.meta dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.meta dd{margin:0;font-weight:600}
+.top{max-width:1100px;margin:0 auto;padding:.5rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem;border-bottom:1px solid var(--line)}
+.top .sp{flex:1}.ts{display:inline-flex;gap:.2rem}.th select{margin-left:.2rem}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.4rem;padding:1rem 1.1rem}
+.toc{align-self:start;position:sticky;top:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem;font-size:.9rem}
+.toc ol{list-style:none;margin:.3rem 0;padding:0}
+.toc li button{width:100%;text-align:left;border:0;background:transparent;padding:.35rem .4rem;border-radius:5px;display:flex;gap:.4rem;line-height:1.3}
+.toc li button[aria-current=true]{background:var(--sel);font-weight:600}
+.tk{flex:none;width:1.05rem;height:1.05rem;border:1.5px solid var(--mute);border-radius:50%;margin-top:.1rem;font-size:.7rem;line-height:.95rem;text-align:center}
+.toc li.done .tk{background:var(--acc);border-color:var(--acc);color:var(--accink)}.toc li.done .tk::before{content:"\2713"}
+.prog{margin:0 0 .2rem;font-weight:600}
+main{min-width:0}main:focus{outline:none}
+.ixm{max-width:820px;margin:0 auto;padding:1rem 1.1rem}
+.sec h2{margin:.2rem 0 .6rem;font-size:1.4rem;line-height:1.25}
+.sec p,.sec li{max-width:46rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:0 .25em}
+.code,.out{border:1px solid var(--line);border-radius:7px;margin:.8rem 0;overflow:hidden;max-width:46rem;background:var(--code)}
+.code+.out{margin-top:-.5rem}
+.cb{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:.2rem .6rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.cb button{font-size:.75rem;padding:.05rem .5rem;text-transform:none;letter-spacing:0}
+pre{margin:0;padding:.6rem .75rem;overflow-x:auto;font:.86rem/1.5 var(--mono)}
+pre code{border:0;padding:0;background:none;font-size:1em}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.c{color:var(--com);font-style:italic}.err{color:var(--err)}.pr{color:var(--acc)}
+.box{border-radius:8px;padding:.6rem .9rem;margin:1rem 0;max-width:46rem;border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--tip)}
+.box h3{margin:.1rem 0 .3rem;font-size:1rem}.box p{margin:.3rem 0}.box ol,.box ul{margin:.3rem 0;padding-left:1.3rem}
+.box.warn{background:var(--warn);border-left-color:#c98500}.box.key{background:var(--key);border-left-color:#3b68c4}.box.lab{background:var(--lab)}.box.try{background:var(--panel)}.box.diff{background:var(--panel);border-left-color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;border-radius:6px;padding:.4rem .8rem}
+.tw{overflow-x:auto;max-width:46rem}table{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:var(--panel)}
+.fig{margin:.8rem 0;max-width:46rem}.fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.fig figcaption{font-size:.85rem;color:var(--mute)}
+.quiz{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.6rem .9rem;margin:1rem 0;max-width:46rem}
+.qo{display:flex;flex-direction:column;gap:.35rem}.qo button{text-align:left}
+.qo button.right{border-color:var(--acc);background:var(--sel);font-weight:600}.qo button.wrong{border-color:var(--err)}
+.qf{margin:.4rem 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin:1.6rem 0 1rem;max-width:46rem}
+.nav .next{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.card{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.card h3{margin:0 0 .2rem;font-size:1.1rem}.card p{margin:.25rem 0}
+.num{font-size:2rem;font-weight:700;color:var(--acc);min-width:2.4rem;line-height:1.1}
+.card.soon{opacity:.72}.card.soon .num{color:var(--mute)}
+.ex{color:var(--mute);font-size:.9rem}.st{font-weight:600;font-size:.9rem}
+.gl>div{padding:.5rem 0;border-bottom:1px solid var(--line)}.gl dt{font-weight:700}.gl dd{margin:0}.gl>div:target{background:var(--sel)}
+footer{max-width:1100px;margin:1.5rem auto 0;padding:1rem 1.1rem 2rem;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line)}footer p{margin:.2rem 0}
+#confirm{color:var(--err)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.toc{position:static}.hd h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.top,.toc,.nav,.copy{display:none}.sec[hidden]{display:block!important}.wrap{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hd"><p class="crumb">MATLAB Lab Companion · Brookdale Community College</p><h1>Glossary</h1><p class="sub">Terms used in the lab lessons, in plain language.</p></header>
+<nav class="top" aria-label="Page controls"><a href="index.html">All labs</a><span class="sp"></span><span class="ts" role="group" aria-label="Text size"><button type="button" id="tsDown" aria-label="Decrease text size">A−</button><button type="button" id="tsReset" aria-label="Reset text size">100%</button><button type="button" id="tsUp" aria-label="Increase text size">A+</button></span><label class="th">Theme <select id="theme"><option value="auto">auto</option><option value="light">light</option><option value="dark">dark</option></select></label></nav>
+<main id="main" tabindex="-1" class="ixm"><dl class="gl"><div id="anonymous-function"><dt>anonymous function</dt><dd>A short one-line function written with <code>@</code>, as in <code>f = @(x) x.^2 + 1</code>.</dd></div><div id="argument"><dt>argument</dt><dd>A value passed to a function inside its parentheses. Also called an input.</dd></div><div id="array"><dt>array</dt><dd>A collection of values arranged in rows and columns. Vectors and matrices are arrays.</dd></div><div id="assignment"><dt>assignment</dt><dd>Storing a value in a variable with the equals sign, as in <code>x = 5</code>.</dd></div><div id="axes"><dt>axes</dt><dd>One plotting area inside a figure, with its own x and y scales.</dd></div><div id="colon-operator"><dt>colon operator</dt><dd>The <code>:</code> symbol. <code>a:b</code> makes the values from a to b in steps of 1, and <code>a:s:b</code> uses step s. Alone as an index it means "all of this row or column".</dd></div><div id="command-window"><dt>Command Window</dt><dd>The panel where you type one command at a time after the <code>&gt;&gt;</code> prompt and where results are printed.</dd></div><div id="comment"><dt>comment</dt><dd>Text after a percent sign. MATLAB ignores it; it is there for people reading the code.</dd></div><div id="concatenation"><dt>concatenation</dt><dd>Joining arrays together inside square brackets.</dd></div><div id="curve-fitting"><dt>curve fitting</dt><dd>Finding the line or curve that passes as close as possible to a set of data points.</dd></div><div id="differential-equation"><dt>differential equation</dt><dd>An equation that gives the rate of change of a quantity instead of the quantity itself.</dd></div><div id="editor"><dt>Editor</dt><dd>The panel where you write and save scripts.</dd></div><div id="element"><dt>element</dt><dd>One value inside an array.</dd></div><div id="element-wise-operation"><dt>element-wise operation</dt><dd>An operation done separately on each pair of matching elements, written with a dot: <code>.*</code>, <code>./</code> and <code>.^</code>.</dd></div><div id="figure"><dt>figure</dt><dd>A window, or in Q Matrix a tab of the Figures panel, that holds one or more plots.</dd></div><div id="format-specifier"><dt>format specifier</dt><dd>A placeholder in <code>fprintf</code> text, such as <code>%d</code> or <code>%.2f</code>, that is replaced by a value and controls how it is printed.</dd></div><div id="function"><dt>function</dt><dd>A named operation, such as <code>sqrt</code> or <code>plot</code>, that takes inputs in parentheses and usually gives back a result.</dd></div><div id="function-file"><dt>function file</dt><dd>A file that contains a function and has the same name as that function, so any script can call it.</dd></div><div id="function-handle"><dt>function handle</dt><dd>A value that refers to a function, written with <code>@</code>, so the function can be passed to another function such as <code>fzero</code>.</dd></div><div id="index"><dt>index</dt><dd>The position number of an element. MATLAB counts from 1.</dd></div><div id="initial-condition"><dt>initial condition</dt><dd>The known starting value needed to solve a differential equation.</dd></div><div id="interpolation"><dt>interpolation</dt><dd>Estimating a value between known data points.</dd></div><div id="legend"><dt>legend</dt><dd>The box on a plot that says which curve is which.</dd></div><div id="line-specification"><dt>line specification</dt><dd>A short piece of text such as <code>'r--o'</code> that sets the color, line style and marker of a plotted line.</dd></div><div id="linear-system"><dt>linear system</dt><dd>A set of equations in which each unknown appears only multiplied by a number, written in matrix form as A x = b.</dd></div><div id="local-function"><dt>local function</dt><dd>A function written at the end of a script file. Only that script can call it.</dd></div><div id="logical-indexing"><dt>logical indexing</dt><dd>Selecting the elements of an array that pass a test, as in <code>x(x &gt; 0)</code>.</dd></div><div id="logical-operator"><dt>logical operator</dt><dd>An operator that combines true-or-false values: <code>&amp;&amp;</code> and <code>&amp;</code> (and), <code>||</code> and <code>|</code> (or), <code>~</code> (not).</dd></div><div id="logical-value"><dt>logical value</dt><dd>True or false, which MATLAB shows as 1 or 0.</dd></div><div id="loop"><dt>loop</dt><dd>A block of code that MATLAB repeats. A <code>for</code> loop repeats a set number of times; a <code>while</code> loop repeats as long as a condition is true.</dd></div><div id="loop-variable"><dt>loop variable</dt><dd>The variable in a <code>for</code> statement that takes a new value on each pass.</dd></div><div id="matrix"><dt>matrix</dt><dd>An array with several rows and several columns.</dd></div><div id="matrix-multiplication"><dt>matrix multiplication</dt><dd>The row-times-column product from linear algebra, written <code>A*B</code>. It needs the number of columns of A to equal the number of rows of B.</dd></div><div id="numerical-integration"><dt>numerical integration</dt><dd>Estimating the area under a curve from values of the function instead of by calculus.</dd></div><div id="order-of-operations"><dt>order of operations</dt><dd>The rule for which part of a calculation is done first: powers, then multiplication and division, then addition and subtraction, with parentheses overriding all of them.</dd></div><div id="output-argument"><dt>output argument</dt><dd>A value a function gives back, named on the left of the equals sign in its first line.</dd></div><div id="preallocation"><dt>preallocation</dt><dd>Creating an array at its final size, usually with <code>zeros</code>, before a loop fills it in.</dd></div><div id="prompt"><dt>prompt</dt><dd>The <code>&gt;&gt;</code> symbol in the Command Window. It shows MATLAB is ready for a command.</dd></div><div id="radians"><dt>radians</dt><dd>The angle unit MATLAB's trig functions expect. A full turn is 2π radians; multiply degrees by π/180 to convert.</dd></div><div id="relational-operator"><dt>relational operator</dt><dd>An operator that compares two values and gives true or false: <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code> and <code>~=</code>.</dd></div><div id="root"><dt>root</dt><dd>A value of x at which a function equals zero.</dd></div><div id="scalar"><dt>scalar</dt><dd>A single number. In MATLAB it is a 1-by-1 array.</dd></div><div id="script"><dt>script</dt><dd>A file of commands that MATLAB runs in order, from the first line to the last.</dd></div><div id="semicolon"><dt>semicolon</dt><dd>At the end of a line, it stops MATLAB printing the result. Inside square brackets, it starts a new row.</dd></div><div id="subplot"><dt>subplot</dt><dd>One of several axes arranged in a grid inside a single figure.</dd></div><div id="transpose"><dt>transpose</dt><dd>Swapping rows and columns with the apostrophe, so a row vector becomes a column vector.</dd></div><div id="variable"><dt>variable</dt><dd>A named place that holds a value, such as a number, an array or text.</dd></div><div id="vector"><dt>vector</dt><dd>An array with one row (a row vector) or one column (a column vector).</dd></div><div id="vectorized-code"><dt>vectorized code</dt><dd>Code that works on a whole array in one statement instead of one element at a time in a loop.</dd></div><div id="workspace"><dt>Workspace</dt><dd>The list of all variables that currently exist, with their values and sizes.</dd></div></dl></main>
+<footer><p>Built for MATLAB Lab Companion at Brookdale Community College, 2026. </p><p>Q Matrix is an independent teaching tool and is not affiliated with MathWorks. MATLAB is a trademark of The MathWorks, Inc.</p></footer>
+<script>var LESSON_KEY=null;
+(function () {
+  var S = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  var $ = function (id) { return document.getElementById(id); };
+  // text size and theme (shared by every page of the site)
+  var fs = parseInt(S.get('matlab-lessons.fs') || '100', 10) || 100;
+  function setFs(v) { fs = Math.max(80, Math.min(160, v)); document.documentElement.style.setProperty('--fs', fs + '%'); $('tsReset').textContent = fs + '%'; S.set('matlab-lessons.fs', String(fs)); }
+  $('tsDown').onclick = function () { setFs(fs - 10); }; $('tsUp').onclick = function () { setFs(fs + 10); }; $('tsReset').onclick = function () { setFs(100); }; setFs(fs);
+  var th = $('theme'); th.value = S.get('matlab-lessons.theme') || 'auto';
+  function setTheme() { if (th.value === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th.value); S.set('matlab-lessons.theme', th.value); }
+  th.onchange = setTheme; setTheme();
+  // copy buttons
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.onclick = function () { var t = b.parentNode.parentNode.querySelector('pre').textContent; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); }, function () { b.textContent = 'Select and copy'; }); } catch (e) { b.textContent = 'Select and copy'; } }; });
+  // quick checks
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (q) { var f = q.querySelector('.qf'); Array.prototype.forEach.call(q.querySelectorAll('.qo button'), function (b) { b.onclick = function () { var ok = b.getAttribute('data-ok') === '1'; b.className = ok ? 'right' : 'wrong'; f.textContent = (ok ? 'Correct. ' : 'Not quite. ') + b.getAttribute('data-fb'); }; }); });
+  // index page: show status of each lesson
+  Array.prototype.forEach.call(document.querySelectorAll('.st[data-key]'), function (p) { var d = []; try { d = JSON.parse(S.get(p.getAttribute('data-key')) || '[]'); } catch (e) { } var n = +p.getAttribute('data-n'); p.textContent = !d.length ? 'Not started' : d.length >= n ? 'Complete' : 'In progress: ' + d.length + ' of ' + n + ' sections'; });
+  if (!LESSON_KEY) return;
+  // lesson page: one section at a time, progress saved in this browser
+  var done = []; try { done = JSON.parse(S.get(LESSON_KEY) || '[]'); } catch (e) { done = []; }
+  var secs = document.querySelectorAll('.sec'), items = document.querySelectorAll('#toc li'), cur = 0;
+  function paint() { for (var i = 0; i < items.length; i++) { items[i].className = done.indexOf(i) >= 0 ? 'done' : ''; var b = items[i].querySelector('button'); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); b.setAttribute('aria-label', b.textContent + (done.indexOf(i) >= 0 ? ', complete' : '')); } $('done').textContent = done.length; }
+  function show(k, focus) { cur = Math.max(0, Math.min(secs.length - 1, k)); for (var i = 0; i < secs.length; i++) secs[i].hidden = i !== cur; paint(); S.set(LESSON_KEY + '.at', String(cur)); if (focus) { var m = $('main'); m.focus(); window.scrollTo(0, Math.max(0, m.getBoundingClientRect().top + window.pageYOffset - 10)); } }
+  Array.prototype.forEach.call(document.querySelectorAll('#toc button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-k'), true); }; });
+  Array.prototype.forEach.call(secs, function (s, k) {
+    s.querySelector('.prev').onclick = function () { show(k - 1, true); };
+    s.querySelector('.next').onclick = function () { if (done.indexOf(k) < 0) { done.push(k); S.set(LESSON_KEY, JSON.stringify(done)); } if (k < secs.length - 1) show(k + 1, true); else { paint(); this.textContent = 'Lesson complete'; } };
+  });
+  var clr = $('clear'); clr.onclick = function () { if (clr.getAttribute('data-sure')) { done = []; S.del(LESSON_KEY); S.del(LESSON_KEY + '.at'); clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; show(0, false); } else { clr.setAttribute('data-sure', '1'); clr.textContent = 'Really clear? Press again'; setTimeout(function () { clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; }, 3500); } };
+  var start = 0, m = /^#s(\d+)$/.exec(location.hash || ''); if (m) start = +m[1] - 1; else start = parseInt(S.get(LESSON_KEY + '.at') || '0', 10) || 0;
+  show(start, false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Lab Companion Lab 10: Numerical methods</title>
+<meta name="description" content="Companion lesson for Lab 10 of the MATLAB labs in Q Matrix: Finding where a function is zero, computing areas under curves, and solving differential equations in Q Matrix.">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#1c2126;--mute:#5d666e;--line:#d8dbd4;--acc:#0b6f6a;--accink:#fff;--sel:#e2efee;--code:#f4f6f3;--err:#b3261e;--tip:#e8f3ec;--warn:#fbefd9;--key:#e6edf9;--lab:#e2efee;--kw:#1f4fbf;--str:#8a2c8f;--com:#3c7a34;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}}
+:root[data-theme=dark]{--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:6px 10px;z-index:9}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.3rem .65rem;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hd{max-width:1100px;margin:0 auto;padding:1.4rem 1.1rem .4rem}
+.hd h1{margin:.1rem 0;font-size:1.75rem;line-height:1.2}
+.crumb{margin:0;color:var(--mute);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.sub{margin:.2rem 0;color:var(--mute);font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.8rem 0 0}.meta dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.meta dd{margin:0;font-weight:600}
+.top{max-width:1100px;margin:0 auto;padding:.5rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem;border-bottom:1px solid var(--line)}
+.top .sp{flex:1}.ts{display:inline-flex;gap:.2rem}.th select{margin-left:.2rem}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.4rem;padding:1rem 1.1rem}
+.toc{align-self:start;position:sticky;top:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem;font-size:.9rem}
+.toc ol{list-style:none;margin:.3rem 0;padding:0}
+.toc li button{width:100%;text-align:left;border:0;background:transparent;padding:.35rem .4rem;border-radius:5px;display:flex;gap:.4rem;line-height:1.3}
+.toc li button[aria-current=true]{background:var(--sel);font-weight:600}
+.tk{flex:none;width:1.05rem;height:1.05rem;border:1.5px solid var(--mute);border-radius:50%;margin-top:.1rem;font-size:.7rem;line-height:.95rem;text-align:center}
+.toc li.done .tk{background:var(--acc);border-color:var(--acc);color:var(--accink)}.toc li.done .tk::before{content:"\2713"}
+.prog{margin:0 0 .2rem;font-weight:600}
+main{min-width:0}main:focus{outline:none}
+.ixm{max-width:820px;margin:0 auto;padding:1rem 1.1rem}
+.sec h2{margin:.2rem 0 .6rem;font-size:1.4rem;line-height:1.25}
+.sec p,.sec li{max-width:46rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:0 .25em}
+.code,.out{border:1px solid var(--line);border-radius:7px;margin:.8rem 0;overflow:hidden;max-width:46rem;background:var(--code)}
+.code+.out{margin-top:-.5rem}
+.cb{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:.2rem .6rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.cb button{font-size:.75rem;padding:.05rem .5rem;text-transform:none;letter-spacing:0}
+pre{margin:0;padding:.6rem .75rem;overflow-x:auto;font:.86rem/1.5 var(--mono)}
+pre code{border:0;padding:0;background:none;font-size:1em}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.c{color:var(--com);font-style:italic}.err{color:var(--err)}.pr{color:var(--acc)}
+.box{border-radius:8px;padding:.6rem .9rem;margin:1rem 0;max-width:46rem;border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--tip)}
+.box h3{margin:.1rem 0 .3rem;font-size:1rem}.box p{margin:.3rem 0}.box ol,.box ul{margin:.3rem 0;padding-left:1.3rem}
+.box.warn{background:var(--warn);border-left-color:#c98500}.box.key{background:var(--key);border-left-color:#3b68c4}.box.lab{background:var(--lab)}.box.try{background:var(--panel)}.box.diff{background:var(--panel);border-left-color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;border-radius:6px;padding:.4rem .8rem}
+.tw{overflow-x:auto;max-width:46rem}table{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:var(--panel)}
+.fig{margin:.8rem 0;max-width:46rem}.fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.fig figcaption{font-size:.85rem;color:var(--mute)}
+.quiz{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.6rem .9rem;margin:1rem 0;max-width:46rem}
+.qo{display:flex;flex-direction:column;gap:.35rem}.qo button{text-align:left}
+.qo button.right{border-color:var(--acc);background:var(--sel);font-weight:600}.qo button.wrong{border-color:var(--err)}
+.qf{margin:.4rem 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin:1.6rem 0 1rem;max-width:46rem}
+.nav .next{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.card{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.card h3{margin:0 0 .2rem;font-size:1.1rem}.card p{margin:.25rem 0}
+.num{font-size:2rem;font-weight:700;color:var(--acc);min-width:2.4rem;line-height:1.1}
+.card.soon{opacity:.72}.card.soon .num{color:var(--mute)}
+.ex{color:var(--mute);font-size:.9rem}.st{font-weight:600;font-size:.9rem}
+.gl>div{padding:.5rem 0;border-bottom:1px solid var(--line)}.gl dt{font-weight:700}.gl dd{margin:0}.gl>div:target{background:var(--sel)}
+footer{max-width:1100px;margin:1.5rem auto 0;padding:1rem 1.1rem 2rem;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line)}footer p{margin:.2rem 0}
+#confirm{color:var(--err)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.toc{position:static}.hd h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.top,.toc,.nav,.copy{display:none}.sec[hidden]{display:block!important}.wrap{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hd"><p class="crumb">MATLAB Lab Companion · Brookdale Community College</p><h1>Lab 10: Numerical methods</h1><p class="sub">Finding where a function is zero, computing areas under curves, and solving differential equations in Q Matrix.</p></header>
+<nav class="top" aria-label="Page controls"><a href="index.html">All labs</a><a href="glossary.html" target="_blank" rel="noopener">Glossary (new tab)</a><a href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=10" target="_blank" rel="noopener">Open Q Matrix (new tab)</a><span class="sp"></span><span class="ts" role="group" aria-label="Text size"><button type="button" id="tsDown" aria-label="Decrease text size">A−</button><button type="button" id="tsReset" aria-label="Reset text size">100%</button><button type="button" id="tsUp" aria-label="Increase text size">A+</button></span><label class="th">Theme <select id="theme"><option value="auto">auto</option><option value="light">light</option><option value="dark">dark</option></select></label></nav>
+<div class="wrap"><aside class="toc" aria-label="Sections"><p class="prog"><span id="done">0</span> of 6 complete</p><ol id="toc"><li><button type="button" data-k="0"><span class="tk" aria-hidden="true"></span>10.1 When algebra runs out</button></li><li><button type="button" data-k="1"><span class="tk" aria-hidden="true"></span>10.2 Finding roots with fzero</button></li><li><button type="button" data-k="2"><span class="tk" aria-hidden="true"></span>10.3 The area under a curve</button></li><li><button type="button" data-k="3"><span class="tk" aria-hidden="true"></span>10.4 Differential equations with ode45</button></li><li><button type="button" data-k="4"><span class="tk" aria-hidden="true"></span>10.5 More than one equation</button></li><li><button type="button" data-k="5"><span class="tk" aria-hidden="true"></span>10.6 Wrap-up</button></li></ol><p><button type="button" id="clear">Clear my progress</button></p></aside>
+<main id="main" tabindex="-1"><section class="sec" id="s1" data-k="0" hidden><h2>10.1 When algebra runs out</h2>
+<p>In a math class, equations are chosen so they can be solved by hand. Engineering does not cooperate. Try solving cos(x) = x for x, or finding the area under e^(−x²). Neither has a tidy answer you can write down.</p>
+<p>Numerical methods get around this. Instead of an exact formula, they produce a number that is correct to as many digits as you need, by repeated arithmetic that a computer does in an instant.</p>
+<p>This lab covers three workhorses.</p>
+<div class="tw"><table><thead><tr><th scope="col">Problem</th><th scope="col">Tool</th></tr></thead><tbody><tr><td>where does a function equal zero?</td><td><code>fzero</code></td></tr><tr><td>what is the area under a curve?</td><td><code>trapz</code>, <code>integral</code></td></tr><tr><td>how does a quantity change over time, given its rate of change?</td><td><code>ode45</code></td></tr></tbody></table></div>
+<p>All three need to be handed a function to work on. That is what the function handles from Lab 8 are for: you write the problem as an anonymous function and pass it in.</p>
+<div class="nav"><button type="button" class="prev" disabled>← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s2" data-k="1" hidden><h2>10.2 Finding roots with fzero</h2>
+<p>A <a class="g" href="glossary.html#root" target="_blank" rel="noopener">root</a> of a function is an input that makes it zero. Many problems become root-finding once everything is moved to one side: to solve x² = 10, find the root of x² − 10.</p>
+<p><code>fzero</code> takes a function handle and a starting guess, and returns a nearby root.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; f = @(x) x^2 - 10;</span>
+<span class="pr">&gt;&gt; r = fzero(f, 3)</span>
+r =
+    3.1623
+
+<span class="pr">&gt;&gt; f(r)</span>
+ans =
+   1.7764e-15
+</pre></div>
+<p>The last line is the check: put the root back into the function and you should get zero, or something tiny such as 1e-15.</p>
+<p>A function can have several roots, and <code>fzero</code> finds only one: the one its search reaches from your starting point. So <b>plot the function first</b> to see where the roots are.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>x = linspace(-1, 4, 200);
+plot(x, x.^3 - 4*x.^2 + 2*x + 3)
+grid on
+yline(0, <span class="s">'k--'</span>);
+xlabel(<span class="s">'x'</span>)
+ylabel(<span class="s">'f(x)'</span>)</code></pre></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A cubic curve crossing the horizontal axis three times, near x = -0.6, x = 1.6 and x = 3."><rect width="520" height="340" fill="#fff"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="#fff"/><path d="M68.2 16.0V290.0M155.0 16.0V290.0M241.7 16.0V290.0M328.5 16.0V290.0M415.2 16.0V290.0M502.0 16.0V290.0M68.2 290.0H502.0M68.2 221.5H502.0M68.2 153.0H502.0M68.2 84.5H502.0M68.2 16.0H502.0" stroke="#dcdcdc" stroke-width="1" fill="none"/><clipPath id="qmc10"><rect x="68.2" y="16.0" width="433.8" height="274.0"/></clipPath><g clip-path="url(#qmc10)"><path d="M68.2 276.3L70.4 271.9L72.6 267.6L74.7 263.4L76.9 259.4L79.1 255.4L81.3 251.6L83.5 247.9L85.6 244.3L87.8 240.8L90.0 237.4L92.2 234.1L94.4 230.9L96.5 227.9L98.7 224.9L100.9 222.1L103.1 219.3L105.3 216.7L107.4 214.1L109.6 211.6L111.8 209.3L114.0 207.0L116.2 204.8L118.3 202.8L120.5 200.8L122.7 198.9L124.9 197.1L127.1 195.3L129.2 193.7L131.4 192.1L133.6 190.7L135.8 189.3L138.0 188.0L140.1 186.7L142.3 185.6L144.5 184.5L146.7 183.5L148.9 182.6L151.0 181.8L153.2 181.0L155.4 180.3L157.6 179.6L159.8 179.1L161.9 178.5L164.1 178.1L166.3 177.7L168.5 177.4L170.7 177.2L172.8 177.0L175.0 176.8L177.2 176.7L179.4 176.7L181.6 176.8L183.7 176.8L185.9 177.0L188.1 177.2L190.3 177.4L192.5 177.7L194.6 178.0L196.8 178.4L199.0 178.8L201.2 179.3L203.4 179.8L205.5 180.3L207.7 180.9L209.9 181.5L212.1 182.2L214.3 182.9L216.4 183.6L218.6 184.4L220.8 185.2L223.0 186.0L225.2 186.8L227.3 187.7L229.5 188.6L231.7 189.6L233.9 190.5L236.1 191.5L238.2 192.5L240.4 193.5L242.6 194.5L244.8 195.6L247.0 196.6L249.1 197.7L251.3 198.8L253.5 199.9L255.7 201.0L257.9 202.1L260.0 203.3L262.2 204.4L264.4 205.5L266.6 206.7L268.8 207.8L270.9 209.0L273.1 210.1L275.3 211.3L277.5 212.4L279.7 213.5L281.8 214.7L284.0 215.8L286.2 216.9L288.4 218.0L290.5 219.1L292.7 220.2L294.9 221.3L297.1 222.3L299.3 223.4L301.4 224.4L303.6 225.4L305.8 226.4L308.0 227.4L310.2 228.3L312.3 229.2L314.5 230.1L316.7 231.0L318.9 231.9L321.1 232.7L323.2 233.5L325.4 234.2L327.6 234.9L329.8 235.6L332.0 236.3L334.1 236.9L336.3 237.4L338.5 238.0L340.7 238.5L342.9 238.9L345.0 239.3L347.2 239.7L349.4 240.0L351.6 240.3L353.8 240.5L355.9 240.7L358.1 240.8L360.3 240.9L362.5 240.9L364.7 240.9L366.8 240.8L369.0 240.6L371.2 240.4L373.4 240.1L375.6 239.8L377.7 239.4L379.9 239.0L382.1 238.4L384.3 237.8L386.5 237.2L388.6 236.5L390.8 235.7L393.0 234.8L395.2 233.8L397.4 232.8L399.5 231.7L401.7 230.6L403.9 229.3L406.1 228.0L408.3 226.6L410.4 225.1L412.6 223.5L414.8 221.8L417.0 220.1L419.2 218.3L421.3 216.3L423.5 214.3L425.7 212.2L427.9 210.0L430.1 207.7L432.2 205.3L434.4 202.9L436.6 200.3L438.8 197.6L441.0 194.8L443.1 191.9L445.3 188.9L447.5 185.9L449.7 182.7L451.9 179.3L454.0 175.9L456.2 172.4L458.4 168.8L460.6 165.0L462.8 161.2L464.9 157.2L467.1 153.1L469.3 148.9L471.5 144.6L473.7 140.1L475.8 135.6L478.0 130.9L480.2 126.1L482.4 121.1L484.6 116.1L486.7 110.9L488.9 105.5L491.1 100.1L493.3 94.5L495.5 88.8L497.6 82.9L499.8 76.9L502.0 70.8" stroke="#0072BD" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M68.2 221.5H502.0" stroke="#000000" stroke-width="1.2" stroke-dasharray="7 4"/></g><path d="M68.2 290.0v-4M68.2 16.0v4M155.0 290.0v-4M155.0 16.0v4M241.7 290.0v-4M241.7 16.0v4M328.5 290.0v-4M328.5 16.0v4M415.2 290.0v-4M415.2 16.0v4M502.0 290.0v-4M502.0 16.0v4M68.2 290.0h4M502.0 290.0h-4M68.2 221.5h4M502.0 221.5h-4M68.2 153.0h4M502.0 153.0h-4M68.2 84.5h4M502.0 84.5h-4M68.2 16.0h4M502.0 16.0h-4" stroke="#262626" stroke-width="1" fill="none"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="none" stroke="#262626" stroke-width="1"/><text x="68.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">−1</text><text x="155.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0</text><text x="241.7" y="305.0" font-size="11" text-anchor="middle" fill="#262626">1</text><text x="328.5" y="305.0" font-size="11" text-anchor="middle" fill="#262626">2</text><text x="415.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">3</text><text x="502.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">4</text><text x="62.2" y="293.9" font-size="11" text-anchor="end" fill="#262626">−5</text><text x="62.2" y="225.3" font-size="11" text-anchor="end" fill="#262626">0</text><text x="62.2" y="156.8" font-size="11" text-anchor="end" fill="#262626">5</text><text x="62.2" y="88.3" font-size="11" text-anchor="end" fill="#262626">10</text><text x="62.2" y="19.9" font-size="11" text-anchor="end" fill="#262626">15</text><text x="285.1" y="324.0" font-size="12" text-anchor="middle" fill="#262626">x</text><text transform="translate(18.4 153.0) rotate(-90)" font-size="12" text-anchor="middle" fill="#262626">f(x)</text></svg><figcaption>A cubic curve crossing the horizontal axis three times, near x = -0.6, x = 1.6 and x = 3.</figcaption></figure>
+<p>The curve crosses zero three times. Different starting guesses lead to different roots.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; g = @(x) x^3 - 4*x^2 + 2*x + 3;</span>
+<span class="pr">&gt;&gt; fzero(g, -1)</span>
+ans =
+   -0.6180
+
+<span class="pr">&gt;&gt; fzero(g, 2)</span>
+ans =
+    1.6180
+
+<span class="pr">&gt;&gt; fzero(g, 3)</span>
+ans =
+     3
+</pre></div>
+<p>For more control, give an interval <code>[a b]</code> instead of a single guess. The function must have opposite signs at the two ends, which guarantees a root lies between them.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; fzero(g, [2.5 3.5])</span>
+ans =
+     3
+</pre></div>
+<aside class="box tip"><h3>Tip</h3><p>For a polynomial, <code>roots([1 -4 2 3])</code> returns all the roots at once from the coefficients. <code>fzero</code> is for everything else.</p>
+</aside>
+<div class="quiz" data-q="1"><p class="qq"><b>Quick check.</b> To solve e^(−x) = x with <code>fzero</code>, which function do you pass in?</p><div class="qo"><button type="button" data-ok="0" data-fb="That function is never zero. Everything has to be moved to one side first."><code>@(x) exp(-x)</code></button><button type="button" data-ok="1" data-fb="Its root is exactly where e^(−x) equals x."><code>@(x) exp(-x) - x</code></button><button type="button" data-ok="0" data-fb="That only has a root at 0, which is not the solution."><code>@(x) x</code></button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<aside class="box lab"><h3>Now do Lab 10A: Finding roots</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=10A" target="_blank" rel="noopener">Open Lab 10A in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s3" data-k="2" hidden><h2>10.3 The area under a curve</h2>
+<p>The area under a curve is an integral. It turns a force into work, a flow rate into volume, and a velocity into distance. MATLAB offers two routes to it.</p>
+<p><b>From data points: <code>trapz</code>.</b> If all you have is measurements, join neighboring points with straight lines and add up the trapezoids underneath.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>t = [0 1 2 3 4];            <span class="c">% time (s)</span>
+v = [0 4 7 9 10];           <span class="c">% speed (m/s)</span>
+distance = trapz(t, v)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>distance =
+    25
+</pre></div>
+<p>Give <code>trapz</code> the x values first, then the y values. The answer is only as good as the spacing of the points: straight lines cut the corners of a curve.</p>
+<p><b>From a formula: <code>integral</code>.</b> If you have the function itself, <code>integral</code> picks its own points and keeps refining until the answer is accurate. It takes a handle and the two limits.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; f = @(x) x.^2;</span>
+<span class="pr">&gt;&gt; integral(f, 0, 3)</span>
+ans =
+    9.0000
+</pre></div>
+<p>The exact answer is 9. The function you pass must work on vectors, so use the dot operators.</p>
+<p>Here both methods are applied to the same curve. With more points, <code>trapz</code> closes in on the value <code>integral</code> gives. This is <a class="g" href="glossary.html#numerical-integration" target="_blank" rel="noopener">numerical integration</a> in action.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>x5 = linspace(0, 3, 5);
+x50 = linspace(0, 3, 50);
+fprintf(<span class="s">'trapz,  5 points: %.4f\n'</span>, trapz(x5, f(x5)));
+fprintf(<span class="s">'trapz, 50 points: %.4f\n'</span>, trapz(x50, f(x50)));
+fprintf(<span class="s">'integral:         %.4f\n'</span>, integral(f, 0, 3));</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>trapz,  5 points: 9.2813
+trapz, 50 points: 9.0019
+integral:         9.0000
+</pre></div>
+<div class="tw"><table><thead><tr><th scope="col">Use</th><th scope="col">When</th></tr></thead><tbody><tr><td><code>trapz(x, y)</code></td><td>you have data points, not a formula</td></tr><tr><td><code>integral(f, a, b)</code></td><td>you have the function</td></tr></tbody></table></div>
+<aside class="box lab"><h3>Now do Lab 10B: Area under a curve</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=10B" target="_blank" rel="noopener">Open Lab 10B in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s4" data-k="3" hidden><h2>10.4 Differential equations with ode45</h2>
+<p>Many physical laws do not say what a quantity is. They say how fast it changes. A hot object cools at a rate proportional to how much hotter it is than the room. A <a class="g" href="glossary.html#differential-equation" target="_blank" rel="noopener">differential equation</a> states such a rule, and solving it means finding the quantity as a function of time.</p>
+<p><code>ode45</code> does this for equations written in the form dy/dt = f(t, y): the rate of change on the left, and everything else on the right. It needs three things.</p>
+<ol><li>A function handle for the right-hand side. It <b>must take two inputs, t and y, in that order</b>, even if it uses only one of them.</li><li>The time span, <code>[tstart tend]</code>.</li><li>The <a class="g" href="glossary.html#initial-condition" target="_blank" rel="noopener">initial condition</a>: the value of y at the start.</li></ol>
+<p>Take a tank that drains so that its level obeys dy/dt = −0.5 y, starting at 4 m.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>rate = @(t, y) -0.5 * y;
+[t, y] = ode45(rate, [0 8], 4);
+plot(t, y, <span class="s">'b-o'</span>)
+xlabel(<span class="s">'Time (min)'</span>)
+ylabel(<span class="s">'Level (m)'</span>)
+title(<span class="s">'Draining tank'</span>)</code></pre></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A falling curve of tank level against time, starting at 4 metres and levelling off toward zero, with a marker at each solver step."><rect width="520" height="340" fill="#fff"/><rect x="68.2" y="31.0" width="433.8" height="259.0" fill="#fff"/><clipPath id="qmc11"><rect x="68.2" y="31.0" width="433.8" height="259.0"/></clipPath><g clip-path="url(#qmc11)"><path d="M68.2 31.0L73.6 43.7L79.1 55.8L84.5 67.2L90.0 78.2L100.8 98.3L111.7 116.6L122.5 133.1L133.4 148.0L144.2 161.5L155.1 173.7L165.9 184.8L176.8 194.8L187.6 203.9L198.4 212.1L209.3 219.5L220.1 226.2L231.0 232.3L241.8 237.8L252.7 242.7L263.5 247.2L274.4 251.3L285.2 255.0L296.0 258.3L306.9 261.3L317.7 264.1L328.6 266.5L339.4 268.8L350.3 270.8L361.1 272.6L372.0 274.3L382.8 275.8L393.7 277.1L404.5 278.3L415.3 279.5L426.2 280.5L437.0 281.4L447.9 282.2L458.7 282.9L469.6 283.6L480.4 284.2L485.8 284.5L491.2 284.8L496.6 285.0L502.0 285.3" stroke="#0000FF" stroke-width="1.2" fill="none" stroke-linejoin="round"/><g stroke="#0000FF" color="#0000FF" stroke-width="1.0" fill="none"><circle cx="68.2" cy="31.0" r="3.3"/><circle cx="73.6" cy="43.7" r="3.3"/><circle cx="79.1" cy="55.8" r="3.3"/><circle cx="84.5" cy="67.2" r="3.3"/><circle cx="90.0" cy="78.2" r="3.3"/><circle cx="100.8" cy="98.3" r="3.3"/><circle cx="111.7" cy="116.6" r="3.3"/><circle cx="122.5" cy="133.1" r="3.3"/><circle cx="133.4" cy="148.0" r="3.3"/><circle cx="144.2" cy="161.5" r="3.3"/><circle cx="155.1" cy="173.7" r="3.3"/><circle cx="165.9" cy="184.8" r="3.3"/><circle cx="176.8" cy="194.8" r="3.3"/><circle cx="187.6" cy="203.9" r="3.3"/><circle cx="198.4" cy="212.1" r="3.3"/><circle cx="209.3" cy="219.5" r="3.3"/><circle cx="220.1" cy="226.2" r="3.3"/><circle cx="231.0" cy="232.3" r="3.3"/><circle cx="241.8" cy="237.8" r="3.3"/><circle cx="252.7" cy="242.7" r="3.3"/><circle cx="263.5" cy="247.2" r="3.3"/><circle cx="274.4" cy="251.3" r="3.3"/><circle cx="285.2" cy="255.0" r="3.3"/><circle cx="296.0" cy="258.3" r="3.3"/><circle cx="306.9" cy="261.3" r="3.3"/><circle cx="317.7" cy="264.1" r="3.3"/><circle cx="328.6" cy="266.5" r="3.3"/><circle cx="339.4" cy="268.8" r="3.3"/><circle cx="350.3" cy="270.8" r="3.3"/><circle cx="361.1" cy="272.6" r="3.3"/><circle cx="372.0" cy="274.3" r="3.3"/><circle cx="382.8" cy="275.8" r="3.3"/><circle cx="393.7" cy="277.1" r="3.3"/><circle cx="404.5" cy="278.3" r="3.3"/><circle cx="415.3" cy="279.5" r="3.3"/><circle cx="426.2" cy="280.5" r="3.3"/><circle cx="437.0" cy="281.4" r="3.3"/><circle cx="447.9" cy="282.2" r="3.3"/><circle cx="458.7" cy="282.9" r="3.3"/><circle cx="469.6" cy="283.6" r="3.3"/><circle cx="480.4" cy="284.2" r="3.3"/><circle cx="485.8" cy="284.5" r="3.3"/><circle cx="491.2" cy="284.8" r="3.3"/><circle cx="496.6" cy="285.0" r="3.3"/><circle cx="502.0" cy="285.3" r="3.3"/></g></g><path d="M68.2 290.0v-4M68.2 31.0v4M176.7 290.0v-4M176.7 31.0v4M285.1 290.0v-4M285.1 31.0v4M393.6 290.0v-4M393.6 31.0v4M502.0 290.0v-4M502.0 31.0v4M68.2 290.0h4M502.0 290.0h-4M68.2 225.3h4M502.0 225.3h-4M68.2 160.5h4M502.0 160.5h-4M68.2 95.8h4M502.0 95.8h-4M68.2 31.0h4M502.0 31.0h-4" stroke="#262626" stroke-width="1" fill="none"/><rect x="68.2" y="31.0" width="433.8" height="259.0" fill="none" stroke="#262626" stroke-width="1"/><text x="68.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0</text><text x="176.7" y="305.0" font-size="11" text-anchor="middle" fill="#262626">2</text><text x="285.1" y="305.0" font-size="11" text-anchor="middle" fill="#262626">4</text><text x="393.6" y="305.0" font-size="11" text-anchor="middle" fill="#262626">6</text><text x="502.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">8</text><text x="62.2" y="293.9" font-size="11" text-anchor="end" fill="#262626">0</text><text x="62.2" y="229.1" font-size="11" text-anchor="end" fill="#262626">1</text><text x="62.2" y="164.3" font-size="11" text-anchor="end" fill="#262626">2</text><text x="62.2" y="99.6" font-size="11" text-anchor="end" fill="#262626">3</text><text x="62.2" y="34.9" font-size="11" text-anchor="end" fill="#262626">4</text><text x="285.1" y="324.0" font-size="12" text-anchor="middle" fill="#262626">Time (min)</text><text transform="translate(18.4 160.5) rotate(-90)" font-size="12" text-anchor="middle" fill="#262626">Level (m)</text><text x="285.1" y="24.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#262626">Draining tank</text></svg><figcaption>A falling curve of tank level against time, starting at 4 metres and levelling off toward zero, with a marker at each solver step.</figcaption></figure>
+<p><code>ode45</code> returns two columns of the same length: the times it chose, and the solution at each of those times. It picks its own time steps, taking small ones where the solution changes quickly, which is why the markers are not evenly spaced.</p>
+<p>The final value is the last element.</p>
+<div class="out"><div class="cb"><span>Command Window</span></div><pre><span class="pr">&gt;&gt; y(end)</span>
+ans =
+    0.0733
+
+<span class="pr">&gt;&gt; 4 * exp(-0.5 * 8)</span>
+ans =
+    0.0733
+</pre></div>
+<p>This equation is simple enough to have an exact answer, shown on the second line, and the two agree to about three digits. That is the default accuracy of <code>ode45</code>, and it is plenty for a plot. The point of the method is that it works just as well when no exact answer exists.</p>
+<div class="quiz" data-q="2"><p class="qq"><b>Quick check.</b> Which handle is correct for dy/dt = 3 − 2y?</p><div class="qo"><button type="button" data-ok="0" data-fb="`ode45` always calls the function with two inputs, t first."><code>@(y) 3 - 2*y</code></button><button type="button" data-ok="1" data-fb="Two inputs in the order t, y, even though t is not used."><code>@(t, y) 3 - 2*y</code></button><button type="button" data-ok="0" data-fb="The order is t then y. Swapped, the function would receive time where it expects the level."><code>@(y, t) 3 - 2*y</code></button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<aside class="box lab"><h3>Now do Lab 10C: Solving a differential equation</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?lab=10C" target="_blank" rel="noopener">Open Lab 10C in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s5" data-k="4" hidden><h2>10.5 More than one equation</h2>
+<p>Motion problems involve a position and a velocity that affect each other. A mass on a spring obeys x'' = −(k/m) x, an equation with a second derivative. <code>ode45</code> handles it once you split it into two first-order equations:</p>
+<ul><li>the rate of change of position is the velocity</li><li>the rate of change of velocity is −(k/m) × position</li></ul>
+<p>Keep the two unknowns in one column vector <code>s</code>, with <code>s(1)</code> the position and <code>s(2)</code> the velocity. The handle returns a column holding their two rates of change.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>k = 40;  m = 2;
+rhs = @(t, s) [s(2); -(k/m) * s(1)];
+[t, s] = ode45(rhs, [0 5], [0.1; 0]);
+plot(t, s(:,1))
+xlabel(<span class="s">'Time (s)'</span>)
+ylabel(<span class="s">'Position (m)'</span>)
+title(<span class="s">'Mass on a spring'</span>)
+grid on</code></pre></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A steady sine-like oscillation of position between plus and minus 0.1 metres over five seconds."><rect width="520" height="340" fill="#fff"/><rect x="68.2" y="31.0" width="433.8" height="259.0" fill="#fff"/><path d="M68.2 31.0V290.0M155.0 31.0V290.0M241.7 31.0V290.0M328.5 31.0V290.0M415.2 31.0V290.0M502.0 31.0V290.0M68.2 290.0H502.0M68.2 225.3H502.0M68.2 160.5H502.0M68.2 95.7H502.0M68.2 31.0H502.0" stroke="#dcdcdc" stroke-width="1" fill="none"/><clipPath id="qmc12"><rect x="68.2" y="31.0" width="433.8" height="259.0"/></clipPath><g clip-path="url(#qmc12)"><path d="M68.2 31.0L68.2 31.0L68.2 31.0L68.2 31.0L68.2 31.0L68.2 31.0L68.2 31.0L68.2 31.0L68.3 31.0L68.3 31.0L68.4 31.0L68.4 31.0L68.5 31.0L68.7 31.1L69.0 31.1L69.3 31.2L69.6 31.3L70.9 32.3L72.3 33.9L73.6 36.1L75.0 38.9L78.3 48.1L81.5 60.5L84.8 75.7L88.1 93.3L92.0 116.8L95.9 142.2L99.8 168.2L103.7 194.0L107.6 218.1L111.5 239.9L115.3 258.6L119.2 273.3L123.1 283.8L127.0 289.3L131.0 289.4L134.9 284.3L138.7 274.6L142.5 260.6L146.3 242.7L150.1 221.7L154.0 197.5L157.9 171.8L161.9 145.6L165.8 120.0L169.5 97.1L173.3 76.6L177.0 59.2L180.8 45.6L184.7 35.9L188.7 31.3L192.6 32.1L196.5 38.1L200.3 48.4L204.0 62.8L207.7 80.8L211.4 101.7L215.3 126.2L219.3 152.1L223.2 178.3L227.2 203.9L230.9 226.2L234.6 246.2L238.3 263.0L242.0 276.1L245.9 285.5L249.9 289.8L253.8 288.6L257.8 282.2L261.5 271.7L265.1 257.2L268.8 239.2L272.5 218.3L276.5 193.7L280.4 167.7L284.4 141.5L288.3 116.0L292.0 93.8L295.7 74.1L299.3 57.5L303.0 44.5L307.0 35.3L310.9 31.2L314.9 32.5L318.8 39.1L322.5 49.7L326.2 64.2L329.9 82.3L333.5 103.1L337.5 127.8L341.4 153.8L345.4 180.0L349.3 205.5L353.0 227.6L356.7 247.2L360.3 263.7L364.0 276.6L368.0 285.8L371.9 289.8L375.9 288.5L379.8 281.8L383.5 271.2L387.2 256.6L390.8 238.5L394.5 217.7L398.5 193.0L402.4 167.0L406.3 140.8L410.3 115.3L414.0 93.3L417.6 73.7L421.3 57.2L425.0 44.4L428.9 35.2L432.9 31.2L436.8 32.6L440.8 39.2L444.4 49.9L448.1 64.5L451.8 82.6L455.5 103.4L459.4 128.1L463.4 154.1L467.3 180.3L471.3 205.8L474.9 227.8L478.6 247.4L482.3 263.9L485.9 276.6L489.9 285.9L494.0 289.8L498.0 288.2L502.0 281.1" stroke="#0072BD" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g><path d="M68.2 290.0v-4M68.2 31.0v4M155.0 290.0v-4M155.0 31.0v4M241.7 290.0v-4M241.7 31.0v4M328.5 290.0v-4M328.5 31.0v4M415.2 290.0v-4M415.2 31.0v4M502.0 290.0v-4M502.0 31.0v4M68.2 290.0h4M502.0 290.0h-4M68.2 225.3h4M502.0 225.3h-4M68.2 160.5h4M502.0 160.5h-4M68.2 95.7h4M502.0 95.7h-4M68.2 31.0h4M502.0 31.0h-4" stroke="#262626" stroke-width="1" fill="none"/><rect x="68.2" y="31.0" width="433.8" height="259.0" fill="none" stroke="#262626" stroke-width="1"/><text x="68.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0</text><text x="155.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">1</text><text x="241.7" y="305.0" font-size="11" text-anchor="middle" fill="#262626">2</text><text x="328.5" y="305.0" font-size="11" text-anchor="middle" fill="#262626">3</text><text x="415.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">4</text><text x="502.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">5</text><text x="62.2" y="293.9" font-size="11" text-anchor="end" fill="#262626">−0.1</text><text x="62.2" y="229.1" font-size="11" text-anchor="end" fill="#262626">−0.05</text><text x="62.2" y="164.3" font-size="11" text-anchor="end" fill="#262626">0</text><text x="62.2" y="99.6" font-size="11" text-anchor="end" fill="#262626">0.05</text><text x="62.2" y="34.9" font-size="11" text-anchor="end" fill="#262626">0.1</text><text x="285.1" y="324.0" font-size="12" text-anchor="middle" fill="#262626">Time (s)</text><text transform="translate(18.4 160.5) rotate(-90)" font-size="12" text-anchor="middle" fill="#262626">Position (m)</text><text x="285.1" y="24.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#262626">Mass on a spring</text></svg><figcaption>A steady sine-like oscillation of position between plus and minus 0.1 metres over five seconds.</figcaption></figure>
+<p>The initial condition now has two values, the starting position and the starting velocity. The result <code>s</code> has two columns: <code>s(:,1)</code> is position and <code>s(:,2)</code> is velocity, one row per time.</p>
+<p>This pattern, with a state vector and a function that returns its rates, scales up to any system you will meet, from a double pendulum to a full vehicle model.</p>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s6" data-k="5" hidden><h2>10.6 Wrap-up</h2>
+<div class="tw"><table><thead><tr><th scope="col">You want to</th><th scope="col">Type</th></tr></thead><tbody><tr><td>a root near a guess</td><td><code>fzero(f, x0)</code></td></tr><tr><td>a root inside an interval</td><td><code>fzero(f, [a b])</code></td></tr><tr><td>all roots of a polynomial</td><td><code>roots(p)</code></td></tr><tr><td>area from data points</td><td><code>trapz(x, y)</code></td></tr><tr><td>area from a function</td><td><code>integral(f, a, b)</code></td></tr><tr><td>solve dy/dt = f(t, y)</td><td><code>[t, y] = ode45(@(t, y) ..., [t0 t1], y0)</code></td></tr><tr><td>final value of the solution</td><td><code>y(end)</code></td></tr></tbody></table></div>
+<p>Check that you can explain:</p>
+<ul><li>how to rewrite an equation so that <code>fzero</code> can solve it</li><li>why you should plot a function before looking for its roots</li><li>when to use <code>trapz</code> and when to use <code>integral</code></li><li>the three inputs <code>ode45</code> needs, and what its two outputs are</li></ul>
+<p>When 10A, 10B and 10C all show a check mark, copy your lab result code from the Lab panel.</p>
+<p>That completes the ten labs. You can now write scripts and functions, work with arrays, make decisions and loops, draw publication-quality plots, fit data, and solve equations that have no pencil-and-paper answer. The Examples menu in Q Matrix has longer scripts that put these pieces together, including a four-bar linkage and an RC circuit.</p>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete</button></div></section>
+</main></div>
+<footer><p>Built for MATLAB Lab Companion at Brookdale Community College, 2026. It accompanies Lab 10 (exercises 10A to 10C) in Q Matrix.</p><p>Q Matrix is an independent teaching tool and is not affiliated with MathWorks. MATLAB is a trademark of The MathWorks, Inc.</p></footer>
+<script>var LESSON_KEY="matlab-lessons.lab10",LESSON_N=6;
+(function () {
+  var S = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  var $ = function (id) { return document.getElementById(id); };
+  // text size and theme (shared by every page of the site)
+  var fs = parseInt(S.get('matlab-lessons.fs') || '100', 10) || 100;
+  function setFs(v) { fs = Math.max(80, Math.min(160, v)); document.documentElement.style.setProperty('--fs', fs + '%'); $('tsReset').textContent = fs + '%'; S.set('matlab-lessons.fs', String(fs)); }
+  $('tsDown').onclick = function () { setFs(fs - 10); }; $('tsUp').onclick = function () { setFs(fs + 10); }; $('tsReset').onclick = function () { setFs(100); }; setFs(fs);
+  var th = $('theme'); th.value = S.get('matlab-lessons.theme') || 'auto';
+  function setTheme() { if (th.value === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th.value); S.set('matlab-lessons.theme', th.value); }
+  th.onchange = setTheme; setTheme();
+  // copy buttons
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.onclick = function () { var t = b.parentNode.parentNode.querySelector('pre').textContent; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); }, function () { b.textContent = 'Select and copy'; }); } catch (e) { b.textContent = 'Select and copy'; } }; });
+  // quick checks
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (q) { var f = q.querySelector('.qf'); Array.prototype.forEach.call(q.querySelectorAll('.qo button'), function (b) { b.onclick = function () { var ok = b.getAttribute('data-ok') === '1'; b.className = ok ? 'right' : 'wrong'; f.textContent = (ok ? 'Correct. ' : 'Not quite. ') + b.getAttribute('data-fb'); }; }); });
+  // index page: show status of each lesson
+  Array.prototype.forEach.call(document.querySelectorAll('.st[data-key]'), function (p) { var d = []; try { d = JSON.parse(S.get(p.getAttribute('data-key')) || '[]'); } catch (e) { } var n = +p.getAttribute('data-n'); p.textContent = !d.length ? 'Not started' : d.length >= n ? 'Complete' : 'In progress: ' + d.length + ' of ' + n + ' sections'; });
+  if (!LESSON_KEY) return;
+  // lesson page: one section at a time, progress saved in this browser
+  var done = []; try { done = JSON.parse(S.get(LESSON_KEY) || '[]'); } catch (e) { done = []; }
+  var secs = document.querySelectorAll('.sec'), items = document.querySelectorAll('#toc li'), cur = 0;
+  function paint() { for (var i = 0; i < items.length; i++) { items[i].className = done.indexOf(i) >= 0 ? 'done' : ''; var b = items[i].querySelector('button'); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); b.setAttribute('aria-label', b.textContent + (done.indexOf(i) >= 0 ? ', complete' : '')); } $('done').textContent = done.length; }
+  function show(k, focus) { cur = Math.max(0, Math.min(secs.length - 1, k)); for (var i = 0; i < secs.length; i++) secs[i].hidden = i !== cur; paint(); S.set(LESSON_KEY + '.at', String(cur)); if (focus) { var m = $('main'); m.focus(); window.scrollTo(0, Math.max(0, m.getBoundingClientRect().top + window.pageYOffset - 10)); } }
+  Array.prototype.forEach.call(document.querySelectorAll('#toc button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-k'), true); }; });
+  Array.prototype.forEach.call(secs, function (s, k) {
+    s.querySelector('.prev').onclick = function () { show(k - 1, true); };
+    s.querySelector('.next').onclick = function () { if (done.indexOf(k) < 0) { done.push(k); S.set(LESSON_KEY, JSON.stringify(done)); } if (k < secs.length - 1) show(k + 1, true); else { paint(); this.textContent = 'Lesson complete'; } };
+  });
+  var clr = $('clear'); clr.onclick = function () { if (clr.getAttribute('data-sure')) { done = []; S.del(LESSON_KEY); S.del(LESSON_KEY + '.at'); clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; show(0, false); } else { clr.setAttribute('data-sure', '1'); clr.textContent = 'Really clear? Press again'; setTimeout(function () { clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; }, 3500); } };
+  var start = 0, m = /^#s(\d+)$/.exec(location.hash || ''); if (m) start = +m[1] - 1; else start = parseInt(S.get(LESSON_KEY + '.at') || '0', 10) || 0;
+  show(start, false);
+})();
+</script>
+</body>
+</html>
