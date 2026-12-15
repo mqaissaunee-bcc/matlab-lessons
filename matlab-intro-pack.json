@@ -216,9 +216,28 @@
      "solution": "temps = [68 71 75 80 77 72 65];\ntemps(3) = 76;\ntemps(end+1) = 70;\ntemps(1) = [];\nwarm = temps(temps > 72);\nnwarm = numel(warm);\n",
      "checks": [
       {
+       "t": "expr",
+       "e": "any(temps == 76) && ~any(temps == 75)",
+       "label": "Step 1: the mistyped reading is now 76",
+       "hint": "Put the index of the reading on the left of the equals sign to change just that one. If you deleted a reading first, the positions have shifted: do the steps in the order given."
+      },
+      {
+       "t": "expr",
+       "e": "temps(end) == 70",
+       "label": "Step 2: 70 was added at the end",
+       "hint": "Assign to the position one past the end. `end+1` names it."
+      },
+      {
+       "t": "expr",
+       "e": "~any(temps == 68) && numel(temps) == 7",
+       "label": "Step 3: the first reading was deleted",
+       "hint": "Delete an element by assigning empty brackets, `[]`, to it. Do this after the other two steps."
+      },
+      {
        "t": "var",
        "name": "temps",
-       "hint": "After the three edits, `temps` should have seven readings. Do the steps in the order given."
+       "label": "`temps` ends with the right seven readings",
+       "hint": "After all three edits (change the third, add 70 at the end, delete the first) `temps` has seven readings. Check that every step is in your script, in that order."
       },
       {
        "t": "var",
