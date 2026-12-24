@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Lab Companion Electrical engineering Lab 13: signals</title>
+<meta name="description" content="Companion lesson for applied Lab 13 of the Electrical engineering track in Q Matrix: Measuring a sampled waveform, and using the FFT to find which frequencies it contains.">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#1c2126;--mute:#5d666e;--line:#d8dbd4;--acc:#0b6f6a;--accink:#fff;--sel:#e2efee;--code:#f4f6f3;--err:#b3261e;--tip:#e8f3ec;--warn:#fbefd9;--key:#e6edf9;--lab:#e2efee;--kw:#1f4fbf;--str:#8a2c8f;--com:#3c7a34;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}}
+:root[data-theme=dark]{--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:6px 10px;z-index:9}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.3rem .65rem;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hd{max-width:1100px;margin:0 auto;padding:1.4rem 1.1rem .4rem}
+.hd h1{margin:.1rem 0;font-size:1.75rem;line-height:1.2}
+.crumb{margin:0;color:var(--mute);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.sub{margin:.2rem 0;color:var(--mute);font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.8rem 0 0}.meta dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.meta dd{margin:0;font-weight:600}
+.top{max-width:1100px;margin:0 auto;padding:.5rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem;border-bottom:1px solid var(--line)}
+.top .sp{flex:1}.ts{display:inline-flex;gap:.2rem}.th select{margin-left:.2rem}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.4rem;padding:1rem 1.1rem}
+.toc{align-self:start;position:sticky;top:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem;font-size:.9rem}
+.toc ol{list-style:none;margin:.3rem 0;padding:0}
+.toc li button{width:100%;text-align:left;border:0;background:transparent;padding:.35rem .4rem;border-radius:5px;display:flex;gap:.4rem;line-height:1.3}
+.toc li button[aria-current=true]{background:var(--sel);font-weight:600}
+.tk{flex:none;width:1.05rem;height:1.05rem;border:1.5px solid var(--mute);border-radius:50%;margin-top:.1rem;font-size:.7rem;line-height:.95rem;text-align:center}
+.toc li.done .tk{background:var(--acc);border-color:var(--acc);color:var(--accink)}.toc li.done .tk::before{content:"\2713"}
+.prog{margin:0 0 .2rem;font-weight:600}
+main{min-width:0}main:focus{outline:none}
+.ixm{max-width:820px;margin:0 auto;padding:1rem 1.1rem}
+.sec h2{margin:.2rem 0 .6rem;font-size:1.4rem;line-height:1.25}
+.sec p,.sec li{max-width:46rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:0 .25em}
+.code,.out{border:1px solid var(--line);border-radius:7px;margin:.8rem 0;overflow:hidden;max-width:46rem;background:var(--code)}
+.code+.out{margin-top:-.5rem}
+.cb{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:.2rem .6rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.cb button{font-size:.75rem;padding:.05rem .5rem;text-transform:none;letter-spacing:0}
+pre{margin:0;padding:.6rem .75rem;overflow-x:auto;font:.86rem/1.5 var(--mono)}
+pre code{border:0;padding:0;background:none;font-size:1em}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.c{color:var(--com);font-style:italic}.err{color:var(--err)}.pr{color:var(--acc)}
+.box{border-radius:8px;padding:.6rem .9rem;margin:1rem 0;max-width:46rem;border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--tip)}
+.box h3{margin:.1rem 0 .3rem;font-size:1rem}.box p{margin:.3rem 0}.box ol,.box ul{margin:.3rem 0;padding-left:1.3rem}
+.box.warn{background:var(--warn);border-left-color:#c98500}.box.key{background:var(--key);border-left-color:#3b68c4}.box.lab{background:var(--lab)}.box.try{background:var(--panel)}.box.diff{background:var(--panel);border-left-color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;border-radius:6px;padding:.4rem .8rem}
+.tw{overflow-x:auto;max-width:46rem}table{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:var(--panel)}
+.fig{margin:.8rem 0;max-width:46rem}.fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.fig figcaption{font-size:.85rem;color:var(--mute)}
+.quiz{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.6rem .9rem;margin:1rem 0;max-width:46rem}
+.qo{display:flex;flex-direction:column;gap:.35rem}.qo button{text-align:left}
+.qo button.right{border-color:var(--acc);background:var(--sel);font-weight:600}.qo button.wrong{border-color:var(--err)}
+.qf{margin:.4rem 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin:1.6rem 0 1rem;max-width:46rem}
+.nav .next{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.card{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.card h3{margin:0 0 .2rem;font-size:1.1rem}.card p{margin:.25rem 0}
+.num{font-size:2rem;font-weight:700;color:var(--acc);min-width:2.4rem;line-height:1.1}
+.card.soon{opacity:.72}.card.soon .num{color:var(--mute)}
+.ex{color:var(--mute);font-size:.9rem}.st{font-weight:600;font-size:.9rem}
+.gl>div{padding:.5rem 0;border-bottom:1px solid var(--line)}.gl dt{font-weight:700}.gl dd{margin:0}.gl>div:target{background:var(--sel)}
+footer{max-width:1100px;margin:1.5rem auto 0;padding:1rem 1.1rem 2rem;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line)}footer p{margin:.2rem 0}
+#confirm{color:var(--err)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.toc{position:static}.hd h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.top,.toc,.nav,.copy{display:none}.sec[hidden]{display:block!important}.wrap{display:block}}
+.csm{max-width:1100px;margin:0 auto;padding:1rem 1.1rem}
+.cs{margin:0 0 1.2rem;break-inside:avoid}
+.cs h2{font-size:1.1rem;margin:.6rem 0 .2rem;display:flex;gap:.6rem;align-items:baseline}
+.cs .lb{font-size:.8rem;font-weight:400}
+.cs table{width:100%;font-size:.88rem;margin:.2rem 0}
+.cs td:first-child{width:30%}.cs td:nth-child(2){width:34%}
+.cs code{border:0;background:none;padding:0;font-weight:600;color:var(--kw);white-space:pre-wrap;word-break:break-word}
+.cs code.exc{font-weight:400;color:var(--ink)}
+@media print{@page{margin:9mm}.csm{column-count:2;column-gap:7mm}.cs{margin:0 0 2mm}.cs td:first-child{width:34%}.cs td:nth-child(2){width:33%}.cs h2{margin:1mm 0 0}.cs table{margin:0}.top{display:none}.cs code{font-weight:700}.cs code.exc{font-weight:400}footer{margin:2mm 0 0;padding:1mm 0 0}.noprint,#printBtn,footer p+p{display:none}body{background:#fff;color:#000;font-size:9pt}.hd{padding:0 0 .3rem}.hd h1{font-size:14pt}.sub{font-size:9pt}.csm{padding:0;max-width:none}.cs h2{font-size:10pt}.cs table{font-size:6.8pt;line-height:1.25}.cs th,.cs td{padding:1px 4px}.cs code{color:#000}.cs .lb{color:#000;text-decoration:none}}
+h3.trk{margin:1.4rem 0 .5rem;font-size:1.05rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hd"><p class="crumb">MATLAB Lab Companion · Electrical engineering track · Brookdale Community College</p><h1>Lab 13: Signals</h1><p class="sub">Measuring a sampled waveform, and using the FFT to find which frequencies it contains.</p></header>
+<nav class="top" aria-label="Page controls"><a href="index.html">All labs</a><a href="glossary.html" target="_blank" rel="noopener">Glossary (new tab)</a><a href="cheatsheet.html" target="_blank" rel="noopener">Cheat sheet (new tab)</a><a href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=elec&amp;lab=13" target="_blank" rel="noopener">Open Q Matrix (new tab)</a><span class="sp"></span><span class="ts" role="group" aria-label="Text size"><button type="button" id="tsDown" aria-label="Decrease text size">A−</button><button type="button" id="tsReset" aria-label="Reset text size">100%</button><button type="button" id="tsUp" aria-label="Increase text size">A+</button></span><label class="th">Theme <select id="theme"><option value="auto">auto</option><option value="light">light</option><option value="dark">dark</option></select></label></nav>
+<div class="wrap"><aside class="toc" aria-label="Sections"><p class="prog"><span id="done">0</span> of 3 complete</p><ol id="toc"><li><button type="button" data-k="0"><span class="tk" aria-hidden="true"></span>13.1 Measuring a sampled waveform</button></li><li><button type="button" data-k="1"><span class="tk" aria-hidden="true"></span>13.2 Which frequencies are in a signal?</button></li><li><button type="button" data-k="2"><span class="tk" aria-hidden="true"></span>13.3 Wrap-up</button></li></ol><p><button type="button" id="clear">Clear my progress</button></p></aside>
+<main id="main" tabindex="-1"><section class="sec" id="s1" data-k="0" hidden><h2>13.1 Measuring a sampled waveform</h2>
+<p>A sampled signal is a vector of voltages taken at regular times. Four measurements describe it:</p>
+<ul><li>DC value: the mean</li><li>RMS value: the square root of the mean of the squares. It is the steady voltage that would deliver the same power</li><li>peak-to-peak: largest minus smallest</li><li>AC RMS: what is left after removing the DC part, sqrt(Vrms² − Vdc²)</li></ul>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>t = 0:1e-4:0.04;
+v = 1 + 4*sin(2*pi*100*t);
+Vdc = mean(v)
+Vrms = sqrt(mean(v.^2))
+Vpp = max(v) - min(v)
+Vac = sqrt(Vrms^2 - Vdc^2)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>Vdc =
+    1.0000
+
+Vrms =
+    2.9967
+
+Vpp =
+     8
+
+Vac =
+    2.8249
+</pre></div>
+<p>The AC part is a sine of amplitude 4, and the RMS of a sine is its amplitude divided by the square root of 2, which is 2.83. The numbers agree closely.</p>
+<aside class="box key"><h3>Read RMS inside out</h3><p><code>sqrt(mean(v.^2))</code>: square every sample, take the mean, then the square root. The name says the same thing backwards: root, mean, square.</p>
+</aside>
+<aside class="box lab"><h3>Now do Lab 13A: Measuring a waveform</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=elec&amp;lab=13A" target="_blank" rel="noopener">Open Lab 13A in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev" disabled>← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s2" data-k="1" hidden><h2>13.2 Which frequencies are in a signal?</h2>
+<p>Any signal can be built from sine waves. The fast Fourier transform, <code>fft</code>, tells you how much of each frequency is present.</p>
+<p>For N samples taken at Fs samples per second:</p>
+<ul><li><code>abs(fft(v))/N*2</code> gives the amplitude of each frequency</li><li>element k belongs to frequency (k − 1) Fs / N</li><li>only the first half of the result is useful. The second half is a mirror image</li></ul>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>Fs = 1000; N = 1000;
+t = (0:N-1)/Fs;
+v = 3*sin(2*pi*60*t) + 1.2*sin(2*pi*200*t);
+Y = abs(fft(v))/N*2;
+f = (0:N-1)*Fs/N;
+plot(f(1:N/2), Y(1:N/2))
+xlabel(<span class="s">'Frequency (Hz)'</span>); ylabel(<span class="s">'Amplitude (V)'</span>)</code></pre></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="A spectrum with two sharp spikes: one of height 3 at 60 hertz and one of height 1.2 at 200 hertz"><rect width="520" height="340" fill="#fff"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="#fff"/><clipPath id="qmc22"><rect x="68.2" y="16.0" width="433.8" height="274.0"/></clipPath><g clip-path="url(#qmc22)"><path d="M68.2 290.0L69.1 290.0L69.9 290.0L70.8 290.0L71.7 290.0L72.5 290.0L73.4 290.0L74.3 290.0L75.1 290.0L76.0 290.0L76.9 290.0L77.7 290.0L78.6 290.0L79.5 290.0L80.3 290.0L81.2 290.0L82.1 290.0L82.9 290.0L83.8 290.0L84.7 290.0L85.6 290.0L86.4 290.0L87.3 290.0L88.2 290.0L89.0 290.0L89.9 290.0L90.8 290.0L91.6 290.0L92.5 290.0L93.4 290.0L94.2 290.0L95.1 290.0L96.0 290.0L96.8 290.0L97.7 290.0L98.6 290.0L99.4 290.0L100.3 290.0L101.2 290.0L102.0 290.0L102.9 290.0L103.8 290.0L104.6 290.0L105.5 290.0L106.4 290.0L107.2 290.0L108.1 290.0L109.0 290.0L109.8 290.0L110.7 290.0L111.6 290.0L112.4 290.0L113.3 290.0L114.2 290.0L115.1 290.0L115.9 290.0L116.8 290.0L117.7 290.0L118.5 290.0L119.4 290.0L120.3 16.0L121.1 290.0L122.0 290.0L122.9 290.0L123.7 290.0L124.6 290.0L125.5 290.0L126.3 290.0L127.2 290.0L128.1 290.0L128.9 290.0L129.8 290.0L130.7 290.0L131.5 290.0L132.4 290.0L133.3 290.0L134.1 290.0L135.0 290.0L135.9 290.0L136.7 290.0L137.6 290.0L138.5 290.0L139.3 290.0L140.2 290.0L141.1 290.0L141.9 290.0L142.8 290.0L143.7 290.0L144.5 290.0L145.4 290.0L146.3 290.0L147.2 290.0L148.0 290.0L148.9 290.0L149.8 290.0L150.6 290.0L151.5 290.0L152.4 290.0L153.2 290.0L154.1 290.0L155.0 290.0L155.8 290.0L156.7 290.0L157.6 290.0L158.4 290.0L159.3 290.0L160.2 290.0L161.0 290.0L161.9 290.0L162.8 290.0L163.6 290.0L164.5 290.0L165.4 290.0L166.2 290.0L167.1 290.0L168.0 290.0L168.8 290.0L169.7 290.0L170.6 290.0L171.4 290.0L172.3 290.0L173.2 290.0L174.0 290.0L174.9 290.0L175.8 290.0L176.7 290.0L177.5 290.0L178.4 290.0L179.3 290.0L180.1 290.0L181.0 290.0L181.9 290.0L182.7 290.0L183.6 290.0L184.5 290.0L185.3 290.0L186.2 290.0L187.1 290.0L187.9 290.0L188.8 290.0L189.7 290.0L190.5 290.0L191.4 290.0L192.3 290.0L193.1 290.0L194.0 290.0L194.9 290.0L195.7 290.0L196.6 290.0L197.5 290.0L198.3 290.0L199.2 290.0L200.1 290.0L200.9 290.0L201.8 290.0L202.7 290.0L203.5 290.0L204.4 290.0L205.3 290.0L206.1 290.0L207.0 290.0L207.9 290.0L208.8 290.0L209.6 290.0L210.5 290.0L211.4 290.0L212.2 290.0L213.1 290.0L214.0 290.0L214.8 290.0L215.7 290.0L216.6 290.0L217.4 290.0L218.3 290.0L219.2 290.0L220.0 290.0L220.9 290.0L221.8 290.0L222.6 290.0L223.5 290.0L224.4 290.0L225.2 290.0L226.1 290.0L227.0 290.0L227.8 290.0L228.7 290.0L229.6 290.0L230.4 290.0L231.3 290.0L232.2 290.0L233.0 290.0L233.9 290.0L234.8 290.0L235.6 290.0L236.5 290.0L237.4 290.0L238.2 290.0L239.1 290.0L240.0 290.0L240.9 290.0L241.7 180.4L242.6 290.0L243.5 290.0L244.3 290.0L245.2 290.0L246.1 290.0L246.9 290.0L247.8 290.0L248.7 290.0L249.5 290.0L250.4 290.0L251.3 290.0L252.1 290.0L253.0 290.0L253.9 290.0L254.7 290.0L255.6 290.0L256.5 290.0L257.3 290.0L258.2 290.0L259.1 290.0L259.9 290.0L260.8 290.0L261.7 290.0L262.5 290.0L263.4 290.0L264.3 290.0L265.1 290.0L266.0 290.0L266.9 290.0L267.7 290.0L268.6 290.0L269.5 290.0L270.4 290.0L271.2 290.0L272.1 290.0L273.0 290.0L273.8 290.0L274.7 290.0L275.6 290.0L276.4 290.0L277.3 290.0L278.2 290.0L279.0 290.0L279.9 290.0L280.8 290.0L281.6 290.0L282.5 290.0L283.4 290.0L284.2 290.0L285.1 290.0L286.0 290.0L286.8 290.0L287.7 290.0L288.6 290.0L289.4 290.0L290.3 290.0L291.2 290.0L292.0 290.0L292.9 290.0L293.8 290.0L294.6 290.0L295.5 290.0L296.4 290.0L297.2 290.0L298.1 290.0L299.0 290.0L299.8 290.0L300.7 290.0L301.6 290.0L302.5 290.0L303.3 290.0L304.2 290.0L305.1 290.0L305.9 290.0L306.8 290.0L307.7 290.0L308.5 290.0L309.4 290.0L310.3 290.0L311.1 290.0L312.0 290.0L312.9 290.0L313.7 290.0L314.6 290.0L315.5 290.0L316.3 290.0L317.2 290.0L318.1 290.0L318.9 290.0L319.8 290.0L320.7 290.0L321.5 290.0L322.4 290.0L323.3 290.0L324.1 290.0L325.0 290.0L325.9 290.0L326.7 290.0L327.6 290.0L328.5 290.0L329.3 290.0L330.2 290.0L331.1 290.0L332.0 290.0L332.8 290.0L333.7 290.0L334.6 290.0L335.4 290.0L336.3 290.0L337.2 290.0L338.0 290.0L338.9 290.0L339.8 290.0L340.6 290.0L341.5 290.0L342.4 290.0L343.2 290.0L344.1 290.0L345.0 290.0L345.8 290.0L346.7 290.0L347.6 290.0L348.4 290.0L349.3 290.0L350.2 290.0L351.0 290.0L351.9 290.0L352.8 290.0L353.6 290.0L354.5 290.0L355.4 290.0L356.2 290.0L357.1 290.0L358.0 290.0L358.8 290.0L359.7 290.0L360.6 290.0L361.4 290.0L362.3 290.0L363.2 290.0L364.1 290.0L364.9 290.0L365.8 290.0L366.7 290.0L367.5 290.0L368.4 290.0L369.3 290.0L370.1 290.0L371.0 290.0L371.9 290.0L372.7 290.0L373.6 290.0L374.5 290.0L375.3 290.0L376.2 290.0L377.1 290.0L377.9 290.0L378.8 290.0L379.7 290.0L380.5 290.0L381.4 290.0L382.3 290.0L383.1 290.0L384.0 290.0L384.9 290.0L385.7 290.0L386.6 290.0L387.5 290.0L388.3 290.0L389.2 290.0L390.1 290.0L390.9 290.0L391.8 290.0L392.7 290.0L393.6 290.0L394.4 290.0L395.3 290.0L396.2 290.0L397.0 290.0L397.9 290.0L398.8 290.0L399.6 290.0L400.5 290.0L401.4 290.0L402.2 290.0L403.1 290.0L404.0 290.0L404.8 290.0L405.7 290.0L406.6 290.0L407.4 290.0L408.3 290.0L409.2 290.0L410.0 290.0L410.9 290.0L411.8 290.0L412.6 290.0L413.5 290.0L414.4 290.0L415.2 290.0L416.1 290.0L417.0 290.0L417.8 290.0L418.7 290.0L419.6 290.0L420.4 290.0L421.3 290.0L422.2 290.0L423.0 290.0L423.9 290.0L424.8 290.0L425.7 290.0L426.5 290.0L427.4 290.0L428.3 290.0L429.1 290.0L430.0 290.0L430.9 290.0L431.7 290.0L432.6 290.0L433.5 290.0L434.3 290.0L435.2 290.0L436.1 290.0L436.9 290.0L437.8 290.0L438.7 290.0L439.5 290.0L440.4 290.0L441.3 290.0L442.1 290.0L443.0 290.0L443.9 290.0L444.7 290.0L445.6 290.0L446.5 290.0L447.3 290.0L448.2 290.0L449.1 290.0L449.9 290.0L450.8 290.0L451.7 290.0L452.5 290.0L453.4 290.0L454.3 290.0L455.1 290.0L456.0 290.0L456.9 290.0L457.8 290.0L458.6 290.0L459.5 290.0L460.4 290.0L461.2 290.0L462.1 290.0L463.0 290.0L463.8 290.0L464.7 290.0L465.6 290.0L466.4 290.0L467.3 290.0L468.2 290.0L469.0 290.0L469.9 290.0L470.8 290.0L471.6 290.0L472.5 290.0L473.4 290.0L474.2 290.0L475.1 290.0L476.0 290.0L476.8 290.0L477.7 290.0L478.6 290.0L479.4 290.0L480.3 290.0L481.2 290.0L482.0 290.0L482.9 290.0L483.8 290.0L484.6 290.0L485.5 290.0L486.4 290.0L487.3 290.0L488.1 290.0L489.0 290.0L489.9 290.0L490.7 290.0L491.6 290.0L492.5 290.0L493.3 290.0L494.2 290.0L495.1 290.0L495.9 290.0L496.8 290.0L497.7 290.0L498.5 290.0L499.4 290.0L500.3 290.0L501.1 290.0" stroke="#0072BD" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g><path d="M68.2 290.0v-4M68.2 16.0v4M155.0 290.0v-4M155.0 16.0v4M241.7 290.0v-4M241.7 16.0v4M328.5 290.0v-4M328.5 16.0v4M415.2 290.0v-4M415.2 16.0v4M502.0 290.0v-4M502.0 16.0v4M68.2 290.0h4M502.0 290.0h-4M68.2 198.7h4M502.0 198.7h-4M68.2 107.3h4M502.0 107.3h-4M68.2 16.0h4M502.0 16.0h-4" stroke="#262626" stroke-width="1" fill="none"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="none" stroke="#262626" stroke-width="1"/><text x="68.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0</text><text x="155.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">100</text><text x="241.7" y="305.0" font-size="11" text-anchor="middle" fill="#262626">200</text><text x="328.5" y="305.0" font-size="11" text-anchor="middle" fill="#262626">300</text><text x="415.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">400</text><text x="502.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">500</text><text x="62.2" y="293.9" font-size="11" text-anchor="end" fill="#262626">0</text><text x="62.2" y="202.5" font-size="11" text-anchor="end" fill="#262626">1</text><text x="62.2" y="111.2" font-size="11" text-anchor="end" fill="#262626">2</text><text x="62.2" y="19.9" font-size="11" text-anchor="end" fill="#262626">3</text><text x="285.1" y="324.0" font-size="12" text-anchor="middle" fill="#262626">Frequency (Hz)</text><text transform="translate(18.4 153.0) rotate(-90)" font-size="12" text-anchor="middle" fill="#262626">Amplitude (V)</text></svg><figcaption>A spectrum with two sharp spikes: one of height 3 at 60 hertz and one of height 1.2 at 200 hertz</figcaption></figure>
+<p>The two spikes are exactly the two sine waves that were added together, at the right heights. <code>max</code> on the first half finds the strongest one.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>[pk, k] = max(Y(1:N/2));
+pk
+f(k)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>pk =
+    3.0000
+
+ans =
+    60
+</pre></div>
+<p>Here one second of data was used, so the frequencies are 1 Hz apart and element 61 is 60 Hz.</p>
+<aside class="box lab"><h3>Now do Lab 13B: Finding the frequencies</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=elec&amp;lab=13B" target="_blank" rel="noopener">Open Lab 13B in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s3" data-k="2" hidden><h2>13.3 Wrap-up</h2>
+<div class="tw"><table><thead><tr><th scope="col">You want to</th><th scope="col">Type</th></tr></thead><tbody><tr><td>find the DC value</td><td><code>mean(v)</code></td></tr><tr><td>find the RMS value</td><td><code>sqrt(mean(v.^2))</code></td></tr><tr><td>find peak-to-peak</td><td><code>max(v) - min(v)</code></td></tr><tr><td>get the amplitude spectrum</td><td><code>abs(fft(v))/N*2</code></td></tr><tr><td>get its frequency axis</td><td><code>(0:N-1)*Fs/N</code></td></tr></tbody></table></div>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete</button></div></section>
+</main></div>
+<footer><p>Built for MATLAB Lab Companion at Brookdale Community College, 2026. It accompanies applied Lab 13 (exercises 13A and 13B) of the Electrical engineering track in Q Matrix.</p><p>Q Matrix is an independent teaching tool and is not affiliated with MathWorks. MATLAB is a trademark of The MathWorks, Inc.</p></footer>
+<script>var LESSON_KEY="matlab-lessons.elec.lab13",LESSON_N=3;
+(function () {
+  var S = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  var $ = function (id) { return document.getElementById(id); };
+  // text size and theme (shared by every page of the site)
+  var fs = parseInt(S.get('matlab-lessons.fs') || '100', 10) || 100;
+  function setFs(v) { fs = Math.max(80, Math.min(160, v)); document.documentElement.style.setProperty('--fs', fs + '%'); $('tsReset').textContent = fs + '%'; S.set('matlab-lessons.fs', String(fs)); }
+  $('tsDown').onclick = function () { setFs(fs - 10); }; $('tsUp').onclick = function () { setFs(fs + 10); }; $('tsReset').onclick = function () { setFs(100); }; setFs(fs);
+  var th = $('theme'); th.value = S.get('matlab-lessons.theme') || 'auto';
+  function setTheme() { if (th.value === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th.value); S.set('matlab-lessons.theme', th.value); }
+  th.onchange = setTheme; setTheme();
+  // copy buttons
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.onclick = function () { var t = b.parentNode.parentNode.querySelector('pre').textContent; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); }, function () { b.textContent = 'Select and copy'; }); } catch (e) { b.textContent = 'Select and copy'; } }; });
+  // quick checks
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (q) { var f = q.querySelector('.qf'); Array.prototype.forEach.call(q.querySelectorAll('.qo button'), function (b) { b.onclick = function () { var ok = b.getAttribute('data-ok') === '1'; b.className = ok ? 'right' : 'wrong'; f.textContent = (ok ? 'Correct. ' : 'Not quite. ') + b.getAttribute('data-fb'); }; }); });
+  // index page: show status of each lesson
+  Array.prototype.forEach.call(document.querySelectorAll('.st[data-key]'), function (p) { var d = []; try { d = JSON.parse(S.get(p.getAttribute('data-key')) || '[]'); } catch (e) { } var n = +p.getAttribute('data-n'); p.textContent = !d.length ? 'Not started' : d.length >= n ? 'Complete' : 'In progress: ' + d.length + ' of ' + n + ' sections'; });
+  if (!LESSON_KEY) return;
+  // lesson page: one section at a time, progress saved in this browser
+  var done = []; try { done = JSON.parse(S.get(LESSON_KEY) || '[]'); } catch (e) { done = []; }
+  var secs = document.querySelectorAll('.sec'), items = document.querySelectorAll('#toc li'), cur = 0;
+  function paint() { for (var i = 0; i < items.length; i++) { items[i].className = done.indexOf(i) >= 0 ? 'done' : ''; var b = items[i].querySelector('button'); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); b.setAttribute('aria-label', b.textContent + (done.indexOf(i) >= 0 ? ', complete' : '')); } $('done').textContent = done.length; }
+  function show(k, focus) { cur = Math.max(0, Math.min(secs.length - 1, k)); for (var i = 0; i < secs.length; i++) secs[i].hidden = i !== cur; paint(); S.set(LESSON_KEY + '.at', String(cur)); if (focus) { var m = $('main'); m.focus(); window.scrollTo(0, Math.max(0, m.getBoundingClientRect().top + window.pageYOffset - 10)); } }
+  Array.prototype.forEach.call(document.querySelectorAll('#toc button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-k'), true); }; });
+  Array.prototype.forEach.call(secs, function (s, k) {
+    s.querySelector('.prev').onclick = function () { show(k - 1, true); };
+    s.querySelector('.next').onclick = function () { if (done.indexOf(k) < 0) { done.push(k); S.set(LESSON_KEY, JSON.stringify(done)); } if (k < secs.length - 1) show(k + 1, true); else { paint(); this.textContent = 'Lesson complete'; } };
+  });
+  var clr = $('clear'); clr.onclick = function () { if (clr.getAttribute('data-sure')) { done = []; S.del(LESSON_KEY); S.del(LESSON_KEY + '.at'); clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; show(0, false); } else { clr.setAttribute('data-sure', '1'); clr.textContent = 'Really clear? Press again'; setTimeout(function () { clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; }, 3500); } };
+  var start = 0, m = /^#s(\d+)$/.exec(location.hash || ''); if (m) start = +m[1] - 1; else start = parseInt(S.get(LESSON_KEY + '.at') || '0', 10) || 0;
+  show(start, false);
+})();
+</script>
+</body>
+</html>

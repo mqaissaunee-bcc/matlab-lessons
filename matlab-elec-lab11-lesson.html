@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Lab Companion Electrical engineering Lab 11: AC circuits with complex numbers</title>
+<meta name="description" content="Companion lesson for applied Lab 11 of the Electrical engineering track in Q Matrix: Using complex numbers for impedance so that AC circuits obey Ohm's law, and sweeping frequency to find resonance.">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#1c2126;--mute:#5d666e;--line:#d8dbd4;--acc:#0b6f6a;--accink:#fff;--sel:#e2efee;--code:#f4f6f3;--err:#b3261e;--tip:#e8f3ec;--warn:#fbefd9;--key:#e6edf9;--lab:#e2efee;--kw:#1f4fbf;--str:#8a2c8f;--com:#3c7a34;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}}
+:root[data-theme=dark]{--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:6px 10px;z-index:9}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.3rem .65rem;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hd{max-width:1100px;margin:0 auto;padding:1.4rem 1.1rem .4rem}
+.hd h1{margin:.1rem 0;font-size:1.75rem;line-height:1.2}
+.crumb{margin:0;color:var(--mute);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.sub{margin:.2rem 0;color:var(--mute);font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.8rem 0 0}.meta dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.meta dd{margin:0;font-weight:600}
+.top{max-width:1100px;margin:0 auto;padding:.5rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem;border-bottom:1px solid var(--line)}
+.top .sp{flex:1}.ts{display:inline-flex;gap:.2rem}.th select{margin-left:.2rem}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.4rem;padding:1rem 1.1rem}
+.toc{align-self:start;position:sticky;top:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem;font-size:.9rem}
+.toc ol{list-style:none;margin:.3rem 0;padding:0}
+.toc li button{width:100%;text-align:left;border:0;background:transparent;padding:.35rem .4rem;border-radius:5px;display:flex;gap:.4rem;line-height:1.3}
+.toc li button[aria-current=true]{background:var(--sel);font-weight:600}
+.tk{flex:none;width:1.05rem;height:1.05rem;border:1.5px solid var(--mute);border-radius:50%;margin-top:.1rem;font-size:.7rem;line-height:.95rem;text-align:center}
+.toc li.done .tk{background:var(--acc);border-color:var(--acc);color:var(--accink)}.toc li.done .tk::before{content:"\2713"}
+.prog{margin:0 0 .2rem;font-weight:600}
+main{min-width:0}main:focus{outline:none}
+.ixm{max-width:820px;margin:0 auto;padding:1rem 1.1rem}
+.sec h2{margin:.2rem 0 .6rem;font-size:1.4rem;line-height:1.25}
+.sec p,.sec li{max-width:46rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:0 .25em}
+.code,.out{border:1px solid var(--line);border-radius:7px;margin:.8rem 0;overflow:hidden;max-width:46rem;background:var(--code)}
+.code+.out{margin-top:-.5rem}
+.cb{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:.2rem .6rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.cb button{font-size:.75rem;padding:.05rem .5rem;text-transform:none;letter-spacing:0}
+pre{margin:0;padding:.6rem .75rem;overflow-x:auto;font:.86rem/1.5 var(--mono)}
+pre code{border:0;padding:0;background:none;font-size:1em}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.c{color:var(--com);font-style:italic}.err{color:var(--err)}.pr{color:var(--acc)}
+.box{border-radius:8px;padding:.6rem .9rem;margin:1rem 0;max-width:46rem;border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--tip)}
+.box h3{margin:.1rem 0 .3rem;font-size:1rem}.box p{margin:.3rem 0}.box ol,.box ul{margin:.3rem 0;padding-left:1.3rem}
+.box.warn{background:var(--warn);border-left-color:#c98500}.box.key{background:var(--key);border-left-color:#3b68c4}.box.lab{background:var(--lab)}.box.try{background:var(--panel)}.box.diff{background:var(--panel);border-left-color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;border-radius:6px;padding:.4rem .8rem}
+.tw{overflow-x:auto;max-width:46rem}table{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:var(--panel)}
+.fig{margin:.8rem 0;max-width:46rem}.fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.fig figcaption{font-size:.85rem;color:var(--mute)}
+.quiz{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.6rem .9rem;margin:1rem 0;max-width:46rem}
+.qo{display:flex;flex-direction:column;gap:.35rem}.qo button{text-align:left}
+.qo button.right{border-color:var(--acc);background:var(--sel);font-weight:600}.qo button.wrong{border-color:var(--err)}
+.qf{margin:.4rem 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin:1.6rem 0 1rem;max-width:46rem}
+.nav .next{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.card{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.card h3{margin:0 0 .2rem;font-size:1.1rem}.card p{margin:.25rem 0}
+.num{font-size:2rem;font-weight:700;color:var(--acc);min-width:2.4rem;line-height:1.1}
+.card.soon{opacity:.72}.card.soon .num{color:var(--mute)}
+.ex{color:var(--mute);font-size:.9rem}.st{font-weight:600;font-size:.9rem}
+.gl>div{padding:.5rem 0;border-bottom:1px solid var(--line)}.gl dt{font-weight:700}.gl dd{margin:0}.gl>div:target{background:var(--sel)}
+footer{max-width:1100px;margin:1.5rem auto 0;padding:1rem 1.1rem 2rem;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line)}footer p{margin:.2rem 0}
+#confirm{color:var(--err)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.toc{position:static}.hd h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.top,.toc,.nav,.copy{display:none}.sec[hidden]{display:block!important}.wrap{display:block}}
+.csm{max-width:1100px;margin:0 auto;padding:1rem 1.1rem}
+.cs{margin:0 0 1.2rem;break-inside:avoid}
+.cs h2{font-size:1.1rem;margin:.6rem 0 .2rem;display:flex;gap:.6rem;align-items:baseline}
+.cs .lb{font-size:.8rem;font-weight:400}
+.cs table{width:100%;font-size:.88rem;margin:.2rem 0}
+.cs td:first-child{width:30%}.cs td:nth-child(2){width:34%}
+.cs code{border:0;background:none;padding:0;font-weight:600;color:var(--kw);white-space:pre-wrap;word-break:break-word}
+.cs code.exc{font-weight:400;color:var(--ink)}
+@media print{@page{margin:9mm}.csm{column-count:2;column-gap:7mm}.cs{margin:0 0 2mm}.cs td:first-child{width:34%}.cs td:nth-child(2){width:33%}.cs h2{margin:1mm 0 0}.cs table{margin:0}.top{display:none}.cs code{font-weight:700}.cs code.exc{font-weight:400}footer{margin:2mm 0 0;padding:1mm 0 0}.noprint,#printBtn,footer p+p{display:none}body{background:#fff;color:#000;font-size:9pt}.hd{padding:0 0 .3rem}.hd h1{font-size:14pt}.sub{font-size:9pt}.csm{padding:0;max-width:none}.cs h2{font-size:10pt}.cs table{font-size:6.8pt;line-height:1.25}.cs th,.cs td{padding:1px 4px}.cs code{color:#000}.cs .lb{color:#000;text-decoration:none}}
+h3.trk{margin:1.4rem 0 .5rem;font-size:1.05rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hd"><p class="crumb">MATLAB Lab Companion · Electrical engineering track · Brookdale Community College</p><h1>Lab 11: AC circuits with complex numbers</h1><p class="sub">Using complex numbers for impedance so that AC circuits obey Ohm's law, and sweeping frequency to find resonance.</p></header>
+<nav class="top" aria-label="Page controls"><a href="index.html">All labs</a><a href="glossary.html" target="_blank" rel="noopener">Glossary (new tab)</a><a href="cheatsheet.html" target="_blank" rel="noopener">Cheat sheet (new tab)</a><a href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=elec&amp;lab=11" target="_blank" rel="noopener">Open Q Matrix (new tab)</a><span class="sp"></span><span class="ts" role="group" aria-label="Text size"><button type="button" id="tsDown" aria-label="Decrease text size">A−</button><button type="button" id="tsReset" aria-label="Reset text size">100%</button><button type="button" id="tsUp" aria-label="Increase text size">A+</button></span><label class="th">Theme <select id="theme"><option value="auto">auto</option><option value="light">light</option><option value="dark">dark</option></select></label></nav>
+<div class="wrap"><aside class="toc" aria-label="Sections"><p class="prog"><span id="done">0</span> of 3 complete</p><ol id="toc"><li><button type="button" data-k="0"><span class="tk" aria-hidden="true"></span>11.1 Impedance as a complex number</button></li><li><button type="button" data-k="1"><span class="tk" aria-hidden="true"></span>11.2 Sweeping through resonance</button></li><li><button type="button" data-k="2"><span class="tk" aria-hidden="true"></span>11.3 Wrap-up</button></li></ol><p><button type="button" id="clear">Clear my progress</button></p></aside>
+<main id="main" tabindex="-1"><section class="sec" id="s1" data-k="0" hidden><h2>11.1 Impedance as a complex number</h2>
+<p>In an AC circuit, capacitors and inductors shift the timing of current against voltage. A complex number carries both the size and that shift, so with complex impedance an AC circuit can be solved with Ohm's law, just like a DC one.</p>
+<ul><li>resistor: Z = R</li><li>inductor: Z = 1i w L</li><li>capacitor: Z = 1 / (1i w C), which is the same as −1i / (w C)</li></ul>
+<p>Here w = 2 pi f, and <code>1i</code> is how MATLAB writes the imaginary unit. Parts in series add.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>R = 50; L = 0.1; C = 47e-6; f = 50; V = 230;
+w = 2*pi*f;
+Z = R + 1i*(w*L - 1/(w*C))
+I = V/Z</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>Z =
+   50.0000 - 36.3096i
+
+I =
+   3.0117 + 2.1871i
+</pre></div>
+<p>The current is a complex number too. <code>abs</code> gives its size in amps, and <code>angle</code> gives its phase in radians.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>abs(I)
+angle(I)*180/pi</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>ans =
+    3.7221
+
+ans =
+   35.9868
+</pre></div>
+<p>A positive phase means the current leads the voltage, which happens when the capacitor dominates. The power factor is the cosine of the impedance angle.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>cos(angle(Z))</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>ans =
+    0.8092
+</pre></div>
+<aside class="box warn"><h3>Do not use i as a variable</h3><p>If a script sets <code>i = 3</code>, then <code>2 + 3*i</code> is no longer complex. Writing <code>1i</code> always means the imaginary unit, whatever variables exist.</p>
+</aside>
+<aside class="box lab"><h3>Now do Lab 11A: Impedance as a complex number</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=elec&amp;lab=11A" target="_blank" rel="noopener">Open Lab 11A in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev" disabled>← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s2" data-k="1" hidden><h2>11.2 Sweeping through resonance</h2>
+<p>The inductor's part of the impedance grows with frequency and the capacitor's part shrinks. At one frequency they cancel, the impedance is just R, and the current is at its largest. That is resonance, at f0 = 1 / (2 pi sqrt(L C)).</p>
+<p>To see it, compute the current over a wide range of frequencies. <code>logspace(1, 4, 300)</code> gives 300 values from 10¹ to 10⁴, evenly spaced on a log scale, and <code>semilogx</code> plots with a log frequency axis.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>R = 50; L = 0.1; C = 47e-6; V = 230;
+f = logspace(1, 4, 300);
+w = 2*pi*f;
+Im = V./abs(R + 1i*(w*L - 1./(w*C)));
+semilogx(f, Im)
+xlabel(<span class="s">'Frequency (Hz)'</span>); ylabel(<span class="s">'Current (A)'</span>); grid on</code></pre></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Current against frequency on a log axis, rising to a single peak of 4.6 amps near 73 hertz and falling away on both sides"><rect width="520" height="340" fill="#fff"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="#fff"/><path d="M68.2 16.0V290.0M212.8 16.0V290.0M357.4 16.0V290.0M502.0 16.0V290.0M68.2 290.0H502.0M68.2 198.7H502.0M68.2 107.3H502.0M68.2 16.0H502.0" stroke="#dcdcdc" stroke-width="1" fill="none"/><path d="M111.7 16.0V290.0M137.2 16.0V290.0M155.3 16.0V290.0M169.3 16.0V290.0M180.7 16.0V290.0M190.4 16.0V290.0M198.8 16.0V290.0M206.2 16.0V290.0M256.3 16.0V290.0M281.8 16.0V290.0M299.9 16.0V290.0M313.9 16.0V290.0M325.3 16.0V290.0M335.0 16.0V290.0M343.4 16.0V290.0M350.8 16.0V290.0M400.9 16.0V290.0M426.4 16.0V290.0M444.5 16.0V290.0M458.5 16.0V290.0M469.9 16.0V290.0M479.6 16.0V290.0M488.0 16.0V290.0M495.4 16.0V290.0" stroke="#ececec" stroke-width="1" stroke-dasharray="2 2" fill="none"/><clipPath id="qmc20"><rect x="68.2" y="16.0" width="433.8" height="274.0"/></clipPath><g clip-path="url(#qmc20)"><path d="M68.2 258.7L69.7 258.0L71.1 257.2L72.6 256.5L74.0 255.7L75.5 254.9L76.9 254.0L78.4 253.2L79.8 252.3L81.3 251.4L82.7 250.5L84.2 249.5L85.6 248.5L87.1 247.5L88.5 246.5L90.0 245.5L91.4 244.4L92.9 243.3L94.3 242.2L95.8 241.0L97.2 239.8L98.7 238.6L100.1 237.4L101.6 236.1L103.0 234.8L104.5 233.4L105.9 232.1L107.4 230.6L108.8 229.2L110.3 227.7L111.7 226.2L113.2 224.6L114.6 223.0L116.1 221.3L117.5 219.6L119.0 217.9L120.4 216.1L121.9 214.2L123.3 212.3L124.8 210.4L126.2 208.4L127.7 206.3L129.1 204.2L130.6 202.0L132.0 199.8L133.5 197.5L134.9 195.2L136.4 192.7L137.8 190.3L139.3 187.7L140.7 185.1L142.2 182.4L143.6 179.6L145.1 176.8L146.5 173.9L148.0 170.9L149.4 167.8L150.9 164.7L152.3 161.5L153.8 158.2L155.3 154.9L156.7 151.5L158.2 148.0L159.6 144.5L161.1 140.9L162.5 137.3L164.0 133.6L165.4 129.9L166.9 126.2L168.3 122.5L169.8 118.8L171.2 115.1L172.7 111.5L174.1 107.9L175.6 104.5L177.0 101.1L178.5 97.9L179.9 94.9L181.4 92.1L182.8 89.5L184.3 87.1L185.7 85.1L187.2 83.4L188.6 82.0L190.1 80.9L191.5 80.2L193.0 79.9L194.4 80.0L195.9 80.5L197.3 81.3L198.8 82.5L200.2 84.1L201.7 85.9L203.1 88.1L204.6 90.5L206.0 93.2L207.5 96.1L208.9 99.2L210.4 102.5L211.8 105.9L213.3 109.4L214.7 113.0L216.2 116.7L217.6 120.3L219.1 124.1L220.5 127.8L222.0 131.5L223.4 135.2L224.9 138.8L226.3 142.4L227.8 146.0L229.2 149.5L230.7 152.9L232.1 156.3L233.6 159.6L235.0 162.9L236.5 166.1L237.9 169.1L239.4 172.2L240.8 175.1L242.3 178.0L243.8 180.8L245.2 183.5L246.7 186.2L248.1 188.8L249.6 191.3L251.0 193.8L252.5 196.2L253.9 198.5L255.4 200.8L256.8 203.0L258.3 205.1L259.7 207.2L261.2 209.2L262.6 211.2L264.1 213.1L265.5 215.0L267.0 216.8L268.4 218.6L269.9 220.3L271.3 222.0L272.8 223.7L274.2 225.3L275.7 226.8L277.1 228.3L278.6 229.8L280.0 231.3L281.5 232.7L282.9 234.0L284.4 235.4L285.8 236.6L287.3 237.9L288.7 239.1L290.2 240.3L291.6 241.5L293.1 242.7L294.5 243.8L296.0 244.9L297.4 245.9L298.9 247.0L300.3 248.0L301.8 249.0L303.2 249.9L304.7 250.8L306.1 251.8L307.6 252.7L309.0 253.5L310.5 254.4L311.9 255.2L313.4 256.0L314.8 256.8L316.3 257.6L317.7 258.3L319.2 259.1L320.6 259.8L322.1 260.5L323.5 261.2L325.0 261.8L326.4 262.5L327.9 263.1L329.4 263.7L330.8 264.3L332.3 264.9L333.7 265.5L335.2 266.1L336.6 266.6L338.1 267.2L339.5 267.7L341.0 268.2L342.4 268.7L343.9 269.2L345.3 269.7L346.8 270.1L348.2 270.6L349.7 271.0L351.1 271.5L352.6 271.9L354.0 272.3L355.5 272.7L356.9 273.1L358.4 273.5L359.8 273.9L361.3 274.3L362.7 274.6L364.2 275.0L365.6 275.3L367.1 275.6L368.5 276.0L370.0 276.3L371.4 276.6L372.9 276.9L374.3 277.2L375.8 277.5L377.2 277.8L378.7 278.1L380.1 278.3L381.6 278.6L383.0 278.9L384.5 279.1L385.9 279.4L387.4 279.6L388.8 279.9L390.3 280.1L391.7 280.3L393.2 280.5L394.6 280.8L396.1 281.0L397.5 281.2L399.0 281.4L400.4 281.6L401.9 281.8L403.3 282.0L404.8 282.1L406.2 282.3L407.7 282.5L409.1 282.7L410.6 282.8L412.0 283.0L413.5 283.2L414.9 283.3L416.4 283.5L417.9 283.6L419.3 283.8L420.8 283.9L422.2 284.0L423.7 284.2L425.1 284.3L426.6 284.4L428.0 284.6L429.5 284.7L430.9 284.8L432.4 284.9L433.8 285.0L435.3 285.2L436.7 285.3L438.2 285.4L439.6 285.5L441.1 285.6L442.5 285.7L444.0 285.8L445.4 285.9L446.9 286.0L448.3 286.1L449.8 286.2L451.2 286.2L452.7 286.3L454.1 286.4L455.6 286.5L457.0 286.6L458.5 286.7L459.9 286.7L461.4 286.8L462.8 286.9L464.3 287.0L465.7 287.0L467.2 287.1L468.6 287.2L470.1 287.2L471.5 287.3L473.0 287.3L474.4 287.4L475.9 287.5L477.3 287.5L478.8 287.6L480.2 287.6L481.7 287.7L483.1 287.7L484.6 287.8L486.0 287.8L487.5 287.9L488.9 287.9L490.4 288.0L491.8 288.0L493.3 288.1L494.7 288.1L496.2 288.2L497.6 288.2L499.1 288.2L500.5 288.3L502.0 288.3" stroke="#0072BD" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g><path d="M68.2 290.0v-4M68.2 16.0v4M212.8 290.0v-4M212.8 16.0v4M357.4 290.0v-4M357.4 16.0v4M502.0 290.0v-4M502.0 16.0v4M68.2 290.0h4M502.0 290.0h-4M68.2 198.7h4M502.0 198.7h-4M68.2 107.3h4M502.0 107.3h-4M68.2 16.0h4M502.0 16.0h-4" stroke="#262626" stroke-width="1" fill="none"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="none" stroke="#262626" stroke-width="1"/><text x="68.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">10<tspan dy="-4.5" font-size="78%">1</tspan></text><text x="212.8" y="305.0" font-size="11" text-anchor="middle" fill="#262626">10<tspan dy="-4.5" font-size="78%">2</tspan></text><text x="357.4" y="305.0" font-size="11" text-anchor="middle" fill="#262626">10<tspan dy="-4.5" font-size="78%">3</tspan></text><text x="502.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">10<tspan dy="-4.5" font-size="78%">4</tspan></text><text x="62.2" y="293.9" font-size="11" text-anchor="end" fill="#262626">0</text><text x="62.2" y="202.5" font-size="11" text-anchor="end" fill="#262626">2</text><text x="62.2" y="111.2" font-size="11" text-anchor="end" fill="#262626">4</text><text x="62.2" y="19.9" font-size="11" text-anchor="end" fill="#262626">6</text><text x="285.1" y="324.0" font-size="12" text-anchor="middle" fill="#262626">Frequency (Hz)</text><text transform="translate(18.4 153.0) rotate(-90)" font-size="12" text-anchor="middle" fill="#262626">Current (A)</text></svg><figcaption>Current against frequency on a log axis, rising to a single peak of 4.6 amps near 73 hertz and falling away on both sides</figcaption></figure>
+<p>Because <code>w</code> is now a vector, the divisions need the dot: <code>1./(w*C)</code> and <code>V./abs(...)</code>.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>f0 = 1/(2*pi*sqrt(L*C))
+[Ipk, k] = max(Im);
+f(k)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>f0 =
+   73.4127
+
+ans =
+   72.9250
+</pre></div>
+<p>The peak found on the grid is close to the formula but not identical, because the grid only contains 300 frequencies.</p>
+<aside class="box lab"><h3>Now do Lab 11B: Sweeping through resonance</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=elec&amp;lab=11B" target="_blank" rel="noopener">Open Lab 11B in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s3" data-k="2" hidden><h2>11.3 Wrap-up</h2>
+<div class="tw"><table><thead><tr><th scope="col">You want to</th><th scope="col">Type</th></tr></thead><tbody><tr><td>write the imaginary unit</td><td><code>1i</code></td></tr><tr><td>get size and phase</td><td><code>abs(z)</code> and <code>angle(z)</code></td></tr><tr><td>convert radians to degrees</td><td><code>angle(z)*180/pi</code></td></tr><tr><td>space values evenly on a log scale</td><td><code>logspace(a, b, n)</code></td></tr><tr><td>plot with a log x-axis</td><td><code>semilogx(x, y)</code></td></tr></tbody></table></div>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete</button></div></section>
+</main></div>
+<footer><p>Built for MATLAB Lab Companion at Brookdale Community College, 2026. It accompanies applied Lab 11 (exercises 11A and 11B) of the Electrical engineering track in Q Matrix.</p><p>Q Matrix is an independent teaching tool and is not affiliated with MathWorks. MATLAB is a trademark of The MathWorks, Inc.</p></footer>
+<script>var LESSON_KEY="matlab-lessons.elec.lab11",LESSON_N=3;
+(function () {
+  var S = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  var $ = function (id) { return document.getElementById(id); };
+  // text size and theme (shared by every page of the site)
+  var fs = parseInt(S.get('matlab-lessons.fs') || '100', 10) || 100;
+  function setFs(v) { fs = Math.max(80, Math.min(160, v)); document.documentElement.style.setProperty('--fs', fs + '%'); $('tsReset').textContent = fs + '%'; S.set('matlab-lessons.fs', String(fs)); }
+  $('tsDown').onclick = function () { setFs(fs - 10); }; $('tsUp').onclick = function () { setFs(fs + 10); }; $('tsReset').onclick = function () { setFs(100); }; setFs(fs);
+  var th = $('theme'); th.value = S.get('matlab-lessons.theme') || 'auto';
+  function setTheme() { if (th.value === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th.value); S.set('matlab-lessons.theme', th.value); }
+  th.onchange = setTheme; setTheme();
+  // copy buttons
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.onclick = function () { var t = b.parentNode.parentNode.querySelector('pre').textContent; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); }, function () { b.textContent = 'Select and copy'; }); } catch (e) { b.textContent = 'Select and copy'; } }; });
+  // quick checks
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (q) { var f = q.querySelector('.qf'); Array.prototype.forEach.call(q.querySelectorAll('.qo button'), function (b) { b.onclick = function () { var ok = b.getAttribute('data-ok') === '1'; b.className = ok ? 'right' : 'wrong'; f.textContent = (ok ? 'Correct. ' : 'Not quite. ') + b.getAttribute('data-fb'); }; }); });
+  // index page: show status of each lesson
+  Array.prototype.forEach.call(document.querySelectorAll('.st[data-key]'), function (p) { var d = []; try { d = JSON.parse(S.get(p.getAttribute('data-key')) || '[]'); } catch (e) { } var n = +p.getAttribute('data-n'); p.textContent = !d.length ? 'Not started' : d.length >= n ? 'Complete' : 'In progress: ' + d.length + ' of ' + n + ' sections'; });
+  if (!LESSON_KEY) return;
+  // lesson page: one section at a time, progress saved in this browser
+  var done = []; try { done = JSON.parse(S.get(LESSON_KEY) || '[]'); } catch (e) { done = []; }
+  var secs = document.querySelectorAll('.sec'), items = document.querySelectorAll('#toc li'), cur = 0;
+  function paint() { for (var i = 0; i < items.length; i++) { items[i].className = done.indexOf(i) >= 0 ? 'done' : ''; var b = items[i].querySelector('button'); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); b.setAttribute('aria-label', b.textContent + (done.indexOf(i) >= 0 ? ', complete' : '')); } $('done').textContent = done.length; }
+  function show(k, focus) { cur = Math.max(0, Math.min(secs.length - 1, k)); for (var i = 0; i < secs.length; i++) secs[i].hidden = i !== cur; paint(); S.set(LESSON_KEY + '.at', String(cur)); if (focus) { var m = $('main'); m.focus(); window.scrollTo(0, Math.max(0, m.getBoundingClientRect().top + window.pageYOffset - 10)); } }
+  Array.prototype.forEach.call(document.querySelectorAll('#toc button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-k'), true); }; });
+  Array.prototype.forEach.call(secs, function (s, k) {
+    s.querySelector('.prev').onclick = function () { show(k - 1, true); };
+    s.querySelector('.next').onclick = function () { if (done.indexOf(k) < 0) { done.push(k); S.set(LESSON_KEY, JSON.stringify(done)); } if (k < secs.length - 1) show(k + 1, true); else { paint(); this.textContent = 'Lesson complete'; } };
+  });
+  var clr = $('clear'); clr.onclick = function () { if (clr.getAttribute('data-sure')) { done = []; S.del(LESSON_KEY); S.del(LESSON_KEY + '.at'); clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; show(0, false); } else { clr.setAttribute('data-sure', '1'); clr.textContent = 'Really clear? Press again'; setTimeout(function () { clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; }, 3500); } };
+  var start = 0, m = /^#s(\d+)$/.exec(location.hash || ''); if (m) start = +m[1] - 1; else start = parseInt(S.get(LESSON_KEY + '.at') || '0', 10) || 0;
+  show(start, false);
+})();
+</script>
+</body>
+</html>

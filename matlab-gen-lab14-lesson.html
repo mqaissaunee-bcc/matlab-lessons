@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Lab Companion General engineering Lab 14: working with test data</title>
+<meta name="description" content="Companion lesson for applied Lab 14 of the General engineering track in Q Matrix: Finding and removing bad readings, then fitting a curve when a straight line is not enough.">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#1c2126;--mute:#5d666e;--line:#d8dbd4;--acc:#0b6f6a;--accink:#fff;--sel:#e2efee;--code:#f4f6f3;--err:#b3261e;--tip:#e8f3ec;--warn:#fbefd9;--key:#e6edf9;--lab:#e2efee;--kw:#1f4fbf;--str:#8a2c8f;--com:#3c7a34;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}}
+:root[data-theme=dark]{--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:6px 10px;z-index:9}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.3rem .65rem;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hd{max-width:1100px;margin:0 auto;padding:1.4rem 1.1rem .4rem}
+.hd h1{margin:.1rem 0;font-size:1.75rem;line-height:1.2}
+.crumb{margin:0;color:var(--mute);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.sub{margin:.2rem 0;color:var(--mute);font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.8rem 0 0}.meta dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.meta dd{margin:0;font-weight:600}
+.top{max-width:1100px;margin:0 auto;padding:.5rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem;border-bottom:1px solid var(--line)}
+.top .sp{flex:1}.ts{display:inline-flex;gap:.2rem}.th select{margin-left:.2rem}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.4rem;padding:1rem 1.1rem}
+.toc{align-self:start;position:sticky;top:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem;font-size:.9rem}
+.toc ol{list-style:none;margin:.3rem 0;padding:0}
+.toc li button{width:100%;text-align:left;border:0;background:transparent;padding:.35rem .4rem;border-radius:5px;display:flex;gap:.4rem;line-height:1.3}
+.toc li button[aria-current=true]{background:var(--sel);font-weight:600}
+.tk{flex:none;width:1.05rem;height:1.05rem;border:1.5px solid var(--mute);border-radius:50%;margin-top:.1rem;font-size:.7rem;line-height:.95rem;text-align:center}
+.toc li.done .tk{background:var(--acc);border-color:var(--acc);color:var(--accink)}.toc li.done .tk::before{content:"\2713"}
+.prog{margin:0 0 .2rem;font-weight:600}
+main{min-width:0}main:focus{outline:none}
+.ixm{max-width:820px;margin:0 auto;padding:1rem 1.1rem}
+.sec h2{margin:.2rem 0 .6rem;font-size:1.4rem;line-height:1.25}
+.sec p,.sec li{max-width:46rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:0 .25em}
+.code,.out{border:1px solid var(--line);border-radius:7px;margin:.8rem 0;overflow:hidden;max-width:46rem;background:var(--code)}
+.code+.out{margin-top:-.5rem}
+.cb{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:.2rem .6rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.cb button{font-size:.75rem;padding:.05rem .5rem;text-transform:none;letter-spacing:0}
+pre{margin:0;padding:.6rem .75rem;overflow-x:auto;font:.86rem/1.5 var(--mono)}
+pre code{border:0;padding:0;background:none;font-size:1em}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.c{color:var(--com);font-style:italic}.err{color:var(--err)}.pr{color:var(--acc)}
+.box{border-radius:8px;padding:.6rem .9rem;margin:1rem 0;max-width:46rem;border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--tip)}
+.box h3{margin:.1rem 0 .3rem;font-size:1rem}.box p{margin:.3rem 0}.box ol,.box ul{margin:.3rem 0;padding-left:1.3rem}
+.box.warn{background:var(--warn);border-left-color:#c98500}.box.key{background:var(--key);border-left-color:#3b68c4}.box.lab{background:var(--lab)}.box.try{background:var(--panel)}.box.diff{background:var(--panel);border-left-color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;border-radius:6px;padding:.4rem .8rem}
+.tw{overflow-x:auto;max-width:46rem}table{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:var(--panel)}
+.fig{margin:.8rem 0;max-width:46rem}.fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.fig figcaption{font-size:.85rem;color:var(--mute)}
+.quiz{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.6rem .9rem;margin:1rem 0;max-width:46rem}
+.qo{display:flex;flex-direction:column;gap:.35rem}.qo button{text-align:left}
+.qo button.right{border-color:var(--acc);background:var(--sel);font-weight:600}.qo button.wrong{border-color:var(--err)}
+.qf{margin:.4rem 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin:1.6rem 0 1rem;max-width:46rem}
+.nav .next{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.card{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.card h3{margin:0 0 .2rem;font-size:1.1rem}.card p{margin:.25rem 0}
+.num{font-size:2rem;font-weight:700;color:var(--acc);min-width:2.4rem;line-height:1.1}
+.card.soon{opacity:.72}.card.soon .num{color:var(--mute)}
+.ex{color:var(--mute);font-size:.9rem}.st{font-weight:600;font-size:.9rem}
+.gl>div{padding:.5rem 0;border-bottom:1px solid var(--line)}.gl dt{font-weight:700}.gl dd{margin:0}.gl>div:target{background:var(--sel)}
+footer{max-width:1100px;margin:1.5rem auto 0;padding:1rem 1.1rem 2rem;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line)}footer p{margin:.2rem 0}
+#confirm{color:var(--err)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.toc{position:static}.hd h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.top,.toc,.nav,.copy{display:none}.sec[hidden]{display:block!important}.wrap{display:block}}
+.csm{max-width:1100px;margin:0 auto;padding:1rem 1.1rem}
+.cs{margin:0 0 1.2rem;break-inside:avoid}
+.cs h2{font-size:1.1rem;margin:.6rem 0 .2rem;display:flex;gap:.6rem;align-items:baseline}
+.cs .lb{font-size:.8rem;font-weight:400}
+.cs table{width:100%;font-size:.88rem;margin:.2rem 0}
+.cs td:first-child{width:30%}.cs td:nth-child(2){width:34%}
+.cs code{border:0;background:none;padding:0;font-weight:600;color:var(--kw);white-space:pre-wrap;word-break:break-word}
+.cs code.exc{font-weight:400;color:var(--ink)}
+@media print{@page{margin:9mm}.csm{column-count:2;column-gap:7mm}.cs{margin:0 0 2mm}.cs td:first-child{width:34%}.cs td:nth-child(2){width:33%}.cs h2{margin:1mm 0 0}.cs table{margin:0}.top{display:none}.cs code{font-weight:700}.cs code.exc{font-weight:400}footer{margin:2mm 0 0;padding:1mm 0 0}.noprint,#printBtn,footer p+p{display:none}body{background:#fff;color:#000;font-size:9pt}.hd{padding:0 0 .3rem}.hd h1{font-size:14pt}.sub{font-size:9pt}.csm{padding:0;max-width:none}.cs h2{font-size:10pt}.cs table{font-size:6.8pt;line-height:1.25}.cs th,.cs td{padding:1px 4px}.cs code{color:#000}.cs .lb{color:#000;text-decoration:none}}
+h3.trk{margin:1.4rem 0 .5rem;font-size:1.05rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hd"><p class="crumb">MATLAB Lab Companion · General engineering track · Brookdale Community College</p><h1>Lab 14: Working with test data</h1><p class="sub">Finding and removing bad readings, then fitting a curve when a straight line is not enough.</p></header>
+<nav class="top" aria-label="Page controls"><a href="index.html">All labs</a><a href="glossary.html" target="_blank" rel="noopener">Glossary (new tab)</a><a href="cheatsheet.html" target="_blank" rel="noopener">Cheat sheet (new tab)</a><a href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=gen&amp;lab=14" target="_blank" rel="noopener">Open Q Matrix (new tab)</a><span class="sp"></span><span class="ts" role="group" aria-label="Text size"><button type="button" id="tsDown" aria-label="Decrease text size">A−</button><button type="button" id="tsReset" aria-label="Reset text size">100%</button><button type="button" id="tsUp" aria-label="Increase text size">A+</button></span><label class="th">Theme <select id="theme"><option value="auto">auto</option><option value="light">light</option><option value="dark">dark</option></select></label></nav>
+<div class="wrap"><aside class="toc" aria-label="Sections"><p class="prog"><span id="done">0</span> of 3 complete</p><ol id="toc"><li><button type="button" data-k="0"><span class="tk" aria-hidden="true"></span>14.1 Removing bad readings</button></li><li><button type="button" data-k="1"><span class="tk" aria-hidden="true"></span>14.2 Fitting a curve</button></li><li><button type="button" data-k="2"><span class="tk" aria-hidden="true"></span>14.3 Wrap-up</button></li></ol><p><button type="button" id="clear">Clear my progress</button></p></aside>
+<main id="main" tabindex="-1"><section class="sec" id="s1" data-k="0" hidden><h2>14.1 Removing bad readings</h2>
+<p>Real measurements include mistakes: a slipped probe, a typing error. One wild value can drag the mean a long way, so remove it before you summarize.</p>
+<p>The median is the middle value when the data is sorted. A wild reading barely moves it, which makes it a good reference point. Keep only the readings close to the median.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>w = [5.1 4.9 5.0 9.7 5.2 4.8];
+mean(w)
+m = median(w)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>ans =
+    5.7833
+
+m =
+    5.0500
+</pre></div>
+<p>The mean has been pulled up by the 9.7. The median has not. Now keep the readings within 0.5 of the median, using a logical test as an index.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>good = w(abs(w - m) &lt; 0.5)
+mean(good)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>good =
+    5.1000    4.9000    5.0000    5.2000    4.8000
+
+ans =
+     5
+</pre></div>
+<p><code>abs(w - m)</code> is each reading's distance from the median. The test <code>&lt; 0.5</code> gives true or false for each, and using that inside <code>w( )</code> keeps only the true ones.</p>
+<aside class="box warn"><h3>Removing data is a decision</h3><p>Only remove a reading when you have a reason to think it is a mistake, and say that you did. The lab asks you to count how many were removed for this reason.</p>
+</aside>
+<aside class="box lab"><h3>Now do Lab 14A: Cleaning test data</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=gen&amp;lab=14A" target="_blank" rel="noopener">Open Lab 14A in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev" disabled>← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s2" data-k="1" hidden><h2>14.2 Fitting a curve</h2>
+<p><code>polyfit(x, y, 1)</code> fits a straight line. If the data clearly bends, ask for a second-degree polynomial by changing the last input to 2. The result has three coefficients, for x², x and the constant.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>x = [1 2 3 4 5];
+y = [2.2 4.1 8.3 13.8 22.1];
+p = polyfit(x, y, 2);
+xf = linspace(1, 5, 50);
+plot(x, y, <span class="s">'o'</span>, xf, polyval(p, xf))
+xlabel(<span class="s">'x'</span>); ylabel(<span class="s">'y'</span>); legend(<span class="s">'Data'</span>, <span class="s">'Fit'</span>)</code></pre></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Five data points drawn as circles with a smooth upward curve passing close to all of them"><rect width="520" height="340" fill="#fff"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="#fff"/><clipPath id="qmc14"><rect x="68.2" y="16.0" width="433.8" height="274.0"/></clipPath><g clip-path="url(#qmc14)"><g stroke="#0072BD" color="#0072BD" stroke-width="1.0" fill="none"><circle cx="68.2" cy="265.9" r="3.3"/><circle cx="176.7" cy="245.1" r="3.3"/><circle cx="285.1" cy="199.0" r="3.3"/><circle cx="393.6" cy="138.8" r="3.3"/><circle cx="502.0" cy="47.8" r="3.3"/></g><path d="M68.2 265.7L77.1 264.8L85.9 263.8L94.8 262.6L103.6 261.3L112.5 259.8L121.3 258.1L130.2 256.4L139.0 254.4L147.9 252.4L156.7 250.1L165.6 247.8L174.4 245.2L183.3 242.6L192.1 239.8L201.0 236.8L209.8 233.7L218.7 230.5L227.6 227.1L236.4 223.5L245.3 219.8L254.1 216.0L263.0 212.0L271.8 207.9L280.7 203.6L289.5 199.1L298.4 194.6L307.2 189.8L316.1 185.0L324.9 180.0L333.8 174.8L342.6 169.5L351.5 164.0L360.4 158.4L369.2 152.7L378.1 146.8L386.9 140.7L395.8 134.5L404.6 128.2L413.5 121.7L422.3 115.1L431.2 108.3L440.0 101.4L448.9 94.3L457.7 87.0L466.6 79.7L475.4 72.2L484.3 64.5L493.1 56.7L502.0 48.7" stroke="#D95319" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g><path d="M68.2 290.0v-4M68.2 16.0v4M176.7 290.0v-4M176.7 16.0v4M285.1 290.0v-4M285.1 16.0v4M393.6 290.0v-4M393.6 16.0v4M502.0 290.0v-4M502.0 16.0v4M68.2 290.0h4M502.0 290.0h-4M68.2 180.4h4M502.0 180.4h-4M68.2 70.8h4M502.0 70.8h-4" stroke="#262626" stroke-width="1" fill="none"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="none" stroke="#262626" stroke-width="1"/><text x="68.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">1</text><text x="176.7" y="305.0" font-size="11" text-anchor="middle" fill="#262626">2</text><text x="285.1" y="305.0" font-size="11" text-anchor="middle" fill="#262626">3</text><text x="393.6" y="305.0" font-size="11" text-anchor="middle" fill="#262626">4</text><text x="502.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">5</text><text x="62.2" y="293.9" font-size="11" text-anchor="end" fill="#262626">0</text><text x="62.2" y="184.2" font-size="11" text-anchor="end" fill="#262626">10</text><text x="62.2" y="74.6" font-size="11" text-anchor="end" fill="#262626">20</text><text x="285.1" y="324.0" font-size="12" text-anchor="middle" fill="#262626">x</text><text transform="translate(18.4 153.0) rotate(-90)" font-size="12" text-anchor="middle" fill="#262626">y</text><rect x="425.4" y="24.0" width="68.6" height="40.0" fill="#fff" fill-opacity="0.92" stroke="#262626" stroke-width="0.8"/><g stroke="#0072BD" color="#0072BD" stroke-width="1" fill="none"><circle cx="443.4" cy="36.0" r="3.3"/></g><text x="461.4" y="39.9" font-size="11" fill="#262626">Data</text><path d="M430.4 52.0h26" stroke="#D95319" stroke-width="1.2"/><text x="461.4" y="55.9" font-size="11" fill="#262626">Fit</text></svg><figcaption>Five data points drawn as circles with a smooth upward curve passing close to all of them</figcaption></figure>
+<p>The curve is drawn with 50 points, not the original five. With only five points a curve looks like straight segments.</p>
+<p><code>polyval</code> evaluates the fit anywhere, including beyond the data. Predictions far outside the measured range should be treated with care.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>polyval(p, 6)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>ans =
+    32
+</pre></div>
+<aside class="box lab"><h3>Now do Lab 14B: A curved fit</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=gen&amp;lab=14B" target="_blank" rel="noopener">Open Lab 14B in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s3" data-k="2" hidden><h2>14.3 Wrap-up</h2>
+<div class="tw"><table><thead><tr><th scope="col">You want to</th><th scope="col">Type</th></tr></thead><tbody><tr><td>find the middle value</td><td><code>median(v)</code></td></tr><tr><td>keep values that pass a test</td><td><code>v(test)</code></td></tr><tr><td>fit a curve of degree n</td><td><code>p = polyfit(x, y, n)</code></td></tr><tr><td>evaluate the fit</td><td><code>polyval(p, xnew)</code></td></tr><tr><td>draw a smooth curve</td><td>use <code>linspace</code> for many x values</td></tr></tbody></table></div>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete</button></div></section>
+</main></div>
+<footer><p>Built for MATLAB Lab Companion at Brookdale Community College, 2026. It accompanies applied Lab 14 (exercises 14A and 14B) of the General engineering track in Q Matrix.</p><p>Q Matrix is an independent teaching tool and is not affiliated with MathWorks. MATLAB is a trademark of The MathWorks, Inc.</p></footer>
+<script>var LESSON_KEY="matlab-lessons.gen.lab14",LESSON_N=3;
+(function () {
+  var S = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  var $ = function (id) { return document.getElementById(id); };
+  // text size and theme (shared by every page of the site)
+  var fs = parseInt(S.get('matlab-lessons.fs') || '100', 10) || 100;
+  function setFs(v) { fs = Math.max(80, Math.min(160, v)); document.documentElement.style.setProperty('--fs', fs + '%'); $('tsReset').textContent = fs + '%'; S.set('matlab-lessons.fs', String(fs)); }
+  $('tsDown').onclick = function () { setFs(fs - 10); }; $('tsUp').onclick = function () { setFs(fs + 10); }; $('tsReset').onclick = function () { setFs(100); }; setFs(fs);
+  var th = $('theme'); th.value = S.get('matlab-lessons.theme') || 'auto';
+  function setTheme() { if (th.value === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th.value); S.set('matlab-lessons.theme', th.value); }
+  th.onchange = setTheme; setTheme();
+  // copy buttons
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.onclick = function () { var t = b.parentNode.parentNode.querySelector('pre').textContent; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); }, function () { b.textContent = 'Select and copy'; }); } catch (e) { b.textContent = 'Select and copy'; } }; });
+  // quick checks
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (q) { var f = q.querySelector('.qf'); Array.prototype.forEach.call(q.querySelectorAll('.qo button'), function (b) { b.onclick = function () { var ok = b.getAttribute('data-ok') === '1'; b.className = ok ? 'right' : 'wrong'; f.textContent = (ok ? 'Correct. ' : 'Not quite. ') + b.getAttribute('data-fb'); }; }); });
+  // index page: show status of each lesson
+  Array.prototype.forEach.call(document.querySelectorAll('.st[data-key]'), function (p) { var d = []; try { d = JSON.parse(S.get(p.getAttribute('data-key')) || '[]'); } catch (e) { } var n = +p.getAttribute('data-n'); p.textContent = !d.length ? 'Not started' : d.length >= n ? 'Complete' : 'In progress: ' + d.length + ' of ' + n + ' sections'; });
+  if (!LESSON_KEY) return;
+  // lesson page: one section at a time, progress saved in this browser
+  var done = []; try { done = JSON.parse(S.get(LESSON_KEY) || '[]'); } catch (e) { done = []; }
+  var secs = document.querySelectorAll('.sec'), items = document.querySelectorAll('#toc li'), cur = 0;
+  function paint() { for (var i = 0; i < items.length; i++) { items[i].className = done.indexOf(i) >= 0 ? 'done' : ''; var b = items[i].querySelector('button'); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); b.setAttribute('aria-label', b.textContent + (done.indexOf(i) >= 0 ? ', complete' : '')); } $('done').textContent = done.length; }
+  function show(k, focus) { cur = Math.max(0, Math.min(secs.length - 1, k)); for (var i = 0; i < secs.length; i++) secs[i].hidden = i !== cur; paint(); S.set(LESSON_KEY + '.at', String(cur)); if (focus) { var m = $('main'); m.focus(); window.scrollTo(0, Math.max(0, m.getBoundingClientRect().top + window.pageYOffset - 10)); } }
+  Array.prototype.forEach.call(document.querySelectorAll('#toc button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-k'), true); }; });
+  Array.prototype.forEach.call(secs, function (s, k) {
+    s.querySelector('.prev').onclick = function () { show(k - 1, true); };
+    s.querySelector('.next').onclick = function () { if (done.indexOf(k) < 0) { done.push(k); S.set(LESSON_KEY, JSON.stringify(done)); } if (k < secs.length - 1) show(k + 1, true); else { paint(); this.textContent = 'Lesson complete'; } };
+  });
+  var clr = $('clear'); clr.onclick = function () { if (clr.getAttribute('data-sure')) { done = []; S.del(LESSON_KEY); S.del(LESSON_KEY + '.at'); clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; show(0, false); } else { clr.setAttribute('data-sure', '1'); clr.textContent = 'Really clear? Press again'; setTimeout(function () { clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; }, 3500); } };
+  var start = 0, m = /^#s(\d+)$/.exec(location.hash || ''); if (m) start = +m[1] - 1; else start = parseInt(S.get(LESSON_KEY + '.at') || '0', 10) || 0;
+  show(start, false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Lab Companion Chemical engineering Lab 14: reactors</title>
+<meta name="description" content="Companion lesson for applied Lab 14 of the Chemical engineering track in Q Matrix: Comparing the volume of a stirred tank with a plug flow reactor, and following two reactions in series with ode45.">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#1c2126;--mute:#5d666e;--line:#d8dbd4;--acc:#0b6f6a;--accink:#fff;--sel:#e2efee;--code:#f4f6f3;--err:#b3261e;--tip:#e8f3ec;--warn:#fbefd9;--key:#e6edf9;--lab:#e2efee;--kw:#1f4fbf;--str:#8a2c8f;--com:#3c7a34;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}}
+:root[data-theme=dark]{--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:6px 10px;z-index:9}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.3rem .65rem;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hd{max-width:1100px;margin:0 auto;padding:1.4rem 1.1rem .4rem}
+.hd h1{margin:.1rem 0;font-size:1.75rem;line-height:1.2}
+.crumb{margin:0;color:var(--mute);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.sub{margin:.2rem 0;color:var(--mute);font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.8rem 0 0}.meta dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.meta dd{margin:0;font-weight:600}
+.top{max-width:1100px;margin:0 auto;padding:.5rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem;border-bottom:1px solid var(--line)}
+.top .sp{flex:1}.ts{display:inline-flex;gap:.2rem}.th select{margin-left:.2rem}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.4rem;padding:1rem 1.1rem}
+.toc{align-self:start;position:sticky;top:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem;font-size:.9rem}
+.toc ol{list-style:none;margin:.3rem 0;padding:0}
+.toc li button{width:100%;text-align:left;border:0;background:transparent;padding:.35rem .4rem;border-radius:5px;display:flex;gap:.4rem;line-height:1.3}
+.toc li button[aria-current=true]{background:var(--sel);font-weight:600}
+.tk{flex:none;width:1.05rem;height:1.05rem;border:1.5px solid var(--mute);border-radius:50%;margin-top:.1rem;font-size:.7rem;line-height:.95rem;text-align:center}
+.toc li.done .tk{background:var(--acc);border-color:var(--acc);color:var(--accink)}.toc li.done .tk::before{content:"\2713"}
+.prog{margin:0 0 .2rem;font-weight:600}
+main{min-width:0}main:focus{outline:none}
+.ixm{max-width:820px;margin:0 auto;padding:1rem 1.1rem}
+.sec h2{margin:.2rem 0 .6rem;font-size:1.4rem;line-height:1.25}
+.sec p,.sec li{max-width:46rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:0 .25em}
+.code,.out{border:1px solid var(--line);border-radius:7px;margin:.8rem 0;overflow:hidden;max-width:46rem;background:var(--code)}
+.code+.out{margin-top:-.5rem}
+.cb{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:.2rem .6rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.cb button{font-size:.75rem;padding:.05rem .5rem;text-transform:none;letter-spacing:0}
+pre{margin:0;padding:.6rem .75rem;overflow-x:auto;font:.86rem/1.5 var(--mono)}
+pre code{border:0;padding:0;background:none;font-size:1em}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.c{color:var(--com);font-style:italic}.err{color:var(--err)}.pr{color:var(--acc)}
+.box{border-radius:8px;padding:.6rem .9rem;margin:1rem 0;max-width:46rem;border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--tip)}
+.box h3{margin:.1rem 0 .3rem;font-size:1rem}.box p{margin:.3rem 0}.box ol,.box ul{margin:.3rem 0;padding-left:1.3rem}
+.box.warn{background:var(--warn);border-left-color:#c98500}.box.key{background:var(--key);border-left-color:#3b68c4}.box.lab{background:var(--lab)}.box.try{background:var(--panel)}.box.diff{background:var(--panel);border-left-color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;border-radius:6px;padding:.4rem .8rem}
+.tw{overflow-x:auto;max-width:46rem}table{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:var(--panel)}
+.fig{margin:.8rem 0;max-width:46rem}.fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.fig figcaption{font-size:.85rem;color:var(--mute)}
+.quiz{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.6rem .9rem;margin:1rem 0;max-width:46rem}
+.qo{display:flex;flex-direction:column;gap:.35rem}.qo button{text-align:left}
+.qo button.right{border-color:var(--acc);background:var(--sel);font-weight:600}.qo button.wrong{border-color:var(--err)}
+.qf{margin:.4rem 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin:1.6rem 0 1rem;max-width:46rem}
+.nav .next{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.card{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.card h3{margin:0 0 .2rem;font-size:1.1rem}.card p{margin:.25rem 0}
+.num{font-size:2rem;font-weight:700;color:var(--acc);min-width:2.4rem;line-height:1.1}
+.card.soon{opacity:.72}.card.soon .num{color:var(--mute)}
+.ex{color:var(--mute);font-size:.9rem}.st{font-weight:600;font-size:.9rem}
+.gl>div{padding:.5rem 0;border-bottom:1px solid var(--line)}.gl dt{font-weight:700}.gl dd{margin:0}.gl>div:target{background:var(--sel)}
+footer{max-width:1100px;margin:1.5rem auto 0;padding:1rem 1.1rem 2rem;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line)}footer p{margin:.2rem 0}
+#confirm{color:var(--err)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.toc{position:static}.hd h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.top,.toc,.nav,.copy{display:none}.sec[hidden]{display:block!important}.wrap{display:block}}
+.csm{max-width:1100px;margin:0 auto;padding:1rem 1.1rem}
+.cs{margin:0 0 1.2rem;break-inside:avoid}
+.cs h2{font-size:1.1rem;margin:.6rem 0 .2rem;display:flex;gap:.6rem;align-items:baseline}
+.cs .lb{font-size:.8rem;font-weight:400}
+.cs table{width:100%;font-size:.88rem;margin:.2rem 0}
+.cs td:first-child{width:30%}.cs td:nth-child(2){width:34%}
+.cs code{border:0;background:none;padding:0;font-weight:600;color:var(--kw);white-space:pre-wrap;word-break:break-word}
+.cs code.exc{font-weight:400;color:var(--ink)}
+@media print{@page{margin:9mm}.csm{column-count:2;column-gap:7mm}.cs{margin:0 0 2mm}.cs td:first-child{width:34%}.cs td:nth-child(2){width:33%}.cs h2{margin:1mm 0 0}.cs table{margin:0}.top{display:none}.cs code{font-weight:700}.cs code.exc{font-weight:400}footer{margin:2mm 0 0;padding:1mm 0 0}.noprint,#printBtn,footer p+p{display:none}body{background:#fff;color:#000;font-size:9pt}.hd{padding:0 0 .3rem}.hd h1{font-size:14pt}.sub{font-size:9pt}.csm{padding:0;max-width:none}.cs h2{font-size:10pt}.cs table{font-size:6.8pt;line-height:1.25}.cs th,.cs td{padding:1px 4px}.cs code{color:#000}.cs .lb{color:#000;text-decoration:none}}
+h3.trk{margin:1.4rem 0 .5rem;font-size:1.05rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hd"><p class="crumb">MATLAB Lab Companion · Chemical engineering track · Brookdale Community College</p><h1>Lab 14: Reactors</h1><p class="sub">Comparing the volume of a stirred tank with a plug flow reactor, and following two reactions in series with ode45.</p></header>
+<nav class="top" aria-label="Page controls"><a href="index.html">All labs</a><a href="glossary.html" target="_blank" rel="noopener">Glossary (new tab)</a><a href="cheatsheet.html" target="_blank" rel="noopener">Cheat sheet (new tab)</a><a href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=chem&amp;lab=14" target="_blank" rel="noopener">Open Q Matrix (new tab)</a><span class="sp"></span><span class="ts" role="group" aria-label="Text size"><button type="button" id="tsDown" aria-label="Decrease text size">A−</button><button type="button" id="tsReset" aria-label="Reset text size">100%</button><button type="button" id="tsUp" aria-label="Increase text size">A+</button></span><label class="th">Theme <select id="theme"><option value="auto">auto</option><option value="light">light</option><option value="dark">dark</option></select></label></nav>
+<div class="wrap"><aside class="toc" aria-label="Sections"><p class="prog"><span id="done">0</span> of 3 complete</p><ol id="toc"><li><button type="button" data-k="0"><span class="tk" aria-hidden="true"></span>14.1 Two kinds of reactor</button></li><li><button type="button" data-k="1"><span class="tk" aria-hidden="true"></span>14.2 Reactions in series</button></li><li><button type="button" data-k="2"><span class="tk" aria-hidden="true"></span>14.3 Wrap-up</button></li></ol><p><button type="button" id="clear">Clear my progress</button></p></aside>
+<main id="main" tabindex="-1"><section class="sec" id="s1" data-k="0" hidden><h2>14.1 Two kinds of reactor</h2>
+<p>A continuous stirred tank (CSTR) is perfectly mixed, so the whole tank sits at the low outlet concentration and reacts slowly. In a plug flow reactor (PFR) the concentration falls gradually along a tube, so most of it reacts faster. For a first-order reaction with feed rate v0 and rate constant k, reaching conversion X needs:</p>
+<ul><li>CSTR: V = v0 X / (k (1 − X))</li><li>PFR: V = (v0 / k) ln(1 / (1 − X))</li></ul>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>k = 0.5; v0 = 20;
+X = [0.5 0.8 0.95];
+Vcstr = v0*X./(k*(1 - X))
+Vpfr = v0/k*log(1./(1 - X))
+Vcstr./Vpfr</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>Vcstr =
+   40.0000  160.0000  760.0000
+
+Vpfr =
+   27.7259   64.3775  119.8293
+
+ans =
+    1.4427    2.4853    6.3424
+</pre></div>
+<p>At 50% conversion the tank is about 1.4 times the size of the tube. At 95% it is more than six times the size. The higher the conversion, the more the stirred tank costs you.</p>
+<aside class="box lab"><h3>Now do Lab 14A: Sizing two reactors</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=chem&amp;lab=14A" target="_blank" rel="noopener">Open Lab 14A in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev" disabled>← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s2" data-k="1" hidden><h2>14.2 Reactions in series</h2>
+<p>Often the product you want can react further: A turns into B, and B into an unwanted C. Stop too early and little B has formed. Stop too late and it has gone. Each concentration has its own rate:</p>
+<ul><li>dA/dt = −k1 A</li><li>dB/dt = k1 A − k2 B</li><li>dC/dt = k2 B</li></ul>
+<p><code>ode45</code> solves all three together. Give it a function that returns the three rates as a column, with y(1), y(2) and y(3) standing for A, B and C.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>k1 = 0.5; k2 = 0.2;
+f = @(t, y) [-k1*y(1); k1*y(1) - k2*y(2); k2*y(2)];
+[t, y] = ode45(f, [0 20], [1; 0; 0]);
+plot(t, y)
+xlabel(<span class="s">'Time (min)'</span>); ylabel(<span class="s">'Concentration (mol/L)'</span>); legend(<span class="s">'A'</span>, <span class="s">'B'</span>, <span class="s">'C'</span>)</code></pre></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Three curves against time: A falling steadily, B rising to a peak near three minutes and then falling, and C rising steadily"><rect width="520" height="340" fill="#fff"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="#fff"/><clipPath id="qmc30"><rect x="68.2" y="16.0" width="433.8" height="274.0"/></clipPath><g clip-path="url(#qmc30)"><path d="M68.2 16.0L68.2 16.0L68.2 16.0L68.2 16.0L68.2 16.1L68.2 16.1L68.2 16.2L68.2 16.3L68.3 16.3L68.3 16.7L68.4 17.0L68.4 17.4L68.5 17.7L68.7 19.4L69.0 21.1L69.3 22.8L69.6 24.5L70.9 32.7L72.3 40.6L73.6 48.3L75.0 55.8L78.4 73.2L81.7 89.3L85.1 104.2L88.4 118.0L93.5 137.0L98.6 154.0L103.7 169.0L108.7 182.4L115.5 198.0L122.3 211.3L129.1 222.7L135.9 232.4L144.2 242.5L152.6 250.8L160.9 257.7L169.2 263.3L177.8 268.1L186.3 272.0L194.8 275.2L203.4 277.9L211.9 280.0L220.4 281.8L229.0 283.3L237.5 284.5L246.0 285.5L254.6 286.3L263.1 286.9L271.6 287.5L280.1 287.9L288.7 288.3L297.2 288.6L305.7 288.9L314.3 289.1L322.8 289.2L331.3 289.4L339.8 289.5L348.4 289.6L356.9 289.6L365.4 289.7L373.9 289.8L382.5 289.8L391.0 289.8L399.5 289.9L408.1 289.9L416.8 289.9L425.6 289.9L434.4 289.9L443.1 290.0L453.4 290.0L463.6 290.0L473.9 290.0L484.1 290.0L488.6 290.0L493.1 290.0L497.5 290.0L502.0 290.0" stroke="#0072BD" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M68.2 290.0L68.2 290.0L68.2 290.0L68.2 290.0L68.2 289.9L68.2 289.9L68.2 289.8L68.2 289.7L68.3 289.7L68.3 289.3L68.4 289.0L68.4 288.6L68.5 288.3L68.7 286.6L69.0 284.9L69.3 283.3L69.6 281.6L70.9 273.5L72.3 265.8L73.6 258.5L75.0 251.5L78.4 235.5L81.7 221.3L85.1 208.7L88.4 197.6L93.5 183.2L98.6 171.6L103.7 162.3L108.7 155.1L115.5 148.2L122.3 143.9L129.1 141.7L135.9 141.3L144.2 142.6L152.6 145.5L160.9 149.6L169.2 154.6L177.8 160.3L186.3 166.3L194.8 172.6L203.4 179.0L211.9 185.3L220.4 191.5L229.0 197.5L237.5 203.4L246.0 209.0L254.6 214.3L263.1 219.4L271.6 224.2L280.1 228.8L288.7 233.0L297.2 237.0L305.7 240.8L314.3 244.3L322.8 247.6L331.3 250.7L339.8 253.6L348.4 256.2L356.9 258.7L365.4 261.0L373.9 263.2L382.5 265.1L391.0 267.0L399.5 268.7L408.1 270.3L416.8 271.8L425.6 273.2L434.4 274.5L443.1 275.7L453.4 277.0L463.6 278.1L473.9 279.2L484.1 280.2L488.6 280.6L493.1 280.9L497.5 281.3L502.0 281.7" stroke="#D95319" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M68.2 290.0L68.2 290.0L68.2 290.0L68.2 290.0L68.2 290.0L68.2 290.0L68.2 290.0L68.2 290.0L68.3 290.0L68.3 290.0L68.4 290.0L68.4 290.0L68.5 290.0L68.7 290.0L69.0 290.0L69.3 290.0L69.6 289.9L70.9 289.8L72.3 289.5L73.6 289.2L75.0 288.7L78.4 287.3L81.7 285.4L85.1 283.1L88.4 280.4L93.5 275.7L98.6 270.4L103.7 264.6L108.7 258.5L115.5 249.8L122.3 240.8L129.1 231.6L135.9 222.3L144.2 210.9L152.6 199.7L160.9 188.7L169.2 178.1L177.8 167.7L186.3 157.7L194.8 148.2L203.4 139.2L211.9 130.7L220.4 122.7L229.0 115.2L237.5 108.2L246.0 101.6L254.6 95.4L263.1 89.7L271.6 84.3L280.1 79.3L288.7 74.7L297.2 70.3L305.7 66.3L314.3 62.6L322.8 59.1L331.3 55.9L339.8 53.0L348.4 50.2L356.9 47.6L365.4 45.3L373.9 43.1L382.5 41.0L391.0 39.2L399.5 37.4L408.1 35.8L416.8 34.3L425.6 32.9L434.4 31.6L443.1 30.4L453.4 29.1L463.6 27.9L473.9 26.8L484.1 25.9L488.6 25.5L493.1 25.1L497.5 24.7L502.0 24.4" stroke="#EDB120" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g><path d="M68.2 290.0v-4M68.2 16.0v4M176.7 290.0v-4M176.7 16.0v4M285.1 290.0v-4M285.1 16.0v4M393.6 290.0v-4M393.6 16.0v4M502.0 290.0v-4M502.0 16.0v4M68.2 290.0h4M502.0 290.0h-4M68.2 153.0h4M502.0 153.0h-4M68.2 16.0h4M502.0 16.0h-4" stroke="#262626" stroke-width="1" fill="none"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="none" stroke="#262626" stroke-width="1"/><text x="68.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0</text><text x="176.7" y="305.0" font-size="11" text-anchor="middle" fill="#262626">5</text><text x="285.1" y="305.0" font-size="11" text-anchor="middle" fill="#262626">10</text><text x="393.6" y="305.0" font-size="11" text-anchor="middle" fill="#262626">15</text><text x="502.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">20</text><text x="62.2" y="293.9" font-size="11" text-anchor="end" fill="#262626">0</text><text x="62.2" y="156.8" font-size="11" text-anchor="end" fill="#262626">0.5</text><text x="62.2" y="19.9" font-size="11" text-anchor="end" fill="#262626">1</text><text x="285.1" y="324.0" font-size="12" text-anchor="middle" fill="#262626">Time (min)</text><text transform="translate(18.4 153.0) rotate(-90)" font-size="12" text-anchor="middle" fill="#262626">Concentration (mol/L)</text><rect x="443.8" y="24.0" width="50.2" height="56.0" fill="#fff" fill-opacity="0.92" stroke="#262626" stroke-width="0.8"/><path d="M448.8 36.0h26" stroke="#0072BD" stroke-width="1.2"/><text x="479.8" y="39.9" font-size="11" fill="#262626">A</text><path d="M448.8 52.0h26" stroke="#D95319" stroke-width="1.2"/><text x="479.8" y="55.9" font-size="11" fill="#262626">B</text><path d="M448.8 68.0h26" stroke="#EDB120" stroke-width="1.2"/><text x="479.8" y="71.8" font-size="11" fill="#262626">C</text></svg><figcaption>Three curves against time: A falling steadily, B rising to a peak near three minutes and then falling, and C rising steadily</figcaption></figure>
+<p><code>plot(t, y)</code> draws every column of <code>y</code> as its own curve. The peak of B is the largest value in column 2.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>max(y(:, 2))
+log(k1/k2)/(k1 - k2)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>ans =
+    0.5427
+
+ans =
+    3.0543
+</pre></div>
+<p>The second line is the exact time of the peak, from calculus. It agrees with the plot.</p>
+<div class="quiz" data-q="1"><p class="qq"><b>Quick check.</b> In <code>[1; 0; 0]</code>, what do the three numbers mean?</p><div class="qo"><button type="button" data-ok="0" data-fb="The rate constants are k1 and k2. These are concentrations.">The three rate constants</button><button type="button" data-ok="1" data-fb="The reactor starts with only A.">The starting concentrations of A, B and C</button><button type="button" data-ok="0" data-fb="The time span is `[0 20]`.">The start time, end time and step</button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<aside class="box lab"><h3>Now do Lab 14B: Reactions in series</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=chem&amp;lab=14B" target="_blank" rel="noopener">Open Lab 14B in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s3" data-k="2" hidden><h2>14.3 Wrap-up</h2>
+<div class="tw"><table><thead><tr><th scope="col">You want to</th><th scope="col">Type</th></tr></thead><tbody><tr><td>apply a formula to several conversions</td><td>use <code>./</code> with a vector</td></tr><tr><td>take a natural logarithm</td><td><code>log(x)</code></td></tr><tr><td>write three rates as one function</td><td><code>f = @(t, y) [r1; r2; r3]</code></td></tr><tr><td>plot every column of a result</td><td><code>plot(t, y)</code></td></tr><tr><td>take one column</td><td><code>y(:, 2)</code></td></tr></tbody></table></div>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete</button></div></section>
+</main></div>
+<footer><p>Built for MATLAB Lab Companion at Brookdale Community College, 2026. It accompanies applied Lab 14 (exercises 14A and 14B) of the Chemical engineering track in Q Matrix.</p><p>Q Matrix is an independent teaching tool and is not affiliated with MathWorks. MATLAB is a trademark of The MathWorks, Inc.</p></footer>
+<script>var LESSON_KEY="matlab-lessons.chem.lab14",LESSON_N=3;
+(function () {
+  var S = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  var $ = function (id) { return document.getElementById(id); };
+  // text size and theme (shared by every page of the site)
+  var fs = parseInt(S.get('matlab-lessons.fs') || '100', 10) || 100;
+  function setFs(v) { fs = Math.max(80, Math.min(160, v)); document.documentElement.style.setProperty('--fs', fs + '%'); $('tsReset').textContent = fs + '%'; S.set('matlab-lessons.fs', String(fs)); }
+  $('tsDown').onclick = function () { setFs(fs - 10); }; $('tsUp').onclick = function () { setFs(fs + 10); }; $('tsReset').onclick = function () { setFs(100); }; setFs(fs);
+  var th = $('theme'); th.value = S.get('matlab-lessons.theme') || 'auto';
+  function setTheme() { if (th.value === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th.value); S.set('matlab-lessons.theme', th.value); }
+  th.onchange = setTheme; setTheme();
+  // copy buttons
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.onclick = function () { var t = b.parentNode.parentNode.querySelector('pre').textContent; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); }, function () { b.textContent = 'Select and copy'; }); } catch (e) { b.textContent = 'Select and copy'; } }; });
+  // quick checks
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (q) { var f = q.querySelector('.qf'); Array.prototype.forEach.call(q.querySelectorAll('.qo button'), function (b) { b.onclick = function () { var ok = b.getAttribute('data-ok') === '1'; b.className = ok ? 'right' : 'wrong'; f.textContent = (ok ? 'Correct. ' : 'Not quite. ') + b.getAttribute('data-fb'); }; }); });
+  // index page: show status of each lesson
+  Array.prototype.forEach.call(document.querySelectorAll('.st[data-key]'), function (p) { var d = []; try { d = JSON.parse(S.get(p.getAttribute('data-key')) || '[]'); } catch (e) { } var n = +p.getAttribute('data-n'); p.textContent = !d.length ? 'Not started' : d.length >= n ? 'Complete' : 'In progress: ' + d.length + ' of ' + n + ' sections'; });
+  if (!LESSON_KEY) return;
+  // lesson page: one section at a time, progress saved in this browser
+  var done = []; try { done = JSON.parse(S.get(LESSON_KEY) || '[]'); } catch (e) { done = []; }
+  var secs = document.querySelectorAll('.sec'), items = document.querySelectorAll('#toc li'), cur = 0;
+  function paint() { for (var i = 0; i < items.length; i++) { items[i].className = done.indexOf(i) >= 0 ? 'done' : ''; var b = items[i].querySelector('button'); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); b.setAttribute('aria-label', b.textContent + (done.indexOf(i) >= 0 ? ', complete' : '')); } $('done').textContent = done.length; }
+  function show(k, focus) { cur = Math.max(0, Math.min(secs.length - 1, k)); for (var i = 0; i < secs.length; i++) secs[i].hidden = i !== cur; paint(); S.set(LESSON_KEY + '.at', String(cur)); if (focus) { var m = $('main'); m.focus(); window.scrollTo(0, Math.max(0, m.getBoundingClientRect().top + window.pageYOffset - 10)); } }
+  Array.prototype.forEach.call(document.querySelectorAll('#toc button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-k'), true); }; });
+  Array.prototype.forEach.call(secs, function (s, k) {
+    s.querySelector('.prev').onclick = function () { show(k - 1, true); };
+    s.querySelector('.next').onclick = function () { if (done.indexOf(k) < 0) { done.push(k); S.set(LESSON_KEY, JSON.stringify(done)); } if (k < secs.length - 1) show(k + 1, true); else { paint(); this.textContent = 'Lesson complete'; } };
+  });
+  var clr = $('clear'); clr.onclick = function () { if (clr.getAttribute('data-sure')) { done = []; S.del(LESSON_KEY); S.del(LESSON_KEY + '.at'); clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; show(0, false); } else { clr.setAttribute('data-sure', '1'); clr.textContent = 'Really clear? Press again'; setTimeout(function () { clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; }, 3500); } };
+  var start = 0, m = /^#s(\d+)$/.exec(location.hash || ''); if (m) start = +m[1] - 1; else start = parseInt(S.get(LESSON_KEY + '.at') || '0', 10) || 0;
+  show(start, false);
+})();
+</script>
+</body>
+</html>

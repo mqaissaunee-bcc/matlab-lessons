@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Lab Companion Electrical engineering Lab 14: transients</title>
+<meta name="description" content="Companion lesson for applied Lab 14 of the Electrical engineering track in Q Matrix: What happens in the moments after a switch closes, by formula for an RL circuit and by ode45 for a series RLC circuit.">
+<style>
+:root{--bg:#f6f5f1;--panel:#fff;--ink:#1c2126;--mute:#5d666e;--line:#d8dbd4;--acc:#0b6f6a;--accink:#fff;--sel:#e2efee;--code:#f4f6f3;--err:#b3261e;--tip:#e8f3ec;--warn:#fbefd9;--key:#e6edf9;--lab:#e2efee;--kw:#1f4fbf;--str:#8a2c8f;--com:#3c7a34;--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;--fs:100%}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}}
+:root[data-theme=dark]{--bg:#14181b;--panel:#1c2226;--ink:#e6eaec;--mute:#9aa5ad;--line:#313a40;--acc:#46bdb5;--accink:#06201f;--sel:#22363a;--code:#161b1e;--err:#ff8a80;--tip:#1b2b22;--warn:#33290f;--key:#1b2536;--lab:#1c3133;--kw:#7fa8ff;--str:#dd9be0;--com:#84c47a}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:6px 10px;z-index:9}
+button,select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:.3rem .65rem;cursor:pointer}
+button:hover{border-color:var(--acc)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hd{max-width:1100px;margin:0 auto;padding:1.4rem 1.1rem .4rem}
+.hd h1{margin:.1rem 0;font-size:1.75rem;line-height:1.2}
+.crumb{margin:0;color:var(--mute);font-size:.85rem;letter-spacing:.03em;text-transform:uppercase}
+.sub{margin:.2rem 0;color:var(--mute);font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin:.8rem 0 0}.meta dt{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.meta dd{margin:0;font-weight:600}
+.top{max-width:1100px;margin:0 auto;padding:.5rem 1.1rem;display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;font-size:.9rem;border-bottom:1px solid var(--line)}
+.top .sp{flex:1}.ts{display:inline-flex;gap:.2rem}.th select{margin-left:.2rem}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:17rem minmax(0,1fr);gap:1.4rem;padding:1rem 1.1rem}
+.toc{align-self:start;position:sticky;top:.6rem;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.7rem;font-size:.9rem}
+.toc ol{list-style:none;margin:.3rem 0;padding:0}
+.toc li button{width:100%;text-align:left;border:0;background:transparent;padding:.35rem .4rem;border-radius:5px;display:flex;gap:.4rem;line-height:1.3}
+.toc li button[aria-current=true]{background:var(--sel);font-weight:600}
+.tk{flex:none;width:1.05rem;height:1.05rem;border:1.5px solid var(--mute);border-radius:50%;margin-top:.1rem;font-size:.7rem;line-height:.95rem;text-align:center}
+.toc li.done .tk{background:var(--acc);border-color:var(--acc);color:var(--accink)}.toc li.done .tk::before{content:"\2713"}
+.prog{margin:0 0 .2rem;font-weight:600}
+main{min-width:0}main:focus{outline:none}
+.ixm{max-width:820px;margin:0 auto;padding:1rem 1.1rem}
+.sec h2{margin:.2rem 0 .6rem;font-size:1.4rem;line-height:1.25}
+.sec p,.sec li{max-width:46rem}
+code{font-family:var(--mono);font-size:.92em;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:0 .25em}
+.code,.out{border:1px solid var(--line);border-radius:7px;margin:.8rem 0;overflow:hidden;max-width:46rem;background:var(--code)}
+.code+.out{margin-top:-.5rem}
+.cb{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:.2rem .6rem;border-bottom:1px solid var(--line);background:var(--panel)}
+.cb button{font-size:.75rem;padding:.05rem .5rem;text-transform:none;letter-spacing:0}
+pre{margin:0;padding:.6rem .75rem;overflow-x:auto;font:.86rem/1.5 var(--mono)}
+pre code{border:0;padding:0;background:none;font-size:1em}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.c{color:var(--com);font-style:italic}.err{color:var(--err)}.pr{color:var(--acc)}
+.box{border-radius:8px;padding:.6rem .9rem;margin:1rem 0;max-width:46rem;border:1px solid var(--line);border-left:5px solid var(--acc);background:var(--tip)}
+.box h3{margin:.1rem 0 .3rem;font-size:1rem}.box p{margin:.3rem 0}.box ol,.box ul{margin:.3rem 0;padding-left:1.3rem}
+.box.warn{background:var(--warn);border-left-color:#c98500}.box.key{background:var(--key);border-left-color:#3b68c4}.box.lab{background:var(--lab)}.box.try{background:var(--panel)}.box.diff{background:var(--panel);border-left-color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:var(--accink);text-decoration:none;font-weight:600;border-radius:6px;padding:.4rem .8rem}
+.tw{overflow-x:auto;max-width:46rem}table{border-collapse:collapse;margin:.8rem 0;font-size:.95rem}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:left;vertical-align:top}th{background:var(--panel)}
+.fig{margin:.8rem 0;max-width:46rem}.fig svg{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}.fig figcaption{font-size:.85rem;color:var(--mute)}
+.quiz{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:.6rem .9rem;margin:1rem 0;max-width:46rem}
+.qo{display:flex;flex-direction:column;gap:.35rem}.qo button{text-align:left}
+.qo button.right{border-color:var(--acc);background:var(--sel);font-weight:600}.qo button.wrong{border-color:var(--err)}
+.qf{margin:.4rem 0 0;min-height:1.4em}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin:1.6rem 0 1rem;max-width:46rem}
+.nav .next{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.cards{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.card{display:flex;gap:1rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem}
+.card h3{margin:0 0 .2rem;font-size:1.1rem}.card p{margin:.25rem 0}
+.num{font-size:2rem;font-weight:700;color:var(--acc);min-width:2.4rem;line-height:1.1}
+.card.soon{opacity:.72}.card.soon .num{color:var(--mute)}
+.ex{color:var(--mute);font-size:.9rem}.st{font-weight:600;font-size:.9rem}
+.gl>div{padding:.5rem 0;border-bottom:1px solid var(--line)}.gl dt{font-weight:700}.gl dd{margin:0}.gl>div:target{background:var(--sel)}
+footer{max-width:1100px;margin:1.5rem auto 0;padding:1rem 1.1rem 2rem;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line)}footer p{margin:.2rem 0}
+#confirm{color:var(--err)}
+@media (max-width:820px){.wrap{grid-template-columns:1fr}.toc{position:static}.hd h1{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media print{.top,.toc,.nav,.copy{display:none}.sec[hidden]{display:block!important}.wrap{display:block}}
+.csm{max-width:1100px;margin:0 auto;padding:1rem 1.1rem}
+.cs{margin:0 0 1.2rem;break-inside:avoid}
+.cs h2{font-size:1.1rem;margin:.6rem 0 .2rem;display:flex;gap:.6rem;align-items:baseline}
+.cs .lb{font-size:.8rem;font-weight:400}
+.cs table{width:100%;font-size:.88rem;margin:.2rem 0}
+.cs td:first-child{width:30%}.cs td:nth-child(2){width:34%}
+.cs code{border:0;background:none;padding:0;font-weight:600;color:var(--kw);white-space:pre-wrap;word-break:break-word}
+.cs code.exc{font-weight:400;color:var(--ink)}
+@media print{@page{margin:9mm}.csm{column-count:2;column-gap:7mm}.cs{margin:0 0 2mm}.cs td:first-child{width:34%}.cs td:nth-child(2){width:33%}.cs h2{margin:1mm 0 0}.cs table{margin:0}.top{display:none}.cs code{font-weight:700}.cs code.exc{font-weight:400}footer{margin:2mm 0 0;padding:1mm 0 0}.noprint,#printBtn,footer p+p{display:none}body{background:#fff;color:#000;font-size:9pt}.hd{padding:0 0 .3rem}.hd h1{font-size:14pt}.sub{font-size:9pt}.csm{padding:0;max-width:none}.cs h2{font-size:10pt}.cs table{font-size:6.8pt;line-height:1.25}.cs th,.cs td{padding:1px 4px}.cs code{color:#000}.cs .lb{color:#000;text-decoration:none}}
+h3.trk{margin:1.4rem 0 .5rem;font-size:1.05rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hd"><p class="crumb">MATLAB Lab Companion · Electrical engineering track · Brookdale Community College</p><h1>Lab 14: Transients</h1><p class="sub">What happens in the moments after a switch closes, by formula for an RL circuit and by ode45 for a series RLC circuit.</p></header>
+<nav class="top" aria-label="Page controls"><a href="index.html">All labs</a><a href="glossary.html" target="_blank" rel="noopener">Glossary (new tab)</a><a href="cheatsheet.html" target="_blank" rel="noopener">Cheat sheet (new tab)</a><a href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=elec&amp;lab=14" target="_blank" rel="noopener">Open Q Matrix (new tab)</a><span class="sp"></span><span class="ts" role="group" aria-label="Text size"><button type="button" id="tsDown" aria-label="Decrease text size">A−</button><button type="button" id="tsReset" aria-label="Reset text size">100%</button><button type="button" id="tsUp" aria-label="Increase text size">A+</button></span><label class="th">Theme <select id="theme"><option value="auto">auto</option><option value="light">light</option><option value="dark">dark</option></select></label></nav>
+<div class="wrap"><aside class="toc" aria-label="Sections"><p class="prog"><span id="done">0</span> of 3 complete</p><ol id="toc"><li><button type="button" data-k="0"><span class="tk" aria-hidden="true"></span>14.1 An RL circuit switches on</button></li><li><button type="button" data-k="1"><span class="tk" aria-hidden="true"></span>14.2 A series RLC circuit</button></li><li><button type="button" data-k="2"><span class="tk" aria-hidden="true"></span>14.3 Wrap-up</button></li></ol><p><button type="button" id="clear">Clear my progress</button></p></aside>
+<main id="main" tabindex="-1"><section class="sec" id="s1" data-k="0" hidden><h2>14.1 An RL circuit switches on</h2>
+<p>An inductor resists changes in current. When a coil with resistance R and inductance L is connected to V volts, the current climbs gradually:</p>
+<ul><li>time constant: tau = L / R</li><li>final current: V / R</li><li>current: i = (V / R) (1 − e^(−t / tau))</li></ul>
+<p>After one time constant the current is at 63% of its final value. After five it is within 1%.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>V = 12; R = 4; L = 0.2;
+tau = L/R;
+t = linspace(0, 5*tau, 200);
+cur = V/R*(1 - exp(-t/tau));
+plot(t, cur)
+xlabel(<span class="s">'Time (s)'</span>); ylabel(<span class="s">'Current (A)'</span>); grid on</code></pre></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Current rising quickly at first and then levelling off at 3 amps after about a quarter of a second"><rect width="520" height="340" fill="#fff"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="#fff"/><path d="M68.2 16.0V290.0M155.0 16.0V290.0M241.7 16.0V290.0M328.5 16.0V290.0M415.2 16.0V290.0M502.0 16.0V290.0M68.2 290.0H502.0M68.2 198.7H502.0M68.2 107.3H502.0M68.2 16.0H502.0" stroke="#dcdcdc" stroke-width="1" fill="none"/><clipPath id="qmc23"><rect x="68.2" y="16.0" width="433.8" height="274.0"/></clipPath><g clip-path="url(#qmc23)"><path d="M68.2 290.0L70.4 283.2L72.6 276.6L74.7 270.1L76.9 263.8L79.1 257.7L81.3 251.7L83.5 245.8L85.6 240.1L87.8 234.5L90.0 229.1L92.2 223.8L94.4 218.7L96.5 213.6L98.7 208.7L100.9 204.0L103.1 199.3L105.3 194.8L107.4 190.3L109.6 186.0L111.8 181.8L114.0 177.7L116.2 173.6L118.3 169.7L120.5 165.9L122.7 162.2L124.9 158.6L127.1 155.0L129.2 151.6L131.4 148.2L133.6 144.9L135.8 141.7L138.0 138.6L140.1 135.6L142.3 132.6L144.5 129.7L146.7 126.9L148.9 124.1L151.0 121.5L153.2 118.8L155.4 116.3L157.6 113.8L159.8 111.4L161.9 109.0L164.1 106.7L166.3 104.5L168.5 102.3L170.7 100.1L172.8 98.0L175.0 96.0L177.2 94.0L179.4 92.1L181.6 90.2L183.7 88.3L185.9 86.6L188.1 84.8L190.3 83.1L192.5 81.4L194.6 79.8L196.8 78.2L199.0 76.7L201.2 75.2L203.4 73.7L205.5 72.3L207.7 70.9L209.9 69.5L212.1 68.2L214.3 66.9L216.4 65.6L218.6 64.4L220.8 63.2L223.0 62.0L225.2 60.9L227.3 59.8L229.5 58.7L231.7 57.6L233.9 56.6L236.1 55.6L238.2 54.6L240.4 53.6L242.6 52.7L244.8 51.8L247.0 50.9L249.1 50.0L251.3 49.2L253.5 48.4L255.7 47.6L257.9 46.8L260.0 46.0L262.2 45.3L264.4 44.6L266.6 43.8L268.8 43.2L270.9 42.5L273.1 41.8L275.3 41.2L277.5 40.6L279.7 39.9L281.8 39.4L284.0 38.8L286.2 38.2L288.4 37.7L290.5 37.1L292.7 36.6L294.9 36.1L297.1 35.6L299.3 35.1L301.4 34.6L303.6 34.2L305.8 33.7L308.0 33.3L310.2 32.8L312.3 32.4L314.5 32.0L316.7 31.6L318.9 31.2L321.1 30.9L323.2 30.5L325.4 30.1L327.6 29.8L329.8 29.4L332.0 29.1L334.1 28.8L336.3 28.5L338.5 28.2L340.7 27.9L342.9 27.6L345.0 27.3L347.2 27.0L349.4 26.7L351.6 26.5L353.8 26.2L355.9 25.9L358.1 25.7L360.3 25.5L362.5 25.2L364.7 25.0L366.8 24.8L369.0 24.5L371.2 24.3L373.4 24.1L375.6 23.9L377.7 23.7L379.9 23.5L382.1 23.4L384.3 23.2L386.5 23.0L388.6 22.8L390.8 22.6L393.0 22.5L395.2 22.3L397.4 22.2L399.5 22.0L401.7 21.9L403.9 21.7L406.1 21.6L408.3 21.4L410.4 21.3L412.6 21.2L414.8 21.0L417.0 20.9L419.2 20.8L421.3 20.7L423.5 20.6L425.7 20.4L427.9 20.3L430.1 20.2L432.2 20.1L434.4 20.0L436.6 19.9L438.8 19.8L441.0 19.7L443.1 19.6L445.3 19.5L447.5 19.5L449.7 19.4L451.9 19.3L454.0 19.2L456.2 19.1L458.4 19.1L460.6 19.0L462.8 18.9L464.9 18.8L467.1 18.8L469.3 18.7L471.5 18.6L473.7 18.6L475.8 18.5L478.0 18.4L480.2 18.4L482.4 18.3L484.6 18.3L486.7 18.2L488.9 18.1L491.1 18.1L493.3 18.0L495.5 18.0L497.6 17.9L499.8 17.9L502.0 17.8" stroke="#0072BD" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g><path d="M68.2 290.0v-4M68.2 16.0v4M155.0 290.0v-4M155.0 16.0v4M241.7 290.0v-4M241.7 16.0v4M328.5 290.0v-4M328.5 16.0v4M415.2 290.0v-4M415.2 16.0v4M502.0 290.0v-4M502.0 16.0v4M68.2 290.0h4M502.0 290.0h-4M68.2 198.7h4M502.0 198.7h-4M68.2 107.3h4M502.0 107.3h-4M68.2 16.0h4M502.0 16.0h-4" stroke="#262626" stroke-width="1" fill="none"/><rect x="68.2" y="16.0" width="433.8" height="274.0" fill="none" stroke="#262626" stroke-width="1"/><text x="68.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0</text><text x="155.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0.05</text><text x="241.7" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0.1</text><text x="328.5" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0.15</text><text x="415.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0.2</text><text x="502.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0.25</text><text x="62.2" y="293.9" font-size="11" text-anchor="end" fill="#262626">0</text><text x="62.2" y="202.5" font-size="11" text-anchor="end" fill="#262626">1</text><text x="62.2" y="111.2" font-size="11" text-anchor="end" fill="#262626">2</text><text x="62.2" y="19.9" font-size="11" text-anchor="end" fill="#262626">3</text><text x="285.1" y="324.0" font-size="12" text-anchor="middle" fill="#262626">Time (s)</text><text transform="translate(18.4 153.0) rotate(-90)" font-size="12" text-anchor="middle" fill="#262626">Current (A)</text></svg><figcaption>Current rising quickly at first and then levelling off at 3 amps after about a quarter of a second</figcaption></figure>
+<p>To find the time to reach a given fraction p of the final value, solve 1 − e^(−t / tau) = p by hand: t = −tau log(1 − p).</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>t90 = -tau*log(1 - 0.9)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>t90 =
+    0.1151
+</pre></div>
+<p><code>log</code> is the natural logarithm, which is the one that undoes <code>exp</code>.</p>
+<aside class="box lab"><h3>Now do Lab 14A: An RL circuit switches on</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=elec&amp;lab=14A" target="_blank" rel="noopener">Open Lab 14A in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev" disabled>← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s2" data-k="1" hidden><h2>14.2 A series RLC circuit</h2>
+<p>With a capacitor added, the circuit can ring. There is no simple formula that covers every case, so solve the circuit's equations numerically.</p>
+<p>Use two unknowns: y(1) is the capacitor voltage and y(2) is the current.</p>
+<ul><li>the capacitor voltage changes at y(2) / C</li><li>the current changes at (V − R y(2) − y(1)) / L</li></ul>
+<p><code>ode45</code> takes a function that returns those two rates as a column, a time span, and the starting values.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>V = 5; R = 10; L = 0.05; C = 220e-6;
+f = @(t, y) [y(2)/C; (V - R*y(2) - y(1))/L];
+[t, y] = ode45(f, [0 0.06], [0; 0]);
+plot(t, y(:, 1))
+xlabel(<span class="s">'Time (s)'</span>); ylabel(<span class="s">'Capacitor voltage (V)'</span>); title(<span class="s">'Step response'</span>)</code></pre></div><figure class="fig"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" width="520" height="340" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Capacitor voltage overshooting above 5 volts, then ringing with shrinking swings as it settles at 5 volts"><rect width="520" height="340" fill="#fff"/><rect x="68.2" y="31.0" width="433.8" height="259.0" fill="#fff"/><clipPath id="qmc24"><rect x="68.2" y="31.0" width="433.8" height="259.0"/></clipPath><g clip-path="url(#qmc24)"><path d="M68.2 290.0L68.2 290.0L68.2 290.0L68.2 290.0L68.2 290.0L68.2 290.0L68.3 290.0L68.3 290.0L68.3 290.0L68.4 290.0L68.5 290.0L68.6 290.0L68.7 290.0L69.1 289.9L69.6 289.7L70.0 289.5L70.5 289.3L72.1 287.9L73.8 285.8L75.5 283.0L77.2 279.7L80.0 272.6L82.9 264.1L85.8 254.4L88.6 243.7L92.5 228.0L96.4 211.3L100.3 194.3L104.2 177.4L109.0 157.1L113.9 138.3L118.7 121.5L123.5 107.0L128.5 94.9L133.4 85.7L138.3 79.3L143.2 75.6L148.0 74.5L152.8 75.5L157.6 78.3L162.4 82.7L167.4 88.5L172.4 95.1L177.5 102.3L182.5 109.6L188.1 117.5L193.7 124.7L199.3 131.1L204.9 136.5L209.9 140.2L214.8 143.0L219.7 144.8L224.7 145.7L229.4 145.8L234.2 145.3L239.0 144.2L243.7 142.6L249.1 140.5L254.4 138.1L259.7 135.6L265.0 133.0L270.5 130.5L276.0 128.3L281.5 126.4L287.0 124.8L291.9 123.7L296.8 122.9L301.7 122.4L306.6 122.3L311.3 122.3L316.1 122.6L320.8 123.0L325.6 123.6L331.4 124.4L337.1 125.3L342.9 126.2L348.7 127.1L354.0 127.8L359.4 128.5L364.7 129.0L370.0 129.5L374.9 129.8L379.8 130.0L384.7 130.1L389.6 130.1L394.3 130.0L399.0 129.9L403.7 129.7L408.4 129.5L413.6 129.2L418.8 129.0L424.0 128.7L429.2 128.4L434.5 128.2L439.7 128.0L444.9 127.8L450.1 127.7L455.0 127.6L459.8 127.5L464.7 127.5L469.6 127.5L474.3 127.5L479.0 127.5L483.7 127.6L488.4 127.7L491.8 127.7L495.2 127.8L498.6 127.8L502.0 127.9" stroke="#0072BD" stroke-width="1.2" fill="none" stroke-linejoin="round"/></g><path d="M68.2 290.0v-4M68.2 31.0v4M140.5 290.0v-4M140.5 31.0v4M212.8 290.0v-4M212.8 31.0v4M285.1 290.0v-4M285.1 31.0v4M357.4 290.0v-4M357.4 31.0v4M429.7 290.0v-4M429.7 31.0v4M502.0 290.0v-4M502.0 31.0v4M68.2 290.0h4M502.0 290.0h-4M68.2 225.3h4M502.0 225.3h-4M68.2 160.5h4M502.0 160.5h-4M68.2 95.8h4M502.0 95.8h-4M68.2 31.0h4M502.0 31.0h-4" stroke="#262626" stroke-width="1" fill="none"/><rect x="68.2" y="31.0" width="433.8" height="259.0" fill="none" stroke="#262626" stroke-width="1"/><text x="68.2" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0</text><text x="140.5" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0.01</text><text x="212.8" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0.02</text><text x="285.1" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0.03</text><text x="357.4" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0.04</text><text x="429.7" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0.05</text><text x="502.0" y="305.0" font-size="11" text-anchor="middle" fill="#262626">0.06</text><text x="62.2" y="293.9" font-size="11" text-anchor="end" fill="#262626">0</text><text x="62.2" y="229.1" font-size="11" text-anchor="end" fill="#262626">2</text><text x="62.2" y="164.3" font-size="11" text-anchor="end" fill="#262626">4</text><text x="62.2" y="99.6" font-size="11" text-anchor="end" fill="#262626">6</text><text x="62.2" y="34.9" font-size="11" text-anchor="end" fill="#262626">8</text><text x="285.1" y="324.0" font-size="12" text-anchor="middle" fill="#262626">Time (s)</text><text transform="translate(18.4 160.5) rotate(-90)" font-size="12" text-anchor="middle" fill="#262626">Capacitor voltage (V)</text><text x="285.1" y="24.0" font-size="12.5" font-weight="bold" text-anchor="middle" fill="#262626">Step response</text></svg><figcaption>Capacitor voltage overshooting above 5 volts, then ringing with shrinking swings as it settles at 5 volts</figcaption></figure>
+<p>The voltage overshoots the supply before settling. <code>y(:, 1)</code> is the whole first column, the capacitor voltage at every time step.</p>
+<div class="code"><div class="cb"><span>Script</span><button type="button" class="copy">Copy</button></div><pre><code>max(y(:, 1))
+y(<span class="k">end</span>, 1)</code></pre></div><div class="out"><div class="cb"><span>Command Window</span></div><pre>ans =
+    6.6563
+
+ans =
+    5.0069
+</pre></div>
+<div class="quiz" data-q="1"><p class="qq"><b>Quick check.</b> Which change would make the ringing die out faster?</p><div class="qo"><button type="button" data-ok="1" data-fb="More resistance removes energy faster, so the swings shrink sooner.">A larger R</button><button type="button" data-ok="0" data-fb="More inductance stores more energy and slows the decay.">A larger L</button><button type="button" data-ok="0" data-fb="The supply voltage scales the whole response but does not change how fast it settles.">A larger V</button></div><p class="qf" role="status" aria-live="polite"></p></div>
+<aside class="box lab"><h3>Now do Lab 14B: A series RLC circuit</h3><p>Open the exercise in Q Matrix, write your code in the Editor, and press <b>Check my work</b>.</p><p><a class="btn" href="https://mqaissaunee-bcc.github.io/Q-matrix/?track=elec&amp;lab=14B" target="_blank" rel="noopener">Open Lab 14B in Q Matrix (new tab)</a></p></aside>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete and continue →</button></div></section>
+<section class="sec" id="s3" data-k="2" hidden><h2>14.3 Wrap-up</h2>
+<div class="tw"><table><thead><tr><th scope="col">You want to</th><th scope="col">Type</th></tr></thead><tbody><tr><td>compute a rising exponential</td><td><code>A*(1 - exp(-t/tau))</code></td></tr><tr><td>undo an exponential</td><td><code>log(x)</code></td></tr><tr><td>write two rates as one function</td><td><code>f = @(t, y) [rate1; rate2]</code></td></tr><tr><td>solve them</td><td><code>[t, y] = ode45(f, [t0 t1], [start1; start2])</code></td></tr><tr><td>take one column of the result</td><td><code>y(:, 1)</code></td></tr></tbody></table></div>
+<div class="nav"><button type="button" class="prev">← Previous</button><button type="button" class="next">Mark complete</button></div></section>
+</main></div>
+<footer><p>Built for MATLAB Lab Companion at Brookdale Community College, 2026. It accompanies applied Lab 14 (exercises 14A and 14B) of the Electrical engineering track in Q Matrix.</p><p>Q Matrix is an independent teaching tool and is not affiliated with MathWorks. MATLAB is a trademark of The MathWorks, Inc.</p></footer>
+<script>var LESSON_KEY="matlab-lessons.elec.lab14",LESSON_N=3;
+(function () {
+  var S = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) { } }, del: function (k) { try { localStorage.removeItem(k); } catch (e) { } } };
+  var $ = function (id) { return document.getElementById(id); };
+  // text size and theme (shared by every page of the site)
+  var fs = parseInt(S.get('matlab-lessons.fs') || '100', 10) || 100;
+  function setFs(v) { fs = Math.max(80, Math.min(160, v)); document.documentElement.style.setProperty('--fs', fs + '%'); $('tsReset').textContent = fs + '%'; S.set('matlab-lessons.fs', String(fs)); }
+  $('tsDown').onclick = function () { setFs(fs - 10); }; $('tsUp').onclick = function () { setFs(fs + 10); }; $('tsReset').onclick = function () { setFs(100); }; setFs(fs);
+  var th = $('theme'); th.value = S.get('matlab-lessons.theme') || 'auto';
+  function setTheme() { if (th.value === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th.value); S.set('matlab-lessons.theme', th.value); }
+  th.onchange = setTheme; setTheme();
+  // copy buttons
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) { b.onclick = function () { var t = b.parentNode.parentNode.querySelector('pre').textContent; try { navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); }, function () { b.textContent = 'Select and copy'; }); } catch (e) { b.textContent = 'Select and copy'; } }; });
+  // quick checks
+  Array.prototype.forEach.call(document.querySelectorAll('.quiz'), function (q) { var f = q.querySelector('.qf'); Array.prototype.forEach.call(q.querySelectorAll('.qo button'), function (b) { b.onclick = function () { var ok = b.getAttribute('data-ok') === '1'; b.className = ok ? 'right' : 'wrong'; f.textContent = (ok ? 'Correct. ' : 'Not quite. ') + b.getAttribute('data-fb'); }; }); });
+  // index page: show status of each lesson
+  Array.prototype.forEach.call(document.querySelectorAll('.st[data-key]'), function (p) { var d = []; try { d = JSON.parse(S.get(p.getAttribute('data-key')) || '[]'); } catch (e) { } var n = +p.getAttribute('data-n'); p.textContent = !d.length ? 'Not started' : d.length >= n ? 'Complete' : 'In progress: ' + d.length + ' of ' + n + ' sections'; });
+  if (!LESSON_KEY) return;
+  // lesson page: one section at a time, progress saved in this browser
+  var done = []; try { done = JSON.parse(S.get(LESSON_KEY) || '[]'); } catch (e) { done = []; }
+  var secs = document.querySelectorAll('.sec'), items = document.querySelectorAll('#toc li'), cur = 0;
+  function paint() { for (var i = 0; i < items.length; i++) { items[i].className = done.indexOf(i) >= 0 ? 'done' : ''; var b = items[i].querySelector('button'); b.setAttribute('aria-current', i === cur ? 'true' : 'false'); b.setAttribute('aria-label', b.textContent + (done.indexOf(i) >= 0 ? ', complete' : '')); } $('done').textContent = done.length; }
+  function show(k, focus) { cur = Math.max(0, Math.min(secs.length - 1, k)); for (var i = 0; i < secs.length; i++) secs[i].hidden = i !== cur; paint(); S.set(LESSON_KEY + '.at', String(cur)); if (focus) { var m = $('main'); m.focus(); window.scrollTo(0, Math.max(0, m.getBoundingClientRect().top + window.pageYOffset - 10)); } }
+  Array.prototype.forEach.call(document.querySelectorAll('#toc button'), function (b) { b.onclick = function () { show(+b.getAttribute('data-k'), true); }; });
+  Array.prototype.forEach.call(secs, function (s, k) {
+    s.querySelector('.prev').onclick = function () { show(k - 1, true); };
+    s.querySelector('.next').onclick = function () { if (done.indexOf(k) < 0) { done.push(k); S.set(LESSON_KEY, JSON.stringify(done)); } if (k < secs.length - 1) show(k + 1, true); else { paint(); this.textContent = 'Lesson complete'; } };
+  });
+  var clr = $('clear'); clr.onclick = function () { if (clr.getAttribute('data-sure')) { done = []; S.del(LESSON_KEY); S.del(LESSON_KEY + '.at'); clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; show(0, false); } else { clr.setAttribute('data-sure', '1'); clr.textContent = 'Really clear? Press again'; setTimeout(function () { clr.removeAttribute('data-sure'); clr.textContent = 'Clear my progress'; }, 3500); } };
+  var start = 0, m = /^#s(\d+)$/.exec(location.hash || ''); if (m) start = +m[1] - 1; else start = parseInt(S.get(LESSON_KEY + '.at') || '0', 10) || 0;
+  show(start, false);
+})();
+</script>
+</body>
+</html>
